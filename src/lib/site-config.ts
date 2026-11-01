@@ -84,6 +84,20 @@ export const primaryNav: readonly NavItem[] = [
     label: "Press",
     children: [
       {
+        href: "https://parade.com/news/mickey-mouse-club-cast-reunion-ryan-gosling-justin-timberlake",
+        label:
+          "Mickey Mouse Club Stars Reveal Ryan Gosling, Justin Timberlake Secrets",
+        sublabel: "Parade",
+        external: true,
+      },
+      {
+        href: "https://people.com/always-in-the-club-all-new-mickey-mouse-club-excerpt-exclusive-12162531",
+        label:
+          "New Book Reveals the Real Story of the All-New Mickey Mouse Club — Read an Excerpt!",
+        sublabel: "People Exclusive",
+        external: true,
+      },
+      {
         href: "https://mickeyblog.com/2026/08/26/always-in-the-club-the-lasting-legacy-of-the-all-new-mickey-mouse-club/",
         label:
           "Always in the Club: The Lasting Legacy of 'The All-New Mickey Mouse Club'",
