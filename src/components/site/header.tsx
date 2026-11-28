@@ -90,7 +90,9 @@ function NavDropdown({ item }: { item: NavItem }) {
       </button>
       {open && (
         <div className="absolute right-0 top-full z-50 pt-3">
-          <ul className="w-[24rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border bg-cream p-2 shadow-soft">
+          {/* Capped to the space below the header so long lists (Press)
+              scroll inside the panel instead of running off-screen. */}
+          <ul className="max-h-[calc(100svh-7rem)] w-[24rem] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-cream p-2 shadow-soft">
             {(item.children ?? []).map((child) => {
               const isCta = !child.sublabel;
               return (
