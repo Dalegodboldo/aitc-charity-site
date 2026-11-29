@@ -717,21 +717,26 @@ export default function PlaygroundFundPage() {
           <div>
             <Eyebrow>Our mission</Eyebrow>
             <H2 className="mt-4">
-              A class can change the course of a young life.
+              The right room shapes who a kid becomes.
             </H2>
             <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-zinc-700">
               <p>
                 Always In The Club Foundation exists to empower young people
-                through the arts and mentorship. The craft matters, but so does
-                everything that comes with it. Students who study the arts show
-                up more and stay more engaged in school. Kids with a mentor
-                gain confidence and start to see a future worth working toward.
+                through the arts and mentorship. Some of our students will work
+                in this business. All of them will grow up. We care most about
+                who they become along the way.
+              </p>
+              <p>
+                A good acting class teaches a kid to take a note without taking
+                it personally and to stand up in front of a room and be heard.
+                Students who study the arts show up more and stay more engaged
+                in school. Kids with a mentor gain confidence and start to see a
+                future worth working toward.
               </p>
               <p className="font-medium text-ink">
                 Talent is everywhere. Tuition isn&rsquo;t. The Playground Fund
                 puts young performers whose families can&rsquo;t afford classes
-                in the room with the coach who trained some of the greatest
-                actors working today.
+                in a room built to help them grow, on stage and off.
               </p>
             </div>
 
