@@ -1089,13 +1089,17 @@ export default function PlaygroundFundPage() {
       <Section className="bg-ink text-white">
         <div className="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-16">
           <div>
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center rounded-full bg-[#EF4D28] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
-                Founding Partner
-              </span>
-              <Wordmark className="text-[22px]" />
-            </div>
-            <H2 className="mt-6 text-white">Our Founding Partner</H2>
+            <span className="inline-flex items-center rounded-full bg-[#EF4D28] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
+              Founding Partner
+            </span>
+            <Image
+              src="/images/playground/the-playground-logo.png"
+              alt="Gary Spatz's The Playground, A Young Actors' Conservatory"
+              width={364}
+              height={160}
+              className="mt-6 h-auto w-[240px] sm:w-[280px]"
+            />
+            <H2 className="mt-8 text-white">Our Founding Partner</H2>
             <p className="mt-6 text-[17px] leading-relaxed text-zinc-300">
               The Playground refers students to the fund, contributes 10% of
               each scholar&rsquo;s tuition and makes an annual Founding Partner
