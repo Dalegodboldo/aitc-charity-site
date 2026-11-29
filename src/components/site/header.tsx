@@ -64,12 +64,51 @@ function Wordmark({ className }: { className?: string }) {
   );
 }
 
+/** A dropdown child link: internal routes use <Link> in the same tab,
+ *  external ones open in a new tab and fire their outbound event. */
+function DropdownLink({
+  item,
+  className,
+  onNavigate,
+  children,
+}: {
+  item: NavItem;
+  className?: string;
+  onNavigate?: () => void;
+  children: React.ReactNode;
+}) {
+  if (item.external) {
+    return (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => {
+          if (item.href) trackOutbound(item.href);
+          onNavigate?.();
+        }}
+        className={className}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href!} onClick={onNavigate} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 /** Desktop nav dropdown (e.g. "Press"). Opens on hover and on click,
  *  closes on outside click, Escape, or route change. */
 function NavDropdown({ item }: { item: NavItem }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const childActive = (item.children ?? []).some(
+    (c) => !c.external && c.href && isActivePath(pathname, c.href),
+  );
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -101,7 +140,10 @@ function NavDropdown({ item }: { item: NavItem }) {
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1 whitespace-nowrap text-[15px] font-medium text-ink no-underline transition-colors hover:text-red"
+        className={cn(
+          "inline-flex items-center gap-1 whitespace-nowrap text-[15px] font-medium no-underline transition-colors hover:text-red",
+          childActive ? "text-gold" : "text-ink",
+        )}
       >
         {item.label}
         <ChevronDown
@@ -110,7 +152,14 @@ function NavDropdown({ item }: { item: NavItem }) {
         />
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-50 pt-3">
+        // Menus near the left of the bar (Programs) open to the right so
+        // they don't run under the logo; the rest open to the left.
+        <div
+          className={cn(
+            "absolute top-full z-50 pt-3",
+            item.href ? "left-0" : "right-0",
+          )}
+        >
           {/* Capped to the space below the header so long lists (Press)
               scroll inside the panel instead of running off-screen. */}
           <ul className="max-h-[calc(100svh-7rem)] w-[24rem] max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-cream p-2 shadow-soft">
@@ -123,11 +172,9 @@ function NavDropdown({ item }: { item: NavItem }) {
                     isCta ? "mt-1 border-t border-border pt-1" : undefined
                   }
                 >
-                  <a
-                    href={child.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => child.href && trackOutbound(child.href)}
+                  <DropdownLink
+                    item={child}
+                    onNavigate={() => setOpen(false)}
                     className={cn(
                       "block rounded-xl px-3 py-2.5 no-underline transition-colors hover:bg-warm-white",
                       isCta && "font-semibold text-red hover:text-red-deep"
@@ -148,7 +195,7 @@ function NavDropdown({ item }: { item: NavItem }) {
                         </span>
                       </>
                     )}
-                  </a>
+                  </DropdownLink>
                 </li>
               );
             })}
@@ -190,14 +237,9 @@ function MobileNavGroup({
         <ul className="mb-2 ml-3 mt-1 space-y-1 border-l border-border pl-4">
           {(item.children ?? []).map((child) => (
             <li key={child.href}>
-              <a
-                href={child.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  if (child.href) trackOutbound(child.href);
-                  onNavigate();
-                }}
+              <DropdownLink
+                item={child}
+                onNavigate={onNavigate}
                 className="block rounded-lg px-2 py-2 no-underline transition-colors hover:bg-warm-white"
               >
                 <span className="block text-[15px] font-medium leading-snug text-ink">
@@ -208,7 +250,7 @@ function MobileNavGroup({
                     {child.sublabel}
                   </span>
                 )}
-              </a>
+              </DropdownLink>
             </li>
           ))}
         </ul>

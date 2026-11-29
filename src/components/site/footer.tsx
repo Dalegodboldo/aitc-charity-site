@@ -152,7 +152,9 @@ export function Footer() {
               {primaryNav
                 .filter(
                   (item) =>
-                    !item.children &&
+                    // Dropdowns show only if they have their own page
+                    // (Programs yes, Press no).
+                    (!item.children || item.href) &&
                     item.href !== "/blog" &&
                     item.href !== "/mouseketeer-roundup",
                 )

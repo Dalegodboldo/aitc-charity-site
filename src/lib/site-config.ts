@@ -62,6 +62,19 @@ export const siteConfig = {
   },
 } as const;
 
+/** Site-wide campaign bar shown above the header on every page except
+ *  the one it links to. Set `enabled: false` to take it down. */
+export const campaignBanner = {
+  enabled: true,
+  href: "/playground-fund",
+  lead: "GivingTuesday, December 1.",
+  text: "PayPal matches eligible gifts to The Playground Fund.",
+  /** Shorter wording for phones. */
+  leadShort: "GivingTuesday, Dec. 1.",
+  textShort: "PayPal matches eligible gifts.",
+  cta: "Learn more",
+} as const;
+
 /** A nav item is either an internal route or an outbound link. The
  *  header and footer renderers branch on `external` to pick <Link>
  *  vs. <a target="_blank">. `mobileOnly` items are hidden from the
@@ -75,12 +88,29 @@ export type NavItem = {
   sublabel?: string;
   external?: boolean;
   mobileOnly?: boolean;
-  /** When present, this item renders as a dropdown of these links. */
+  /** When present, this item renders as a dropdown of these links.
+   *  Children open in a new tab only when marked `external`. A dropdown
+   *  parent that also has an `href` still shows in the footer. */
   children?: NavItem[];
 };
 
 export const primaryNav: readonly NavItem[] = [
-  { href: "/programs", label: "Programs" },
+  {
+    href: "/programs",
+    label: "Programs",
+    children: [
+      {
+        href: "/programs",
+        label: "All Programs",
+        sublabel: "Programs & Initiatives",
+      },
+      {
+        href: "/playground-fund",
+        label: "The Playground Fund",
+        sublabel: "Young Artist Scholarship Fund",
+      },
+    ],
+  },
   { href: "/impact", label: "Impact" },
   { href: "/about", label: "About" },
   { href: "/our-why", label: "Our Why" },

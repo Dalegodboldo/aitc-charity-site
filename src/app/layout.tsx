@@ -7,6 +7,7 @@ import { BookModal } from "@/components/site/book-modal";
 import { ChatBubble } from "@/components/chat/chat-bubble";
 import { ChatProvider } from "@/components/chat/chat-context";
 import { DonateModal } from "@/components/site/donate-modal";
+import { CampaignBanner } from "@/components/site/campaign-banner";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import "./globals.css";
@@ -142,6 +143,7 @@ export default function RootLayout({
         {/* ChatProvider wraps everything so the floating bubble and
             the /chat page share one conversation across navigation. */}
         <ChatProvider>
+          <CampaignBanner />
           <Header />
           <main id="main" className="flex flex-1 flex-col">
             {children}
