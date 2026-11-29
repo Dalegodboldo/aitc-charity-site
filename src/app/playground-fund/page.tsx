@@ -1085,9 +1085,12 @@ export default function PlaygroundFundPage() {
         </ul>
       </Section>
 
-      {/* 8. Our Founding Partner */}
+      {/* 8. Our Founding Partner. Row 1: partner copy (left) and the
+          studio photo (right), vertically centered so the two sides
+          balance. Row 2: the Young Artist Scholarship Fund note as a
+          full-width band on the same two-column grid. Stacks on phones. */}
       <Section className="bg-ink text-white">
-        <div className="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-16">
+        <div className="grid items-center gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-16">
           <div>
             <span className="inline-flex items-center rounded-full bg-[#EF4D28] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
               Founding Partner
@@ -1118,25 +1121,23 @@ export default function PlaygroundFundPage() {
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </a>
           </div>
-          <div className="self-end">
-            <MediaSlot
-              {...slot}
-              media={MEDIA.studio}
-              placeholder="Photo: The Playground studio in Century City"
-              dark
-              className="mb-6"
-            />
-            <div className="rounded-2xl border border-zinc-700 p-7 sm:p-8">
-              <h3 className="font-display text-2xl font-medium leading-snug text-white">
-                About the Young Artist Scholarship Fund
-              </h3>
-              <p className="mt-4 text-[16px] leading-relaxed text-zinc-300">
-                AITCF raises every dollar, decides every award and pays tuition
-                directly to partner schools. The Playground Fund is the first
-                named fund. More partners will follow.
-              </p>
-            </div>
-          </div>
+          <MediaSlot
+            {...slot}
+            media={MEDIA.studio}
+            placeholder="Photo: The Playground studio in Century City"
+            dark
+          />
+        </div>
+
+        <div className="mt-14 grid gap-4 border-t border-zinc-700 pt-10 min-[900px]:grid-cols-2 min-[900px]:gap-16">
+          <h3 className="font-display text-2xl font-medium leading-snug text-white">
+            About the Young Artist Scholarship Fund
+          </h3>
+          <p className="text-[16px] leading-relaxed text-zinc-300">
+            AITCF raises every dollar, decides every award and pays tuition
+            directly to partner schools. The Playground Fund is the first named
+            fund. More partners will follow.
+          </p>
         </div>
       </Section>
 
