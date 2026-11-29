@@ -379,12 +379,6 @@ const COSTS = [
   },
 ];
 
-const MATCHES = [
-  { give: "$10", becomes: "$20" },
-  { give: "$50", becomes: "$100" },
-  { give: "$100", becomes: "$200" },
-  { give: "$250", becomes: "$500" },
-];
 
 const linkClass =
   "font-semibold underline decoration-1 underline-offset-2 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -534,82 +528,57 @@ function DonateBox() {
   return (
     <div
       id="donate"
-      className="scroll-mt-28 rounded-2xl border-t-4 border-red bg-white p-7 text-ink shadow-soft sm:p-10"
+      className="mx-auto max-w-xl scroll-mt-28 rounded-2xl border-t-4 border-red bg-white p-7 text-ink shadow-soft sm:p-9"
     >
-      <div className="grid gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-14">
-        <div>
-          <h2 className="font-display text-4xl font-medium leading-tight tracking-tight">
-            Help launch the fund
-          </h2>
+      <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+        Help launch the fund
+      </h2>
 
-          <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border-2 border-[#E8D3A6] bg-[#FBF4E6] px-5 py-4">
-            <p className="font-display text-5xl font-medium leading-none">
-              $25
-            </p>
-            <p className="text-right">
-              <span className="block font-display text-2xl font-medium leading-tight">
-                becomes $50
-              </span>
-              <span className="block text-sm text-zinc-700">
-                when PayPal matches it
-              </span>
-            </p>
-          </div>
+      <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border-2 border-[#E8D3A6] bg-[#FBF4E6] px-5 py-4">
+        <p className="font-display text-5xl font-medium leading-none">$25</p>
+        <p className="text-right">
+          <span className="block font-display text-2xl font-medium leading-tight">
+            becomes $50
+          </span>
+          <span className="block text-sm text-zinc-700">
+            when PayPal matches it
+          </span>
+        </p>
+      </div>
 
-          <TrackedOutboundLink
-            href={siteConfig.external.paypalGive}
+      <TrackedOutboundLink
+        href={siteConfig.external.paypalGive}
+        target="_blank"
+        rel="noopener"
+        className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+      >
+        Give with PayPal
+        <ArrowUpRight className="h-4 w-4" aria-hidden />
+      </TrackedOutboundLink>
+
+      <div className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-zinc-600">
+        <p>
+          Opens PayPal&rsquo;s giving page for Always In The Club Foundation in
+          a new tab. PayPal covers all transaction fees.
+        </p>
+        <p>
+          PayPal matches eligible gifts up to $250 per donor, up to $10,000 per
+          charity.{" "}
+          <a
+            href={siteConfig.external.paypalMatchTerms}
             target="_blank"
             rel="noopener"
-            className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+            className={cn(linkClass, "text-red focus-visible:outline-red")}
           >
-            Give with PayPal
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </TrackedOutboundLink>
-          <p className="mt-3 text-[13px] leading-relaxed text-zinc-600">
-            Opens PayPal&rsquo;s giving page for Always In The Club Foundation
-            in a new tab. PayPal covers all transaction fees.
-          </p>
-        </div>
-
-        <div className="flex flex-col">
-          <ul className="divide-y divide-zinc-200 border-y border-zinc-200">
-            {MATCHES.map((m) => (
-              <li
-                key={m.give}
-                className="flex items-center justify-between py-4 text-base"
-              >
-                <span className="font-semibold">Give {m.give}</span>
-                <span className="text-zinc-700">
-                  <span className="font-display text-xl font-medium text-ink">
-                    {m.becomes}
-                  </span>{" "}
-                  with the match
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-5 space-y-2.5 text-[13px] leading-relaxed text-zinc-600">
-            <p>
-              PayPal matches eligible gifts up to $250 per donor, up to $10,000
-              per charity.{" "}
-              <a
-                href={siteConfig.external.paypalMatchTerms}
-                target="_blank"
-                rel="noopener"
-                className={cn(linkClass, "text-red focus-visible:outline-red")}
-              >
-                Terms apply.
-              </a>
-            </p>
-            <p>
-              GivingTuesday gifts support AITCF&rsquo;s launch of its Young
-              Artist Scholarship Fund, starting with The Playground Fund. That
-              covers the first scholarships and the work of opening the fund.
-              Always In The Club Foundation is a 501(c)(3) public charity, EIN
-              85-4015614.
-            </p>
-          </div>
-        </div>
+            Terms apply.
+          </a>
+        </p>
+        <p>
+          GivingTuesday gifts support AITCF&rsquo;s launch of its Young Artist
+          Scholarship Fund, starting with The Playground Fund. That covers the
+          first scholarships and the work of opening the fund. Always In The
+          Club Foundation is a 501(c)(3) public charity, EIN 85-4015614.
+        </p>
       </div>
     </div>
   );
