@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
+import {
+  PGF_DESCRIPTION,
+  PGF_TITLE,
+  pgfShareMetadata,
+} from "@/lib/playground-fund/share";
 
 /**
  * Password form shown at /playground-fund (via src/proxy.ts) until the
  * visitor enters the review password.
  */
 export const metadata: Metadata = {
-  title: { absolute: "The Playground Fund | Always In The Club Foundation" },
+  title: { absolute: PGF_TITLE },
+  description: PGF_DESCRIPTION,
   robots: { index: false, follow: false },
+  // Same link preview as the real page, so shared links look right
+  // while it is locked.
+  ...pgfShareMetadata,
 };
 
 export default async function PlaygroundFundAccessPage({

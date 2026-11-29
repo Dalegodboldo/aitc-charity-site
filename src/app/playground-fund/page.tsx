@@ -15,6 +15,11 @@ import {
 import { NotifyForm } from "@/components/site/playground-fund/notify-form";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
 import { siteConfig } from "@/lib/site-config";
+import {
+  PGF_DESCRIPTION,
+  PGF_TITLE,
+  pgfShareMetadata,
+} from "@/lib/playground-fund/share";
 import { cn } from "@/lib/utils";
 
 /**
@@ -232,38 +237,14 @@ const INSIDE_SLOTS = [
   "inside6",
 ] as const;
 
-const TITLE = "The Playground Fund | Always In The Club Foundation";
-const DESCRIPTION =
-  "The Playground Fund pays tuition for young performers whose families can't afford it. We're launching it on GivingTuesday, and PayPal matches eligible gifts up to $250.";
-
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
+  title: { absolute: PGF_TITLE },
+  description: PGF_DESCRIPTION,
   alternates: { canonical: "/playground-fund" },
   // Password protected while in review (src/proxy.ts). Remove this when
   // the page opens to the public.
   robots: { index: false, follow: false },
-  openGraph: {
-    type: "website",
-    url: "/playground-fund",
-    siteName: siteConfig.name,
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [
-      {
-        url: "/images/mmc89_mmc30.png",
-        width: 1200,
-        height: 630,
-        alt: "Mouseketeers reunited on stage under the MMC'89 logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/images/mmc89_mmc30.png"],
-  },
+  ...pgfShareMetadata,
 };
 
 /* ---------------------------------------------------------------
