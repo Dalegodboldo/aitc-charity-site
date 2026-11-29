@@ -43,6 +43,13 @@ export const siteConfig = {
       "https://aitc-annual-report-2024.my.canva.site/aitcf-2024-digital-annual-report",
     linktree: "https://linktr.ee/alwaysintheclub",
     clubMembership: "https://www.mickeymouseclubreunion.com/club-membership",
+    /** AITCF's PayPal Giving Fund page set up for PayPal's GivingTuesday
+     *  match. The Playground Fund page links straight to it (never
+     *  embedded) so gifts get the best chance of being matched. */
+    paypalGive:
+      "https://www.paypal.com/fundraiser/128347937940251433/charity/4412245",
+    /** PayPal's GivingTuesday match campaign page (terms). */
+    paypalMatchTerms: "https://www.paypal.com/fundraiser/128347937940251433",
     pressRoom:
       "https://www.einpresswire.com/newsroom/mmc_89___always_in_the_club_foundation/",
   },
