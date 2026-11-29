@@ -564,10 +564,6 @@ function DonateBox() {
 
       <div className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-zinc-600">
         <p>
-          Opens PayPal&rsquo;s giving page for Always In The Club Foundation in
-          a new tab. PayPal covers all transaction fees.
-        </p>
-        <p>
           PayPal matches eligible gifts up to $250 per donor, up to $10,000 per
           charity.{" "}
           <a
@@ -578,12 +574,6 @@ function DonateBox() {
           >
             Terms apply.
           </a>
-        </p>
-        <p>
-          GivingTuesday gifts support AITCF&rsquo;s launch of its Young Artist
-          Scholarship Fund, starting with The Playground Fund. That covers the
-          first scholarships and the work of opening the fund. Always In The
-          Club Foundation is a 501(c)(3) public charity, EIN 85-4015614.
         </p>
       </div>
     </div>
@@ -1099,6 +1089,13 @@ export default function PlaygroundFundPage() {
                 Give with PayPal
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </TrackedOutboundLink>
+              <p className="mt-4 text-[13px] leading-relaxed text-zinc-600">
+                GivingTuesday gifts support AITCF&rsquo;s launch of its Young
+                Artist Scholarship Fund, starting with The Playground Fund. That
+                covers the first scholarships and the work of opening the fund.
+                Always In The Club Foundation is a 501(c)(3) public charity, EIN
+                85-4015614.
+              </p>
             </div>
           </div>
           <div className="rounded-2xl border border-zinc-200 p-7 sm:p-8">
