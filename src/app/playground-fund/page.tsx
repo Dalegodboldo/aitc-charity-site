@@ -155,8 +155,7 @@ const STEPS = [
 const SCHOLAR_GETS = [
   "24 weekly workshops in acting, voice and audition technique",
   "An industry showcase for agents and managers",
-  "A red carpet premiere of their class work at AMC Theatres",
-  "A diploma and video of their work and progress",
+  "A video of their work and progress",
   "Mentoring from AITCF, whose mentors have trained more than 3,500 students",
 ];
 
@@ -606,20 +605,26 @@ export default function PlaygroundFundPage() {
               classes and finish the year the same way.
             </p>
           </div>
-          <ul className="divide-y divide-zinc-300 border-y border-zinc-300">
-            {SCHOLAR_GETS.map((item) => (
-              <li
-                key={item}
-                className="flex gap-4 py-4 text-[16px] leading-relaxed"
-              >
-                <span
-                  aria-hidden
-                  className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-red"
-                />
-                {item}
-              </li>
-            ))}
-          </ul>
+          <div>
+            <ul className="divide-y divide-zinc-300 border-y border-zinc-300">
+              {SCHOLAR_GETS.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-4 py-4 text-[16px] leading-relaxed"
+                >
+                  <span
+                    aria-hidden
+                    className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-red"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[15px] leading-relaxed text-zinc-700">
+              Scholars who complete the two-year program also earn a diploma and
+              a red carpet premiere of their class work at AMC Theatres.
+            </p>
+          </div>
         </div>
       </Section>
 
