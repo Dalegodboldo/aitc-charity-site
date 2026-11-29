@@ -539,6 +539,10 @@ function DonateBox() {
       <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
         Help launch the fund
       </h2>
+      <p className="mt-3 text-[15px] leading-relaxed text-zinc-700">
+        PayPal matches eligible gifts up to $250 per donor, up to $10,000 per
+        charity.
+      </p>
 
       <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border-2 border-[#E8D3A6] bg-[#FBF4E6] px-5 py-4">
         <p className="font-display text-5xl font-medium leading-none">$25</p>
@@ -562,20 +566,16 @@ function DonateBox() {
         <ArrowUpRight className="h-4 w-4" aria-hidden />
       </TrackedOutboundLink>
 
-      <div className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-zinc-600">
-        <p>
-          PayPal matches eligible gifts up to $250 per donor, up to $10,000 per
-          charity.{" "}
-          <a
-            href={siteConfig.external.paypalMatchTerms}
-            target="_blank"
-            rel="noopener"
-            className={cn(linkClass, "text-red focus-visible:outline-red")}
-          >
-            Terms apply.
-          </a>
-        </p>
-      </div>
+      <p className="mt-4 text-center text-[13px] leading-relaxed text-zinc-600">
+        <a
+          href={siteConfig.external.paypalMatchTerms}
+          target="_blank"
+          rel="noopener"
+          className={cn(linkClass, "text-red focus-visible:outline-red")}
+        >
+          PayPal match terms apply.
+        </a>
+      </p>
     </div>
   );
 }
