@@ -54,7 +54,7 @@ const MEDIA: Record<
   | "garyMmc"
   | "classInSession"
   | "workshop"
-  | "showcase"
+  | "graduate2"
   | "graduate"
   | "inside1"
   | "inside2"
@@ -88,7 +88,11 @@ const MEDIA: Record<
     src: "/images/playground/playground-workshop.jpg",
     alt: "Playground students raising their hands during a workshop",
   },
-  showcase: null,
+  graduate2: {
+    kind: "image",
+    src: "/images/playground/aidan-graduation-gary-spatz.jpg",
+    alt: "Aidan, a two-year graduate, with Gary Spatz and his Excellence in Acting award",
+  },
   graduate: {
     kind: "image",
     src: "/images/playground/hannah-graduation-gary-spatz.jpg",
@@ -879,8 +883,8 @@ export default function PlaygroundFundPage() {
           />
           <MediaSlot
             {...slot}
-            media={MEDIA.showcase}
-            placeholder="Photo: industry showcase for agents and managers"
+            media={MEDIA.graduate2}
+            placeholder="Photo: a two-year graduate with Gary Spatz"
             aspect="square"
             sizes="(min-width: 640px) 380px, 100vw"
           />
