@@ -11,6 +11,8 @@ export type Media =
       src: string;
       /** Names adults only, minors by first name. */
       alt: string;
+      /** Which part stays in frame when cropped, e.g. "center 30%". */
+      position?: string;
     }
   | {
       kind: "youtube";
@@ -135,6 +137,7 @@ export function MediaSlot({
         fill
         sizes={sizes}
         priority={priority}
+        style={media.position ? { objectPosition: media.position } : undefined}
         className="object-cover"
       />
     </div>

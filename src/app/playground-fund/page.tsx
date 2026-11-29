@@ -55,7 +55,7 @@ const MEDIA: Record<
   | "classInSession"
   | "workshop"
   | "showcase"
-  | "premiere"
+  | "graduate"
   | "inside1"
   | "inside2"
   | "inside3"
@@ -72,26 +72,65 @@ const MEDIA: Record<
     id: "jA28J9Scxqo",
     title: "Gary Spatz on The Playground and its mission",
   },
-  garyMmc: null,
-  classInSession: null,
-  workshop: null,
+  garyMmc: {
+    kind: "image",
+    src: "/images/playground/gary-spatz-mmc-cast.jpg",
+    alt: "Gary Spatz with Mickey Mouse Club cast members in the early 1990s",
+  },
+  classInSession: {
+    kind: "image",
+    src: "/images/playground/audition-skills-class.jpg",
+    alt: "An audition skills class on The Playground stage",
+    position: "center 40%",
+  },
+  workshop: {
+    kind: "image",
+    src: "/images/playground/playground-workshop.jpg",
+    alt: "Playground students raising their hands during a workshop",
+  },
   showcase: null,
-  premiere: null,
-  inside1: null,
-  inside2: null,
-  inside3: null,
+  graduate: {
+    kind: "image",
+    src: "/images/playground/hannah-graduation-gary-spatz.jpg",
+    alt: "Hannah, a two-year graduate, with Gary Spatz and her Excellence in Acting award",
+    position: "center 25%",
+  },
+  inside1: {
+    kind: "image",
+    src: "/images/playground/playground-on-camera-set.jpg",
+    alt: "Students rehearsing a scene on The Playground on-camera set",
+  },
+  inside2: {
+    kind: "image",
+    src: "/images/playground/sandlot-theater-costumes.jpg",
+    alt: "Three Playground students in costume at The Sandlot Theater",
+    position: "center 35%",
+  },
+  inside3: {
+    kind: "image",
+    src: "/images/playground/ian-snoop-feature.jpg",
+    alt: "Ian, a Playground student featured in the Snoop Dogg biopic Snoop",
+    position: "center 30%",
+  },
   inside4: null,
   inside5: null,
   inside6: null,
   classHighlights: null,
-  studio: null,
+  studio: {
+    kind: "image",
+    src: "/images/playground/playground-studio-doorway.jpg",
+    alt: "Looking into a class at The Playground studio",
+  },
   families: null,
 };
 
 /** Full-width banner photo behind the hero copy. A wide, landscape shot
  *  works best (2400px wide or more). The left side sits under the
  *  headline, so a busy left edge will be darkened by the overlay. */
-const HERO_BANNER: { src: string; alt: string } | null = null;
+const HERO_BANNER: { src: string; alt: string } | null = {
+  src: "/images/playground/playground-theater-class.jpg",
+  alt: "A class watching a scene on The Playground stage",
+};
 
 const slot = { showPlaceholder: SHOW_MEDIA_PLACEHOLDERS };
 const INSIDE_SLOTS = [
@@ -345,7 +384,7 @@ function HeroBanner() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-ink/70 min-[900px]:bg-gradient-to-r min-[900px]:from-ink/95 min-[900px]:via-ink/75 min-[900px]:to-ink/40" />
+        <div className="absolute inset-0 bg-ink/65 min-[900px]:bg-gradient-to-r min-[900px]:from-ink/90 min-[900px]:via-ink/60 min-[900px]:to-ink/25" />
       </div>
     );
   }
@@ -624,6 +663,7 @@ export default function PlaygroundFundPage() {
               {...slot}
               media={MEDIA.garyMmc}
               placeholder="Photo: Gary Spatz with the Mickey Mouse Club cast (archival)"
+              aspect="square"
               dark
               className="mb-8"
             />
@@ -768,18 +808,21 @@ export default function PlaygroundFundPage() {
             {...slot}
             media={MEDIA.workshop}
             placeholder="Photo: weekly acting workshop"
+            aspect="square"
             sizes="(min-width: 640px) 380px, 100vw"
           />
           <MediaSlot
             {...slot}
             media={MEDIA.showcase}
             placeholder="Photo: industry showcase for agents and managers"
+            aspect="square"
             sizes="(min-width: 640px) 380px, 100vw"
           />
           <MediaSlot
             {...slot}
-            media={MEDIA.premiere}
-            placeholder="Photo: red carpet premiere at AMC Theatres"
+            media={MEDIA.graduate}
+            placeholder="Photo: a two-year graduate with Gary Spatz"
+            aspect="square"
             sizes="(min-width: 640px) 380px, 100vw"
           />
         </div>
