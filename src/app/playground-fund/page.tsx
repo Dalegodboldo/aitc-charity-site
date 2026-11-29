@@ -39,6 +39,9 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/playground-fund" },
+  // Password protected while in review (src/proxy.ts). Remove this when
+  // the page opens to the public.
+  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     url: "/playground-fund",
