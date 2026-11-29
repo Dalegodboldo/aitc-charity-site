@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Raleway } from "next/font/google";
 import {
   ArrowRight,
@@ -254,13 +253,6 @@ export const metadata: Metadata = {
 const LIGHT_GOLD = "text-[#E3B864]";
 const ORANGE = "text-[#EF4D28]";
 
-const SECTION_LINKS = [
-  { href: "#why", label: "Why The Playground" },
-  { href: "#how", label: "How it works" },
-  { href: "#gift", label: "Where your gift goes" },
-  { href: "#apply", label: "Apply" },
-  { href: "#faq", label: "FAQ" },
-];
 
 const CREDITS = [
   {
@@ -560,44 +552,6 @@ function DonateBox() {
 export default function PlaygroundFundPage() {
   return (
     <>
-      {/* 2. Breadcrumb and section links */}
-      <div className="border-b border-zinc-200 bg-zinc-100">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-3 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-x-2 text-[13px] text-zinc-600">
-              <li>
-                <Link
-                  href="/programs"
-                  className="inline-flex min-h-11 items-center text-zinc-700 underline-offset-2 hover:text-red hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
-                >
-                  Programs
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li>Young Artist Scholarship Fund</li>
-              <li aria-hidden>/</li>
-              <li aria-current="page" className="font-semibold text-ink">
-                The Playground Fund
-              </li>
-            </ol>
-          </nav>
-          <nav aria-label="On this page">
-            <ul className="-mx-2 flex flex-wrap items-center text-[13px] font-medium">
-              {SECTION_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="inline-flex min-h-11 items-center rounded-md px-2 text-zinc-700 no-underline transition-colors hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </div>
-
       {/* 3. Hero */}
       <Section className="bg-ink pt-8 text-white lg:pt-10">
         <div className="grid items-center gap-10 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[900px]:gap-14">
