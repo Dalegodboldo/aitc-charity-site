@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
     // CDN. Used by the campaign-modal previews (content/campaigns/*.json).
     remotePatterns: [
       { protocol: "https", hostname: "static.wixstatic.com" },
+      // YouTube video thumbnails, used as click-to-play posters.
+      { protocol: "https", hostname: "i.ytimg.com" },
     ],
   },
   // The /photo-gallery page reads its file list via fs.readdirSync on

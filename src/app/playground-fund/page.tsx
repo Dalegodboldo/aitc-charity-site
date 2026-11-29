@@ -67,7 +67,11 @@ const MEDIA: Record<
   | "families",
   Media | null
 > = {
-  garyInterview: null,
+  garyInterview: {
+    kind: "youtube",
+    id: "jA28J9Scxqo",
+    title: "Gary Spatz on The Playground and its mission",
+  },
   garyMmc: null,
   classInSession: null,
   workshop: null,
