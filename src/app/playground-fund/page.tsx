@@ -160,6 +160,12 @@ const ARCHIVE_PHOTOS: {
     height: 500,
   },
   {
+    src: "/images/playground/gary-spatz-with-former-student.jpg",
+    alt: "Gary Spatz with a former student",
+    width: 192,
+    height: 201,
+  },
+  {
     src: "/images/playground/gary-spatz-on-set-script.jpg",
     alt: "Gary Spatz going over a script with a young actor on set",
     width: 340,
