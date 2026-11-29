@@ -658,25 +658,13 @@ export default function PlaygroundFundPage() {
               </p>
             </div>
           </div>
-          <div className="self-end">
-            <MediaSlot
-              {...slot}
-              media={MEDIA.garyMmc}
-              placeholder="Photo: Gary Spatz with the Mickey Mouse Club cast (archival)"
-              aspect="square"
-              dark
-              className="mb-8"
-            />
-            <div className="border-l-2 border-[#EF4D28] pl-6">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
-                On the Mickey Mouse Club, he coached
-              </p>
-              <p className="mt-3 font-display text-3xl font-medium leading-snug sm:text-[34px]">
-                Ryan Gosling, Keri Russell, Justin Timberlake, Nikki DeLoach,
-                Christina Aguilera, and more.
-              </p>
-            </div>
-          </div>
+          <MediaSlot
+            {...slot}
+            media={MEDIA.garyMmc}
+            placeholder="Photo: Gary Spatz with the Mickey Mouse Club cast (archival)"
+            aspect="square"
+            dark
+          />
         </div>
 
         <figure className="mt-14">
