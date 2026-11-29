@@ -8,6 +8,9 @@ const STORAGE_KEY = "aitc-book-modal-suppressed-until";
 const SUPPRESS_DAYS = 14;
 const DELAY_MS = 9_000; // ~9 seconds after first paint
 const BOOK_URL = "https://www.mickeymouseclubreunion.com/books";
+/** Pages where the promo never opens on its own (explicit clicks still
+ *  open it). */
+const NO_AUTO_OPEN_PATHS = ["/playground-fund"];
 
 /** Dispatch this event from anywhere on the page to open the BookModal
  *  on demand — bypasses the auto-open suppression so explicit clicks
@@ -42,7 +45,13 @@ export function BookModal() {
     } catch {
       // localStorage unavailable — fall through and show normally
     }
-    timer = setTimeout(() => setOpen(true), DELAY_MS);
+    timer = setTimeout(() => {
+      // Never auto-interrupt a giving page with the book promo. Checked
+      // at fire time because the layout (and this timer) survives
+      // client-side navigation.
+      if (NO_AUTO_OPEN_PATHS.includes(window.location.pathname)) return;
+      setOpen(true);
+    }, DELAY_MS);
     return () => {
       if (timer) clearTimeout(timer);
     };

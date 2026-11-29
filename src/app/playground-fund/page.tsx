@@ -1,0 +1,770 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Raleway } from "next/font/google";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { NotifyForm } from "@/components/site/playground-fund/notify-form";
+import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
+import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
+
+/**
+ * /playground-fund: The Playground Fund (Phase 1, GivingTuesday).
+ *
+ * Copy follows "The Playground Fund page: Claude Code build spec" word
+ * for word. Public copy rules from that spec: no em dashes, no
+ * semicolons, no application date, no goals or amount-raised bars,
+ * minors by first name only.
+ */
+
+// Raleway 900 is used only for THE PLAYGROUND wordmark, so it loads on
+// this page only.
+const raleway = Raleway({
+  subsets: ["latin"],
+  weight: ["900"],
+  display: "swap",
+});
+
+/** Approved photo of Gary coaching Playground students. Leave null until
+ *  AITCF has the approved image with consent for any minors shown. Alt
+ *  text names adults only, and minors by first name. */
+const HERO_PHOTO: { src: string; alt: string } | null = null;
+
+const TITLE = "The Playground Fund | Always In The Club Foundation";
+const DESCRIPTION =
+  "The Playground Fund pays tuition for young performers whose families can't afford it. We're launching it on GivingTuesday, and PayPal matches eligible gifts up to $250.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/playground-fund" },
+  openGraph: {
+    type: "website",
+    url: "/playground-fund",
+    siteName: siteConfig.name,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: "/images/mmc89_mmc30.png",
+        width: 1200,
+        height: 630,
+        alt: "Mouseketeers reunited on stage under the MMC'89 logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/images/mmc89_mmc30.png"],
+  },
+};
+
+/* ---------------------------------------------------------------
+   Design values from the spec. Site tokens are used where they
+   exist (red, ink, gold). The rest are page-specific.
+--------------------------------------------------------------- */
+const LIGHT_GOLD = "text-[#E3B864]";
+const ORANGE = "text-[#EF4D28]";
+
+const SECTION_LINKS = [
+  { href: "#why", label: "Why The Playground" },
+  { href: "#how", label: "How it works" },
+  { href: "#gift", label: "Where your gift goes" },
+  { href: "#apply", label: "Apply" },
+  { href: "#faq", label: "FAQ" },
+];
+
+const CREDITS = [
+  {
+    label: "Seven seasons",
+    title: "Roseanne",
+    line: "On-set acting coach to the show’s young cast.",
+  },
+  {
+    label: "Sister, Sister · Smart Guy",
+    title: "Tia, Tamera and Tahj Mowry",
+    line: "Acting coach to the Mowry siblings on both series.",
+  },
+  {
+    label: "The Suite Life of Zack & Cody",
+    title: "Dylan and Cole Sprouse",
+    line: "Acting coach for the Disney Channel series, 2004 to 2008.",
+  },
+  {
+    label: "The Jeff Foxworthy Show",
+    title: "Jonathan Lipnicki",
+    line: "Coached him on set for NBC.",
+  },
+  {
+    label: "Everybody Loves Raymond",
+    title: "The CBS sitcom’s kids",
+    line: "On-set acting coach, 2003 to 2005.",
+  },
+  {
+    label: "Film",
+    title: "Honey, I Shrunk the Kids · Super 8 · Judy Moody",
+    line: "Coaching for young casts on Disney and studio features.",
+  },
+];
+
+const FORMER_STUDENT_CREDITS = [
+  "This Is Us",
+  "Gossip Girl",
+  "Pretty Little Liars",
+  "That ’70s Show",
+  "Malcolm in the Middle",
+  "Buffy the Vampire Slayer",
+  "Full House",
+  "The Wonder Years",
+  "Jurassic Park",
+  "Spy Kids",
+  "Sleepless in Seattle",
+  "The Notebook",
+  "Million Dollar Baby",
+  "The Social Network",
+  "The Big Short",
+  "Super 8",
+  "The Kissing Booth",
+];
+
+const STEPS = [
+  {
+    title: "The Playground refers a student.",
+    body: "Staff identify admitted students whose families need help with tuition.",
+  },
+  {
+    title: "The family applies.",
+    body: "AITCF sends the family a private application.",
+  },
+  {
+    title: "A review panel decides.",
+    body: "Decisions come within two weeks. We award only from money already raised, so every award is fully funded.",
+  },
+  {
+    title: "AITCF pays the school.",
+    body: "Tuition goes straight to The Playground. Awards cover six months of weekly workshops and can be renewed.",
+  },
+];
+
+const SCHOLAR_GETS = [
+  "24 weekly workshops in acting, voice and audition technique",
+  "An industry showcase for agents and managers",
+  "A red carpet premiere of their class work at AMC Theatres",
+  "A diploma and video of their work and progress",
+  "Mentoring from AITCF, whose mentors have trained more than 3,500 students",
+];
+
+const COSTS = [
+  { amount: "$120", text: "covers about one week of workshops for one student." },
+  { amount: "$500", text: "covers about a month of weekly classes." },
+  {
+    amount: "About $2,800",
+    text: "funds a full six-month scholarship for a child. A teen’s full award is about $3,150.",
+  },
+];
+
+const MATCHES = [
+  { give: "$10", becomes: "$20" },
+  { give: "$50", becomes: "$100" },
+  { give: "$100", becomes: "$200" },
+  { give: "$250", becomes: "$500" },
+];
+
+const linkClass =
+  "font-semibold underline decoration-1 underline-offset-2 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+const FAQS: { q: string; a: ReactNode }[] = [
+  {
+    q: "How does the PayPal match work?",
+    a: (
+      <>
+        Starting December 1, PayPal matches eligible gifts up to $250 per
+        donor, and each charity can receive up to $10,000 in matching funds.
+        PayPal&rsquo;s terms apply.{" "}
+        <a
+          href={siteConfig.external.paypalMatchTerms}
+          target="_blank"
+          rel="noopener"
+          className={cn(linkClass, "text-red focus-visible:outline-red")}
+        >
+          Read PayPal&rsquo;s terms.
+        </a>
+      </>
+    ),
+  },
+  {
+    q: "What does my GivingTuesday gift pay for?",
+    a: "Launch gifts go to AITCF to open the Young Artist Scholarship Fund and award its first scholarships, starting with The Playground Fund. Once the fund is open, gifts made to it go to tuition, with 15% for running the fund.",
+  },
+  {
+    q: "Is my gift tax-deductible?",
+    a: "Yes, as allowed by law. Gifts made through PayPal go to PayPal Giving Fund, a 501(c)(3) charity, which sends your receipt and passes the gift to Always In The Club Foundation (EIN 85-4015614).",
+  },
+  {
+    q: "Does my money go to a family?",
+    a: "No. AITCF pays The Playground directly. Families never receive or handle scholarship money.",
+  },
+  {
+    q: "Who decides which students get awards?",
+    a: "A three-person AITCF review panel. The Playground refers students, and AITCF makes every decision.",
+  },
+  {
+    q: "How long does a scholarship last?",
+    a: "Six months, or 24 weekly workshops. Scholars who keep up at least 70% attendance can apply to renew.",
+  },
+];
+
+/* ---------------------------------------------------------------
+   Small layout helpers
+--------------------------------------------------------------- */
+
+/** 1200px content width, 32px side padding (20px on small phones so
+ *  nothing scrolls sideways), 88 to 96px vertical padding. Anchored
+ *  sections get scroll margin so the sticky header doesn't cover them. */
+function Section({
+  id,
+  className,
+  children,
+}: {
+  id?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      className={cn("scroll-mt-24 py-[88px] lg:py-24", className)}
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">{children}</div>
+    </section>
+  );
+}
+
+function Eyebrow({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <p
+      className={cn(
+        "text-[12px] font-semibold uppercase tracking-[0.22em] text-red",
+        className,
+      )}
+    >
+      {children}
+    </p>
+  );
+}
+
+function H2({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <h2
+      className={cn(
+        "font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl",
+        className,
+      )}
+    >
+      {children}
+    </h2>
+  );
+}
+
+/** THE PLAYGROUND (FUND) wordmark in Raleway 900, "PLAYGROUND" in
+ *  orange. Used on dark backgrounds only. */
+function Wordmark({
+  fund = false,
+  className,
+}: {
+  fund?: boolean;
+  className?: string;
+}) {
+  return (
+    <p
+      className={cn(
+        raleway.className,
+        "font-black uppercase leading-none tracking-[0.04em] text-white",
+        className,
+      )}
+    >
+      The <span className={ORANGE}>Playground</span>
+      {fund && " Fund"}
+    </p>
+  );
+}
+
+/* ---------------------------------------------------------------
+   Donate box (#donate)
+--------------------------------------------------------------- */
+function DonateBox() {
+  return (
+    <div
+      id="donate"
+      className="scroll-mt-28 rounded-2xl border-t-4 border-red bg-white p-7 text-ink shadow-soft sm:p-8"
+    >
+      <h2 className="font-display text-3xl font-medium leading-tight tracking-tight">
+        Help launch the fund
+      </h2>
+
+      <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border-2 border-[#E8D3A6] bg-[#FBF4E6] px-5 py-4">
+        <p className="font-display text-5xl font-medium leading-none">$25</p>
+        <p className="text-right">
+          <span className="block font-display text-2xl font-medium leading-tight">
+            becomes $50
+          </span>
+          <span className="block text-sm text-zinc-700">
+            when PayPal matches it
+          </span>
+        </p>
+      </div>
+
+      <ul className="mt-4 divide-y divide-zinc-200 border-y border-zinc-200">
+        {MATCHES.map((m) => (
+          <li
+            key={m.give}
+            className="flex items-center justify-between py-3 text-[15px]"
+          >
+            <span className="font-semibold">Give {m.give}</span>
+            <span className="text-zinc-700">
+              <span className="font-display text-lg font-medium text-ink">
+                {m.becomes}
+              </span>{" "}
+              with the match
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <TrackedOutboundLink
+        href={siteConfig.external.paypalGive}
+        target="_blank"
+        rel="noopener"
+        className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+      >
+        Give with PayPal
+        <ArrowUpRight className="h-4 w-4" aria-hidden />
+      </TrackedOutboundLink>
+
+      <div className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-zinc-600">
+        <p>
+          Opens PayPal&rsquo;s giving page for Always In The Club Foundation in
+          a new tab. PayPal covers all transaction fees.
+        </p>
+        <p>
+          PayPal matches eligible gifts up to $250 per donor, up to $10,000 per
+          charity.{" "}
+          <a
+            href={siteConfig.external.paypalMatchTerms}
+            target="_blank"
+            rel="noopener"
+            className={cn(linkClass, "text-red focus-visible:outline-red")}
+          >
+            Terms apply.
+          </a>
+        </p>
+        <p>
+          GivingTuesday gifts support AITCF&rsquo;s launch of its Young Artist
+          Scholarship Fund, starting with The Playground Fund. That covers the
+          first scholarships and the work of opening the fund. Always In The
+          Club Foundation is a 501(c)(3) public charity, EIN 85-4015614.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------
+   Page
+--------------------------------------------------------------- */
+export default function PlaygroundFundPage() {
+  return (
+    <>
+      {/* 2. Breadcrumb and section links */}
+      <div className="border-b border-zinc-200 bg-zinc-100">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-3 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-x-2 text-[13px] text-zinc-600">
+              <li>
+                <Link
+                  href="/programs"
+                  className="inline-flex min-h-11 items-center text-zinc-700 underline-offset-2 hover:text-red hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
+                >
+                  Programs
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li>Young Artist Scholarship Fund</li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="font-semibold text-ink">
+                The Playground Fund
+              </li>
+            </ol>
+          </nav>
+          <nav aria-label="On this page">
+            <ul className="-mx-2 flex flex-wrap items-center text-[13px] font-medium">
+              {SECTION_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="inline-flex min-h-11 items-center rounded-md px-2 text-zinc-700 no-underline transition-colors hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      {/* 3. Hero */}
+      <Section className="bg-ink text-white">
+        <div className="grid items-start gap-12 min-[900px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] min-[900px]:gap-14">
+          <div>
+            <div className="flex flex-wrap gap-2.5">
+              <span className="inline-flex items-center rounded-full border border-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">
+                GivingTuesday, December 1
+              </span>
+              <span className="inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
+                PayPal matches eligible gifts
+              </span>
+            </div>
+
+            <Wordmark fund className="mt-8 text-[22px] sm:text-[26px]" />
+
+            <h1 className="mt-5 text-white font-display text-[40px] font-medium leading-[1.08] tracking-tight sm:text-[54px]">
+              He coached the Mouseketeers.
+              <span className={cn("block", LIGHT_GOLD)}>
+                Help a kid get into his class.
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-[38rem] text-[17px] leading-relaxed text-zinc-300">
+              Gary Spatz was the acting coach on Disney Channel&rsquo;s Mickey
+              Mouse Club, working with Ryan Gosling, Keri Russell and Justin
+              Timberlake. His students over the years also include Joseph
+              Gordon-Levitt, Elijah Wood and two-time Oscar winner Hilary
+              Swank. Today he runs The Playground, his acting conservatory in
+              Los Angeles.
+            </p>
+            <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-white">
+              The Playground Fund pays tuition for young performers whose
+              families can&rsquo;t afford it. We&rsquo;re launching it on
+              GivingTuesday, and PayPal matches eligible gifts up to $250.
+            </p>
+
+            <a
+              href="#why"
+              className={cn(
+                "mt-6 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3B864]",
+                LIGHT_GOLD,
+              )}
+            >
+              Meet Gary and The Playground
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </a>
+
+            {HERO_PHOTO && (
+              <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl">
+                <Image
+                  src={HERO_PHOTO.src}
+                  alt={HERO_PHOTO.alt}
+                  fill
+                  sizes="(min-width: 900px) 640px, 100vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            )}
+          </div>
+
+          <DonateBox />
+        </div>
+      </Section>
+
+      {/* 4. Why The Playground */}
+      <Section id="why" className="bg-[#181817] text-white">
+        <div className="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-16">
+          <div>
+            <Eyebrow className={LIGHT_GOLD}>Why The Playground</Eyebrow>
+            <H2 className="mt-4 text-white">Thirty years of coaching young actors</H2>
+            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-zinc-300">
+              <p>
+                From 1990 to 1995 he was the acting coach on Disney
+                Channel&rsquo;s Mickey Mouse Club and a creative consultant to
+                the network.
+              </p>
+              <p>
+                He has coached young actors for more than 30 years, on set and
+                in class, and founded The Playground in Century City in 2005.
+                So AITCF&rsquo;s first scholarship partner is the school built
+                by the coach who trained the Club.
+              </p>
+            </div>
+          </div>
+          <div className="self-end border-l-2 border-[#EF4D28] pl-6">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+              On the Mickey Mouse Club, he coached
+            </p>
+            <p className="mt-3 font-display text-3xl font-medium leading-snug sm:text-[34px]">
+              Ryan Gosling, Keri Russell, Justin Timberlake, Nikki DeLoach,
+              Christina Aguilera, and more.
+            </p>
+          </div>
+        </div>
+
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CREDITS.map((c) => (
+            <li
+              key={c.title}
+              className="rounded-2xl border border-zinc-700 bg-white/[0.03] p-6"
+            >
+              <p
+                className={cn(
+                  "text-[11px] font-semibold uppercase tracking-[0.16em]",
+                  LIGHT_GOLD,
+                )}
+              >
+                {c.label}
+              </p>
+              <p className="mt-2 font-display text-xl font-medium leading-snug">
+                {c.title}
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-zinc-400">
+                {c.line}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-14 grid gap-10 min-[900px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] min-[900px]:items-center">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+              His former students have worked on
+            </p>
+            <p className="mt-3 text-[16px] leading-relaxed text-zinc-200">
+              {FORMER_STUDENT_CREDITS.join(" · ")}
+            </p>
+          </div>
+          <figure className="rounded-2xl border border-zinc-700 p-7">
+            <blockquote className="font-display text-3xl font-medium italic leading-snug">
+              &ldquo;The best class for kids.&rdquo;
+            </blockquote>
+            <figcaption className="mt-3 text-sm text-zinc-400">
+              Backstage, on The Playground
+            </figcaption>
+          </figure>
+        </div>
+      </Section>
+
+      {/* 5. How it works */}
+      <Section id="how" className="bg-white text-ink">
+        <H2 className="max-w-3xl">
+          From referral to first class in about two weeks
+        </H2>
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s, i) => (
+            <li
+              key={s.title}
+              className="rounded-2xl border border-zinc-200 p-6"
+            >
+              <p className="font-display text-4xl font-medium text-red">
+                {i + 1}
+              </p>
+              <p className="mt-3 text-lg font-semibold leading-snug">
+                {s.title}
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-zinc-700">
+                {s.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* 6. What a scholar gets */}
+      <Section className="bg-zinc-100 text-ink">
+        <div className="grid gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-16">
+          <div>
+            <H2>The same training as every Playground student</H2>
+            <p className="mt-6 text-[17px] leading-relaxed text-zinc-700">
+              Scholars aren&rsquo;t a separate track. They sit in the same
+              classes and finish the year the same way.
+            </p>
+          </div>
+          <ul className="divide-y divide-zinc-300 border-y border-zinc-300">
+            {SCHOLAR_GETS.map((item) => (
+              <li
+                key={item}
+                className="flex gap-4 py-4 text-[16px] leading-relaxed"
+              >
+                <span
+                  aria-hidden
+                  className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-red"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      {/* 7. Where your gift goes */}
+      <Section id="gift" className="bg-white text-ink">
+        <H2 className="max-w-3xl">
+          Launch gifts open the fund. Fund gifts pay tuition.
+        </H2>
+
+        <div className="mt-12 grid gap-6 min-[900px]:grid-cols-2">
+          <div className="rounded-2xl border-2 border-gold p-7 sm:p-8">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
+              GivingTuesday launch
+            </p>
+            <h3 className="mt-3 font-display text-2xl font-medium leading-snug">
+              Your gift, plus PayPal&rsquo;s match
+            </h3>
+            <p className="mt-4 text-[16px] leading-relaxed text-zinc-700">
+              Gifts made during the launch go to AITCF to get the fund running
+              and award the first scholarships. That includes setting up
+              applications, the review panel and mentoring for scholars.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-zinc-200 p-7 sm:p-8">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
+              Once the fund is open
+            </p>
+            <h3 className="mt-3 font-display text-2xl font-medium leading-snug">
+              85 cents of every dollar pays tuition
+            </h3>
+            <div
+              role="img"
+              aria-label="85% scholarships, 15% running the fund"
+              className="mt-5 flex h-4 overflow-hidden rounded-full"
+            >
+              <span className="h-full w-[85%] bg-red" />
+              <span className="h-full w-[15%] bg-gold" />
+            </div>
+            <div className="mt-2 flex justify-between text-[13px] font-semibold text-zinc-700">
+              <span>85% scholarships</span>
+              <span>15%</span>
+            </div>
+            <p className="mt-4 text-[16px] leading-relaxed text-zinc-700">
+              Gifts made to The Playground Fund itself go to scholarships. The
+              other 15 cents runs the fund: reviewing applications, mentoring
+              scholars and reporting back to donors.
+            </p>
+          </div>
+        </div>
+
+        <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+          {COSTS.map((c) => (
+            <li
+              key={c.amount}
+              className="rounded-2xl bg-zinc-100 p-6 text-[16px] leading-relaxed text-zinc-700"
+            >
+              <span className="block font-display text-3xl font-medium text-ink">
+                {c.amount}
+              </span>
+              <span className="mt-2 block">{c.text}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* 8. Our Founding Partner */}
+      <Section className="bg-ink text-white">
+        <div className="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-16">
+          <div>
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="inline-flex items-center rounded-full bg-[#EF4D28] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
+                Founding Partner
+              </span>
+              <Wordmark className="text-[22px]" />
+            </div>
+            <H2 className="mt-6 text-white">Our Founding Partner</H2>
+            <p className="mt-6 text-[17px] leading-relaxed text-zinc-300">
+              The Playground refers students to the fund, contributes 10% of
+              each scholar&rsquo;s tuition and makes an annual Founding Partner
+              gift to AITCF.
+            </p>
+            <a
+              href="https://theplayground.com/"
+              target="_blank"
+              rel="noopener"
+              className={cn(
+                "mt-6 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3B864]",
+                LIGHT_GOLD,
+              )}
+            >
+              Visit theplayground.com
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
+          </div>
+          <div className="self-end rounded-2xl border border-zinc-700 p-7 sm:p-8">
+            <h3 className="font-display text-2xl font-medium leading-snug text-white">
+              About the Young Artist Scholarship Fund
+            </h3>
+            <p className="mt-4 text-[16px] leading-relaxed text-zinc-300">
+              AITCF raises every dollar, decides every award and pays tuition
+              directly to partner schools. The Playground Fund is the first
+              named fund. More partners will follow.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* 9a. For families */}
+      <Section id="apply" className="bg-zinc-100 text-ink">
+        <div className="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-16">
+          <div>
+            <H2>Applications open soon</H2>
+            <p className="mt-6 text-[17px] leading-relaxed text-zinc-700">
+              Scholarships are for students admitted to The Playground. If your
+              child is enrolled or has been accepted, ask The Playground about
+              a referral. Once you&rsquo;re referred, we&rsquo;ll email you a
+              private link to apply.
+            </p>
+            <p className="mt-4 text-[14px] leading-relaxed text-zinc-600">
+              Full and partial awards are available, based on household income.
+              Families in benefit programs and foster youth qualify for a full
+              award.
+            </p>
+          </div>
+          <NotifyForm />
+        </div>
+      </Section>
+
+      {/* 9b. Questions */}
+      <Section id="faq" className="bg-white text-ink">
+        <H2>Questions</H2>
+        <div className="mt-10 max-w-3xl divide-y divide-zinc-200 border-y border-zinc-200">
+          {FAQS.map((f) => (
+            <details key={f.q} className="group">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold leading-snug focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <ChevronDown
+                  className="h-5 w-5 shrink-0 text-zinc-500 transition-transform group-open:rotate-180"
+                  aria-hidden
+                />
+              </summary>
+              <p className="pb-5 text-[16px] leading-relaxed text-zinc-700">
+                {f.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </Section>
+    </>
+  );
+}

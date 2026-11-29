@@ -47,6 +47,9 @@ function outboundEvent(href: string): string | null {
   // site. Clicking it (e.g. the "Apply here" inline link) is a mentor
   // application, same as the "Apply for mentor" buttons.
   if (h.includes("forms.gle/wgwnzef5kpx8zmm17")) return "apply_for_mentor";
+  // "Give with PayPal" on /playground-fund. The event carries no
+  // personal data, just the fact of the click.
+  if (norm(href) === norm(external.paypalGive)) return "donate_paypal_click";
   if (norm(href) === norm(external.book)) return "get_mmc_book";
   if (norm(href) === norm(external.clubMembership)) return "join_club_click";
   if (norm(href) === norm(external.bookTeers)) return "book_teers";
