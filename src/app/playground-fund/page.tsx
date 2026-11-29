@@ -638,7 +638,7 @@ export default function PlaygroundFundPage() {
               {...slot}
               media={MEDIA.heroPhoto}
               placeholder="Photo: Gary Spatz with Playground students"
-              aspect="photo"
+              aspect="standard"
               dark
               priority
               sizes="(min-width: 900px) 540px, 100vw"

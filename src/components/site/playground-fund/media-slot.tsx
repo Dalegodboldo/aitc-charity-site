@@ -37,7 +37,7 @@ type Props = {
   placeholder: string;
   /** Show a labeled box when the slot is empty (review mode). */
   showPlaceholder: boolean;
-  aspect?: "video" | "photo" | "square" | "portrait" | "vertical";
+  aspect?: "video" | "photo" | "standard" | "square" | "portrait" | "vertical";
   /** Placeholder styling for dark sections. */
   dark?: boolean;
   sizes?: string;
@@ -48,6 +48,7 @@ type Props = {
 const ASPECT = {
   video: "aspect-video",
   photo: "aspect-[3/2]",
+  standard: "aspect-[4/3]",
   square: "aspect-square",
   portrait: "aspect-[4/5]",
   /** Phone video (9:16). */
