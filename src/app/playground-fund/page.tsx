@@ -625,7 +625,7 @@ export default function PlaygroundFundPage() {
       </div>
 
       {/* 3. Hero */}
-      <Section className="bg-ink text-white">
+      <Section className="bg-ink pt-8 text-white lg:pt-10">
         <div className="grid items-center gap-10 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[900px]:gap-14">
           {/* Photo right on desktop, first on phones. Shown whole (3:2),
               not under the copy, so every face stays visible. */}
