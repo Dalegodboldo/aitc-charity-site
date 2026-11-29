@@ -165,7 +165,11 @@ const MEDIA: Record<
 /** Full-width banner photo behind the hero copy. A wide, landscape shot
  *  works best (2400px wide or more). The left side sits under the
  *  headline, so a busy left edge will be darkened by the overlay. */
-const HERO_BANNER: { src: string; alt: string } | null = {
+const HERO_BANNER: {
+  src: string;
+  alt: string;
+  position?: string;
+} | null = {
   src: "/images/playground/playground-theater-class.jpg",
   alt: "A class watching a scene on The Playground stage",
 };
@@ -454,9 +458,14 @@ function HeroBanner() {
           fill
           priority
           sizes="100vw"
+          style={
+            HERO_BANNER.position
+              ? { objectPosition: HERO_BANNER.position }
+              : undefined
+          }
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-ink/65 min-[900px]:bg-gradient-to-r min-[900px]:from-ink/90 min-[900px]:via-ink/60 min-[900px]:to-ink/25" />
+        <div className="absolute inset-0 bg-ink/70 min-[900px]:bg-gradient-to-r min-[900px]:from-ink/95 min-[900px]:from-25% min-[900px]:via-ink/60 min-[900px]:via-55% min-[900px]:to-ink/0 min-[900px]:to-85%" />
       </div>
     );
   }
@@ -539,74 +548,82 @@ function DonateBox() {
   return (
     <div
       id="donate"
-      className="scroll-mt-28 rounded-2xl border-t-4 border-red bg-white p-7 text-ink shadow-soft sm:p-8"
+      className="scroll-mt-28 rounded-2xl border-t-4 border-red bg-white p-7 text-ink shadow-soft sm:p-10"
     >
-      <h2 className="font-display text-3xl font-medium leading-tight tracking-tight">
-        Help launch the fund
-      </h2>
+      <div className="grid gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-14">
+        <div>
+          <h2 className="font-display text-4xl font-medium leading-tight tracking-tight">
+            Help launch the fund
+          </h2>
 
-      <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border-2 border-[#E8D3A6] bg-[#FBF4E6] px-5 py-4">
-        <p className="font-display text-5xl font-medium leading-none">$25</p>
-        <p className="text-right">
-          <span className="block font-display text-2xl font-medium leading-tight">
-            becomes $50
-          </span>
-          <span className="block text-sm text-zinc-700">
-            when PayPal matches it
-          </span>
-        </p>
-      </div>
+          <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border-2 border-[#E8D3A6] bg-[#FBF4E6] px-5 py-4">
+            <p className="font-display text-5xl font-medium leading-none">
+              $25
+            </p>
+            <p className="text-right">
+              <span className="block font-display text-2xl font-medium leading-tight">
+                becomes $50
+              </span>
+              <span className="block text-sm text-zinc-700">
+                when PayPal matches it
+              </span>
+            </p>
+          </div>
 
-      <ul className="mt-4 divide-y divide-zinc-200 border-y border-zinc-200">
-        {MATCHES.map((m) => (
-          <li
-            key={m.give}
-            className="flex items-center justify-between py-3 text-[15px]"
-          >
-            <span className="font-semibold">Give {m.give}</span>
-            <span className="text-zinc-700">
-              <span className="font-display text-lg font-medium text-ink">
-                {m.becomes}
-              </span>{" "}
-              with the match
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      <TrackedOutboundLink
-        href={siteConfig.external.paypalGive}
-        target="_blank"
-        rel="noopener"
-        className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
-      >
-        Give with PayPal
-        <ArrowUpRight className="h-4 w-4" aria-hidden />
-      </TrackedOutboundLink>
-
-      <div className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-zinc-600">
-        <p>
-          Opens PayPal&rsquo;s giving page for Always In The Club Foundation in
-          a new tab. PayPal covers all transaction fees.
-        </p>
-        <p>
-          PayPal matches eligible gifts up to $250 per donor, up to $10,000 per
-          charity.{" "}
-          <a
-            href={siteConfig.external.paypalMatchTerms}
+          <TrackedOutboundLink
+            href={siteConfig.external.paypalGive}
             target="_blank"
             rel="noopener"
-            className={cn(linkClass, "text-red focus-visible:outline-red")}
+            className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
           >
-            Terms apply.
-          </a>
-        </p>
-        <p>
-          GivingTuesday gifts support AITCF&rsquo;s launch of its Young Artist
-          Scholarship Fund, starting with The Playground Fund. That covers the
-          first scholarships and the work of opening the fund. Always In The
-          Club Foundation is a 501(c)(3) public charity, EIN 85-4015614.
-        </p>
+            Give with PayPal
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </TrackedOutboundLink>
+          <p className="mt-3 text-[13px] leading-relaxed text-zinc-600">
+            Opens PayPal&rsquo;s giving page for Always In The Club Foundation
+            in a new tab. PayPal covers all transaction fees.
+          </p>
+        </div>
+
+        <div className="flex flex-col">
+          <ul className="divide-y divide-zinc-200 border-y border-zinc-200">
+            {MATCHES.map((m) => (
+              <li
+                key={m.give}
+                className="flex items-center justify-between py-4 text-base"
+              >
+                <span className="font-semibold">Give {m.give}</span>
+                <span className="text-zinc-700">
+                  <span className="font-display text-xl font-medium text-ink">
+                    {m.becomes}
+                  </span>{" "}
+                  with the match
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 space-y-2.5 text-[13px] leading-relaxed text-zinc-600">
+            <p>
+              PayPal matches eligible gifts up to $250 per donor, up to $10,000
+              per charity.{" "}
+              <a
+                href={siteConfig.external.paypalMatchTerms}
+                target="_blank"
+                rel="noopener"
+                className={cn(linkClass, "text-red focus-visible:outline-red")}
+              >
+                Terms apply.
+              </a>
+            </p>
+            <p>
+              GivingTuesday gifts support AITCF&rsquo;s launch of its Young
+              Artist Scholarship Fund, starting with The Playground Fund. That
+              covers the first scholarships and the work of opening the fund.
+              Always In The Club Foundation is a 501(c)(3) public charity, EIN
+              85-4015614.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -657,8 +674,11 @@ export default function PlaygroundFundPage() {
       </div>
 
       {/* 3. Hero */}
-      <Section className="bg-ink text-white" background={<HeroBanner />}>
-        <div className="grid items-start gap-12 min-[900px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] min-[900px]:gap-14">
+      <Section
+        className="bg-ink text-white min-[900px]:py-32"
+        background={<HeroBanner />}
+      >
+        <div className="max-w-[40rem]">
           <div>
             <div className="flex flex-wrap gap-2.5">
               <span className="inline-flex items-center rounded-full border border-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">
@@ -692,20 +712,31 @@ export default function PlaygroundFundPage() {
               GivingTuesday, and PayPal matches eligible gifts up to $250.
             </p>
 
-            <a
-              href="#why"
-              className={cn(
-                "mt-6 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3B864]",
-                LIGHT_GOLD,
-              )}
-            >
-              Meet Gary and The Playground
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+              <a
+                href="#donate"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Help launch the fund
+              </a>
+              <a
+                href="#why"
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-1.5 text-base font-semibold no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3B864]",
+                  LIGHT_GOLD,
+                )}
+              >
+                Meet Gary and The Playground
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
+            </div>
           </div>
-
-          <DonateBox />
         </div>
+      </Section>
+
+      {/* 3b. Donate (moved out of the hero) */}
+      <Section className="bg-zinc-100 text-ink">
+        <DonateBox />
       </Section>
 
       {/* 4. Why The Playground */}
