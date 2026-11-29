@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ImageIcon, PlayCircle } from "lucide-react";
-import { EmbedFrame } from "@/components/site/playground-fund/embed-frame";
 import { YouTubeEmbed } from "@/components/site/youtube-embed";
 import { cn } from "@/lib/utils";
 
@@ -25,15 +24,6 @@ export type Media =
       posterAlt?: string;
     }
   | {
-      /** A social post iframe (Facebook post plugin, Instagram /embed/). */
-      kind: "embed";
-      src: string;
-      /** Laid out at this size, then scaled down to fit if needed. */
-      width: number;
-      height: number;
-      title: string;
-    }
-  | {
       kind: "video";
       /** Self-hosted file under /public, e.g. "/videos/gary.mp4". */
       src: string;
@@ -47,7 +37,7 @@ type Props = {
   placeholder: string;
   /** Show a labeled box when the slot is empty (review mode). */
   showPlaceholder: boolean;
-  aspect?: "video" | "photo" | "square" | "portrait";
+  aspect?: "video" | "photo" | "square" | "portrait" | "vertical";
   /** Placeholder styling for dark sections. */
   dark?: boolean;
   sizes?: string;
@@ -60,6 +50,8 @@ const ASPECT = {
   photo: "aspect-[3/2]",
   square: "aspect-square",
   portrait: "aspect-[4/5]",
+  /** Phone video (9:16). */
+  vertical: "aspect-[9/16]",
 };
 
 /**
@@ -115,33 +107,24 @@ export function MediaSlot({
     );
   }
 
-  if (media.kind === "embed") {
-    return (
-      <div className={className}>
-        <EmbedFrame
-          src={media.src}
-          width={media.width}
-          height={media.height}
-          title={media.title}
-        />
-      </div>
-    );
-  }
-
   if (media.kind === "video") {
     return (
+      // preload="none": only the poster loads until someone presses play.
+      // object-contain keeps the whole frame visible (no cropping).
       <video
         controls
-        preload="metadata"
+        playsInline
+        preload={media.poster ? "none" : "metadata"}
         poster={media.poster}
         title={media.title}
+        aria-label={media.title}
         className={cn(
-          "w-full rounded-2xl bg-ink object-cover",
+          "w-full rounded-2xl bg-ink object-contain",
           ASPECT[aspect],
           className,
         )}
       >
-        <source src={media.src} />
+        <source src={media.src} type="video/mp4" />
       </video>
     );
   }

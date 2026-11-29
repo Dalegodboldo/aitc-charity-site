@@ -48,9 +48,6 @@ const raleway = Raleway({
  *  any slot still empty then simply disappears. */
 const SHOW_MEDIA_PLACEHOLDERS = true;
 
-/** Shared size for the Instagram and Facebook embeds (Facebook's post
- *  plugin size), so the two sit side by side at identical dimensions. */
-const SOCIAL_EMBED_SIZE = { width: 500, height: 702 } as const;
 
 const MEDIA: Record<
   | "heroPhoto"
@@ -66,8 +63,8 @@ const MEDIA: Record<
   | "inside4"
   | "inside5"
   | "inside6"
-  | "classHighlights"
-  | "instagramPost"
+  | "showcaseVideo"
+  | "classVideo"
   | "studio"
   | "families",
   Media | null
@@ -142,18 +139,17 @@ const MEDIA: Record<
     src: "/images/playground/playground-headshot-wall.jpg",
     alt: "A hallway wall covered with student headshots",
   },
-  // Both social posts share one frame size so they line up exactly.
-  instagramPost: {
-    kind: "embed",
-    src: "https://www.instagram.com/reel/DYpyAjyPvYo/embed/",
-    ...SOCIAL_EMBED_SIZE,
-    title: "The Playground on Instagram",
+  showcaseVideo: {
+    kind: "video",
+    src: "/videos/playground/playground-showcase.mp4",
+    poster: "/videos/playground/playground-showcase-poster.jpg",
+    title: "A Playground industry showcase for agents and managers",
   },
-  classHighlights: {
-    kind: "embed",
-    src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fgaryspatztheplayground%2Fposts%2Fpfbid0Y37hbBrE27YF5YVpb5Cgzp413TrZScvgjBzdUo85r7RfhP4tEK2uiXdv6xNoJTHCl&show_text=true&width=500",
-    ...SOCIAL_EMBED_SIZE,
-    title: "The Playground on Facebook",
+  classVideo: {
+    kind: "video",
+    src: "/videos/playground/playground-class.mp4",
+    poster: "/videos/playground/playground-class-poster.jpg",
+    title: "Inside a Playground acting class",
   },
   studio: {
     kind: "image",
@@ -934,25 +930,31 @@ export default function PlaygroundFundPage() {
           entirely when every slot is empty and placeholders are off. */}
       {(SHOW_MEDIA_PLACEHOLDERS ||
         INSIDE_SLOTS.some((k) => MEDIA[k]) ||
-        MEDIA.instagramPost ||
-        MEDIA.classHighlights) && (
+        MEDIA.showcaseVideo ||
+        MEDIA.classVideo) && (
         <Section className="bg-white text-ink">
           <H2 className="max-w-3xl">Inside The Playground</H2>
-          {/* Social posts side by side: Instagram left, Facebook right.
-              On phones they stack with Instagram first. */}
-          <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-8 min-[900px]:grid-cols-2">
-            <MediaSlot
-              {...slot}
-              media={MEDIA.instagramPost}
-              placeholder="Instagram post"
-              aspect="portrait"
-            />
-            <MediaSlot
-              {...slot}
-              media={MEDIA.classHighlights}
-              placeholder="Facebook post"
-              aspect="portrait"
-            />
+          {/* Two videos in one row at a shared height: the vertical
+              showcase clip and the widescreen class clip. Each grows in
+              proportion to its shape, so together they span the full
+              width, aligned with the gallery below. Stack on phones. */}
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:gap-6">
+            <div style={{ flex: `${9 / 16} 1 0%` }}>
+              <MediaSlot
+                {...slot}
+                media={MEDIA.showcaseVideo}
+                placeholder="Video: industry showcase"
+                aspect="vertical"
+              />
+            </div>
+            <div style={{ flex: `${16 / 9} 1 0%` }}>
+              <MediaSlot
+                {...slot}
+                media={MEDIA.classVideo}
+                placeholder="Video: a Playground class"
+                aspect="video"
+              />
+            </div>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
             {INSIDE_SLOTS.map((k, i) => (
