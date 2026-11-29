@@ -666,9 +666,9 @@ export default function PlaygroundFundPage() {
             <Wordmark fund className="mt-8 text-[22px] sm:text-[26px]" />
 
             <h1 className="mt-5 text-white font-display text-[40px] font-medium leading-[1.08] tracking-tight text-balance sm:text-[54px] lg:text-[48px] xl:text-[52px]">
-              He coached the Mouseketeers.
+              The Mouseketeers got their shot.
               <span className={cn("block", LIGHT_GOLD)}>
-                Help a kid get into his class.
+                Give the next kid theirs.
               </span>
             </h1>
 
