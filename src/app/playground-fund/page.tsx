@@ -52,7 +52,6 @@ const SHOW_MEDIA_PLACEHOLDERS = true;
 const MEDIA: Record<
   | "heroPhoto"
   | "garyInterview"
-  | "garyMmc"
   | "classInSession"
   | "spotlight1"
   | "spotlight2"
@@ -84,12 +83,6 @@ const MEDIA: Record<
     kind: "youtube",
     id: "jA28J9Scxqo",
     title: "Gary Spatz on The Playground and its mission",
-  },
-  garyMmc: {
-    kind: "image",
-    src: "/images/playground/gary-spatz-mmc-cast.jpg",
-    alt: "Gary Spatz with Mickey Mouse Club cast members in the early 1990s",
-    position: "center 32%",
   },
   spotlight1: {
     kind: "image",
@@ -784,13 +777,28 @@ export default function PlaygroundFundPage() {
 
       {/* 4. Why The Playground */}
       <Section id="why" className="bg-[#181817] text-white">
-        {/* Intro: heading left, copy right. */}
+        {/* Intro: heading and Gary's interview on the left, copy on the
+            right. Stacks on phones (heading, video, then copy). */}
         <div className="grid gap-8 min-[900px]:grid-cols-2 min-[900px]:gap-16">
           <div>
             <Eyebrow className={LIGHT_GOLD}>Why The Playground</Eyebrow>
             <H2 className="mt-4 text-white">
               Thirty years of coaching young actors
             </H2>
+            <figure className="mt-8">
+              <MediaSlot
+                {...slot}
+                media={MEDIA.garyInterview}
+                placeholder="Video: interview with Gary Spatz on The Playground and its mission"
+                aspect="video"
+                dark
+              />
+              {(MEDIA.garyInterview || SHOW_MEDIA_PLACEHOLDERS) && (
+                <figcaption className="mt-3 text-sm text-zinc-400">
+                  Gary Spatz on The Playground and its mission
+                </figcaption>
+              )}
+            </figure>
           </div>
           <div className="space-y-4 text-[17px] leading-relaxed text-zinc-300 min-[900px]:pt-9">
             <p>
@@ -802,8 +810,8 @@ export default function PlaygroundFundPage() {
             </p>
             <p>
               Gary Spatz, the founder of The Playground, is one of the top
-              child acting coaches in the world and has 25 years of experience
-              working with children in the entertainment industry.
+              child acting coaches in the world and has more than 30 years of
+              experience working with children in the entertainment industry.
             </p>
             <p>
               Projects include: The Mickey Mouse Club, Suite Life, Roseanne,
@@ -824,40 +832,6 @@ export default function PlaygroundFundPage() {
               </a>
             </div>
           </div>
-        </div>
-
-        {/* Photo and interview at identical 16:9 sizes, photo on the left.
-            Stacks (photo first) on phones. */}
-        <div className="mt-12 grid gap-8 min-[900px]:grid-cols-2">
-          <figure>
-            <MediaSlot
-              {...slot}
-              media={MEDIA.garyMmc}
-              placeholder="Photo: Gary Spatz with the Mickey Mouse Club cast (archival)"
-              aspect="video"
-              dark
-              sizes="(min-width: 900px) 568px, 100vw"
-            />
-            {(MEDIA.garyMmc || SHOW_MEDIA_PLACEHOLDERS) && (
-              <figcaption className="mt-3 text-sm text-zinc-400">
-                Gary Spatz with the Mickey Mouse Club cast
-              </figcaption>
-            )}
-          </figure>
-          <figure>
-            <MediaSlot
-              {...slot}
-              media={MEDIA.garyInterview}
-              placeholder="Video: interview with Gary Spatz on The Playground and its mission"
-              aspect="video"
-              dark
-            />
-            {(MEDIA.garyInterview || SHOW_MEDIA_PLACEHOLDERS) && (
-              <figcaption className="mt-3 text-sm text-zinc-400">
-                Gary Spatz on The Playground and its mission
-              </figcaption>
-            )}
-          </figure>
         </div>
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
