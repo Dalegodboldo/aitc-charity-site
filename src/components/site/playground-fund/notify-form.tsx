@@ -6,23 +6,12 @@ import { siteConfig } from "@/lib/site-config";
 /**
  * "Get an email when applications open" form for /playground-fund.
  *
- * Posts to Formspree, the form service the site already uses for its
- * contact form. Set NEXT_PUBLIC_PLAYGROUND_FORMSPREE_ID to a Formspree
- * form that delivers to the AITCF programs inbox. Until it is set the
- * site-wide NEXT_PUBLIC_FORMSPREE_ID is used, and with neither set the
- * form says so and points people to the contact email.
- *
- * Every submission is tagged playground-fund-interest with the chosen
- * role. Spam is handled by Formspree's own rate limiting plus the
- * _gotcha honeypot. No CAPTCHA, and nothing personal goes into URLs or
- * analytics.
+ * Posts to /api/playground-fund/notify, which adds the person to Sender
+ * in the Playground Fund groups (all interest plus their role). Spam is
+ * handled by the _gotcha honeypot plus a light rate limit on the route.
+ * No CAPTCHA, and nothing personal goes into URLs or analytics.
  */
-const FORMSPREE_ID =
-  process.env.NEXT_PUBLIC_PLAYGROUND_FORMSPREE_ID ??
-  process.env.NEXT_PUBLIC_FORMSPREE_ID;
-const FORMSPREE_URL = FORMSPREE_ID
-  ? `https://formspree.io/f/${FORMSPREE_ID}`
-  : null;
+const NOTIFY_URL = "/api/playground-fund/notify";
 
 const ROLES = [
   "Parent or guardian",
@@ -73,20 +62,30 @@ export function NotifyForm() {
     }
 
     const fallback = `Something went wrong. Please try again, or email us at ${siteConfig.contact.email}.`;
-    if (!FORMSPREE_URL) {
-      setStatus({ kind: "error", message: fallback });
-      return;
-    }
 
     setStatus({ kind: "submitting" });
     try {
-      const res = await fetch(FORMSPREE_URL, {
+      const res = await fetch(NOTIFY_URL, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(data)),
       });
       if (!res.ok) {
-        setStatus({ kind: "error", message: fallback });
+        const body = (await res.json().catch(() => null)) as {
+          fieldErrors?: FieldErrors;
+        } | null;
+        if (body?.fieldErrors) {
+          setErrors(body.fieldErrors);
+          setStatus({ kind: "idle" });
+          return;
+        }
+        setStatus({
+          kind: "error",
+          message:
+            res.status === 429
+              ? `Too many tries. Please wait a few minutes, or email us at ${siteConfig.contact.email}.`
+              : fallback,
+        });
         return;
       }
       setStatus({ kind: "success" });
@@ -194,13 +193,6 @@ export function NotifyForm() {
           </select>
         </div>
 
-        {/* Routing for the inbox: tag + subject. */}
-        <input type="hidden" name="tag" value="playground-fund-interest" />
-        <input
-          type="hidden"
-          name="_subject"
-          value="The Playground Fund: notify me when applications open"
-        />
         {/* Honeypot. Real people never see or fill this. */}
         <input
           type="text"
