@@ -1068,7 +1068,7 @@ export default function PlaygroundFundPage() {
         </H2>
 
         <div className="mt-12 grid gap-6 min-[900px]:grid-cols-2">
-          <div className="rounded-2xl border-2 border-gold p-7 sm:p-8">
+          <div className="flex flex-col rounded-2xl border-2 border-gold p-7 sm:p-8">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
               GivingTuesday launch
             </p>
@@ -1080,6 +1080,19 @@ export default function PlaygroundFundPage() {
               and award the first scholarships. That includes setting up
               applications, the review panel and mentoring for scholars.
             </p>
+            {/* mt-auto pins the button to the bottom so it lines up with
+                the bottom of the neighbouring card. */}
+            <div className="mt-auto pt-6">
+              <TrackedOutboundLink
+                href={siteConfig.external.paypalGive}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+              >
+                Give with PayPal
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </TrackedOutboundLink>
+            </div>
           </div>
           <div className="rounded-2xl border border-zinc-200 p-7 sm:p-8">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
