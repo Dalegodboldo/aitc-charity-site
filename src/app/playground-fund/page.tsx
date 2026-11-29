@@ -132,6 +132,34 @@ const HERO_BANNER: { src: string; alt: string } | null = {
   alt: "A class watching a scene on The Playground stage",
 };
 
+/** Archival photos of Gary on set, shown uncropped in one row at a
+ *  shared height. Width and height are the files' real pixel sizes. */
+const ARCHIVE_PHOTOS: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}[] = [
+  {
+    src: "/images/playground/gary-spatz-mmc-polaroid-1993.jpg",
+    alt: "Polaroid of Gary Spatz with Keri, Britney, Jennifer and Ilana of the Mickey Mouse Club, August 1993",
+    width: 351,
+    height: 500,
+  },
+  {
+    src: "/images/playground/gary-spatz-on-set-script.jpg",
+    alt: "Gary Spatz going over a script with a young actor on set",
+    width: 340,
+    height: 242,
+  },
+  {
+    src: "/images/playground/gary-spatz-sitcom-set.jpg",
+    alt: "Gary Spatz with young cast members on a sitcom set",
+    width: 500,
+    height: 314,
+  },
+];
+
 const slot = { showPlaceholder: SHOW_MEDIA_PLACEHOLDERS };
 const INSIDE_SLOTS = [
   "inside1",
@@ -706,6 +734,37 @@ export default function PlaygroundFundPage() {
             </li>
           ))}
         </ul>
+
+        {ARCHIVE_PHOTOS.length > 0 && (
+          <div className="mt-14">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+              From the archive
+            </p>
+            {/* Justified row: each photo grows in proportion to its
+                aspect ratio, so all share one height and none are
+                cropped. Stacks on phones. */}
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+              {ARCHIVE_PHOTOS.map((photo) => (
+                <div
+                  key={photo.src}
+                  className="relative overflow-hidden rounded-2xl"
+                  style={{
+                    flex: `${photo.width / photo.height} 1 0%`,
+                    aspectRatio: `${photo.width} / ${photo.height}`,
+                  }}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-14 grid gap-10 min-[900px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] min-[900px]:items-center">
           <div>
