@@ -205,7 +205,7 @@ const ARCHIVE_PHOTOS: {
   },
   {
     src: "/images/playground/gary-spatz-on-set-couch.jpg",
-    alt: "Gary Spatz on set with two young actors",
+    alt: "Gary Spatz on set with Dylan and Cole Sprouse",
     width: 640,
     height: 360,
   },
