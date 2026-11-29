@@ -528,7 +528,7 @@ function DonateBox() {
   return (
     <div
       id="donate"
-      className="mx-auto max-w-xl scroll-mt-28 rounded-2xl border-t-4 border-red bg-white p-7 text-ink shadow-soft sm:p-9"
+      className="scroll-mt-28 rounded-2xl border-t-4 border-red bg-white p-7 text-ink shadow-soft sm:p-9"
     >
       <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
         Help launch the fund
@@ -712,34 +712,35 @@ export default function PlaygroundFundPage() {
         </div>
       </Section>
 
-      {/* 3b. Mission, then the donate card */}
+      {/* 3b. Mission (left) and the donate card (right). Stacks on
+          phones with the mission first. */}
       <Section className="bg-zinc-100 text-ink">
-        <div className="mb-12 grid gap-6 min-[900px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[900px]:gap-16">
+        <div className="grid items-start gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[900px]:gap-16">
           <div>
             <Eyebrow>Our mission</Eyebrow>
             <H2 className="mt-4">
               A class can change the course of a young life.
             </H2>
+            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-zinc-700">
+              <p>
+                Always In The Club Foundation exists to empower young people
+                through the arts and mentorship. The craft matters. So does
+                everything that comes with it. Students who study the arts
+                show up more and stay more engaged in school. Kids with a
+                mentor gain confidence and start to see a future worth working
+                toward. Our mentors have trained more than 3,500 students, and
+                we see it in every class.
+              </p>
+              <p className="font-medium text-ink">
+                Talent is everywhere. Tuition isn&rsquo;t. The Playground Fund
+                puts young performers whose families can&rsquo;t afford classes
+                in the room with a coach who believes in them and a mentor in
+                their corner.
+              </p>
+            </div>
           </div>
-          <div className="space-y-4 text-[17px] leading-relaxed text-zinc-700 min-[900px]:pt-9">
-            <p>
-              Always In The Club Foundation exists to empower young people
-              through the arts and mentorship. The craft matters. So does
-              everything that comes with it. Students who study the arts show
-              up more and stay more engaged in school. Kids with a mentor gain
-              confidence and start to see a future worth working toward. Our
-              mentors have trained more than 3,500 students, and we see it in
-              every class.
-            </p>
-            <p className="font-medium text-ink">
-              Talent is everywhere. Tuition isn&rsquo;t. The Playground Fund
-              puts young performers whose families can&rsquo;t afford classes
-              in the room with a coach who believes in them and a mentor in
-              their corner.
-            </p>
-          </div>
+          <DonateBox />
         </div>
-        <DonateBox />
       </Section>
 
       {/* 4. Why The Playground */}
