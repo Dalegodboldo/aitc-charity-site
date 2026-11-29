@@ -736,6 +736,44 @@ export default function PlaygroundFundPage() {
                 their corner.
               </p>
             </div>
+
+            {/* Pull quote: tilted print-style photo on an offset gold
+                block, quote beside it. Side by side on phones too. */}
+            <figure className="mt-10 grid grid-cols-[108px_minmax(0,1fr)] items-center gap-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-8">
+              <div className="relative">
+                <div
+                  aria-hidden
+                  className="absolute inset-0 translate-x-2 translate-y-2 rounded-lg bg-gold"
+                />
+                <div className="relative -rotate-2 rounded-lg bg-white p-1.5 pb-5 shadow-soft">
+                  <Image
+                    src="/images/playground/keri-russell-sag-award.webp"
+                    alt="Keri Russell holding her Screen Actors Guild Award"
+                    width={682}
+                    height={1024}
+                    sizes="150px"
+                    className="h-auto w-full rounded-[4px]"
+                  />
+                </div>
+              </div>
+              <div>
+                <blockquote className="relative font-display text-xl font-medium italic leading-snug text-ink sm:text-[22px]">
+                  <span
+                    aria-hidden
+                    className="absolute -left-1 -top-6 font-display text-6xl not-italic leading-none text-red sm:-top-7"
+                  >
+                    &ldquo;
+                  </span>
+                  Asked how she avoided some of the all too typical pitfalls of
+                  child stardom to become a serious actor, Keri Russell chalked
+                  it up to the unique environment of The All&#8209;New Mickey
+                  Mouse Club.
+                </blockquote>
+                <figcaption className="mt-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-zinc-600">
+                  PEOPLE on Keri Russell
+                </figcaption>
+              </div>
+            </figure>
           </div>
           <DonateBox />
         </div>
