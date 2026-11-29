@@ -77,6 +77,7 @@ const MEDIA: Record<
     kind: "image",
     src: "/images/playground/gary-spatz-mmc-cast.jpg",
     alt: "Gary Spatz with Mickey Mouse Club cast members in the early 1990s",
+    position: "center 32%",
   },
   classInSession: {
     kind: "image",
@@ -704,50 +705,62 @@ export default function PlaygroundFundPage() {
 
       {/* 4. Why The Playground */}
       <Section id="why" className="bg-[#181817] text-white">
-        <div className="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-16">
+        {/* Intro: heading left, copy right. */}
+        <div className="grid gap-8 min-[900px]:grid-cols-2 min-[900px]:gap-16">
           <div>
             <Eyebrow className={LIGHT_GOLD}>Why The Playground</Eyebrow>
             <H2 className="mt-4 text-white">
               Thirty years of coaching young actors
             </H2>
-            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-zinc-300">
-              <p>
-                From 1990 to 1995 he was the acting coach on Disney
-                Channel&rsquo;s Mickey Mouse Club and a creative consultant to
-                the network.
-              </p>
-              <p>
-                He has coached young actors for more than 30 years, on set and
-                in class, and founded The Playground in Century City in 2005. So
-                AITCF&rsquo;s first scholarship partner is the school built by
-                the coach who trained the Club.
-              </p>
-            </div>
           </div>
-          <MediaSlot
-            {...slot}
-            media={MEDIA.garyMmc}
-            placeholder="Photo: Gary Spatz with the Mickey Mouse Club cast (archival)"
-            aspect="square"
-            dark
-          />
+          <div className="space-y-4 text-[17px] leading-relaxed text-zinc-300 min-[900px]:pt-9">
+            <p>
+              From 1990 to 1995 he was the acting coach on Disney
+              Channel&rsquo;s Mickey Mouse Club and a creative consultant to
+              the network.
+            </p>
+            <p>
+              He has coached young actors for more than 30 years, on set and in
+              class, and founded The Playground in Century City in 2005. So
+              AITCF&rsquo;s first scholarship partner is the school built by the
+              coach who trained the Club.
+            </p>
+          </div>
         </div>
 
-        <figure className="mt-14">
-          <MediaSlot
-            {...slot}
-            media={MEDIA.garyInterview}
-            placeholder="Video: interview with Gary Spatz on The Playground and its mission"
-            aspect="video"
-            dark
-            sizes="(min-width: 1200px) 1136px, 100vw"
-          />
-          {(MEDIA.garyInterview || SHOW_MEDIA_PLACEHOLDERS) && (
-            <figcaption className="mt-3 text-sm text-zinc-400">
-              Gary Spatz on The Playground and its mission
-            </figcaption>
-          )}
-        </figure>
+        {/* Photo and interview at identical 16:9 sizes, photo on the left.
+            Stacks (photo first) on phones. */}
+        <div className="mt-12 grid gap-8 min-[900px]:grid-cols-2">
+          <figure>
+            <MediaSlot
+              {...slot}
+              media={MEDIA.garyMmc}
+              placeholder="Photo: Gary Spatz with the Mickey Mouse Club cast (archival)"
+              aspect="video"
+              dark
+              sizes="(min-width: 900px) 568px, 100vw"
+            />
+            {(MEDIA.garyMmc || SHOW_MEDIA_PLACEHOLDERS) && (
+              <figcaption className="mt-3 text-sm text-zinc-400">
+                Gary Spatz with the Mickey Mouse Club cast
+              </figcaption>
+            )}
+          </figure>
+          <figure>
+            <MediaSlot
+              {...slot}
+              media={MEDIA.garyInterview}
+              placeholder="Video: interview with Gary Spatz on The Playground and its mission"
+              aspect="video"
+              dark
+            />
+            {(MEDIA.garyInterview || SHOW_MEDIA_PLACEHOLDERS) && (
+              <figcaption className="mt-3 text-sm text-zinc-400">
+                Gary Spatz on The Playground and its mission
+              </figcaption>
+            )}
+          </figure>
+        </div>
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CREDITS.map((c) => (
