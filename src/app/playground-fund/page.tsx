@@ -54,7 +54,7 @@ const MEDIA: Record<
   | "garyMmc"
   | "classInSession"
   | "workshop"
-  | "graduate2"
+  | "teaching"
   | "graduate"
   | "inside1"
   | "inside2"
@@ -88,10 +88,10 @@ const MEDIA: Record<
     src: "/images/playground/playground-workshop.jpg",
     alt: "Playground students raising their hands during a workshop",
   },
-  graduate2: {
+  teaching: {
     kind: "image",
-    src: "/images/playground/aidan-graduation-gary-spatz.jpg",
-    alt: "Aidan, a two-year graduate, with Gary Spatz and his Excellence in Acting award",
+    src: "/images/playground/gary-spatz-teaching-class.webp",
+    alt: "Gary Spatz teaching a class as students raise their hands",
   },
   graduate: {
     kind: "image",
@@ -137,7 +137,11 @@ const MEDIA: Record<
     src: "/images/playground/playground-studio-doorway.jpg",
     alt: "Looking into a class at The Playground studio",
   },
-  families: null,
+  families: {
+    kind: "image",
+    src: "/images/playground/playground-premiere-screening.jpg",
+    alt: "Students and families watching a premiere screening in a movie theater",
+  },
 };
 
 /** Full-width banner photo behind the hero copy. A wide, landscape shot
@@ -882,8 +886,8 @@ export default function PlaygroundFundPage() {
           />
           <MediaSlot
             {...slot}
-            media={MEDIA.graduate2}
-            placeholder="Photo: a two-year graduate with Gary Spatz"
+            media={MEDIA.teaching}
+            placeholder="Photo: Gary Spatz teaching a class"
             aspect="square"
             sizes="(min-width: 640px) 380px, 100vw"
           />
