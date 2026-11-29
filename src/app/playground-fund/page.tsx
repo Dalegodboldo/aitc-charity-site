@@ -743,8 +743,33 @@ export default function PlaygroundFundPage() {
         </div>
       </Section>
 
-      {/* 3b. Donate (moved out of the hero) */}
+      {/* 3b. Mission, then the donate card */}
       <Section className="bg-zinc-100 text-ink">
+        <div className="mb-12 grid gap-6 min-[900px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[900px]:gap-16">
+          <div>
+            <Eyebrow>Our mission</Eyebrow>
+            <H2 className="mt-4">
+              A class can change the course of a young life.
+            </H2>
+          </div>
+          <div className="space-y-4 text-[17px] leading-relaxed text-zinc-700 min-[900px]:pt-9">
+            <p>
+              Always In The Club Foundation exists to empower young people
+              through the arts and mentorship. The craft matters. So does
+              everything that comes with it. Students who study the arts show
+              up more and stay more engaged in school. Kids with a mentor gain
+              confidence and start to see a future worth working toward. Our
+              mentors have trained more than 3,500 students, and we see it in
+              every class.
+            </p>
+            <p className="font-medium text-ink">
+              Talent is everywhere. Tuition isn&rsquo;t. The Playground Fund
+              puts young performers whose families can&rsquo;t afford classes
+              in the room with a coach who believes in them and a mentor in
+              their corner.
+            </p>
+          </div>
+        </div>
         <DonateBox />
       </Section>
 
