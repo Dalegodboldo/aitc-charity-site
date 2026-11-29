@@ -724,12 +724,10 @@ export default function PlaygroundFundPage() {
             <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-zinc-700">
               <p>
                 Always In The Club Foundation exists to empower young people
-                through the arts and mentorship. The craft matters. So does
-                everything that comes with it. Students who study the arts
-                show up more and stay more engaged in school. Kids with a
-                mentor gain confidence and start to see a future worth working
-                toward. Our mentors have trained more than 3,500 students, and
-                we see it in every class.
+                through the arts and mentorship. The craft matters, but so does
+                everything that comes with it. Students who study the arts show
+                up more and stay more engaged in school. Kids with a mentor
+                gain confidence and start to see a future worth working toward.
               </p>
               <p className="font-medium text-ink">
                 Talent is everywhere. Tuition isn&rsquo;t. The Playground Fund
