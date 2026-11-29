@@ -3,7 +3,16 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Raleway } from "next/font/google";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  ImageIcon,
+} from "lucide-react";
+import {
+  MediaSlot,
+  type Media,
+} from "@/components/site/playground-fund/media-slot";
 import { NotifyForm } from "@/components/site/playground-fund/notify-form";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
 import { siteConfig } from "@/lib/site-config";
@@ -26,10 +35,69 @@ const raleway = Raleway({
   display: "swap",
 });
 
-/** Approved photo of Gary coaching Playground students. Leave null until
- *  AITCF has the approved image with consent for any minors shown. Alt
- *  text names adults only, and minors by first name. */
-const HERO_PHOTO: { src: string; alt: string } | null = null;
+/* ---------------------------------------------------------------
+   Photos and videos. Fill a slot by replacing null with one of:
+     { kind: "image", src: "/images/playground/x.jpg", alt: "..." }
+     { kind: "youtube", id: "VIDEO_ID", title: "..." }
+     { kind: "video", src: "/videos/x.mp4", title: "..." }
+   Approved images only, with consent for any minors shown. Alt text
+   names adults only, and minors by first name.
+--------------------------------------------------------------- */
+
+/** While the page is in review (password protected), empty slots show a
+ *  labeled placeholder. Set to false when the page opens to the public:
+ *  any slot still empty then simply disappears. */
+const SHOW_MEDIA_PLACEHOLDERS = true;
+
+const MEDIA: Record<
+  | "garyInterview"
+  | "garyMmc"
+  | "classInSession"
+  | "workshop"
+  | "showcase"
+  | "premiere"
+  | "inside1"
+  | "inside2"
+  | "inside3"
+  | "inside4"
+  | "inside5"
+  | "inside6"
+  | "classHighlights"
+  | "studio"
+  | "families",
+  Media | null
+> = {
+  garyInterview: null,
+  garyMmc: null,
+  classInSession: null,
+  workshop: null,
+  showcase: null,
+  premiere: null,
+  inside1: null,
+  inside2: null,
+  inside3: null,
+  inside4: null,
+  inside5: null,
+  inside6: null,
+  classHighlights: null,
+  studio: null,
+  families: null,
+};
+
+/** Full-width banner photo behind the hero copy. A wide, landscape shot
+ *  works best (2400px wide or more). The left side sits under the
+ *  headline, so a busy left edge will be darkened by the overlay. */
+const HERO_BANNER: { src: string; alt: string } | null = null;
+
+const slot = { showPlaceholder: SHOW_MEDIA_PLACEHOLDERS };
+const INSIDE_SLOTS = [
+  "inside1",
+  "inside2",
+  "inside3",
+  "inside4",
+  "inside5",
+  "inside6",
+] as const;
 
 const TITLE = "The Playground Fund | Always In The Club Foundation";
 const DESCRIPTION =
@@ -160,7 +228,10 @@ const SCHOLAR_GETS = [
 ];
 
 const COSTS = [
-  { amount: "$120", text: "covers about one week of workshops for one student." },
+  {
+    amount: "$120",
+    text: "covers about one week of workshops for one student.",
+  },
   { amount: "$500", text: "covers about a month of weekly classes." },
   {
     amount: "About $2,800",
@@ -183,8 +254,8 @@ const FAQS: { q: string; a: ReactNode }[] = [
     q: "How does the PayPal match work?",
     a: (
       <>
-        Starting December 1, PayPal matches eligible gifts up to $250 per
-        donor, and each charity can receive up to $10,000 in matching funds.
+        Starting December 1, PayPal matches eligible gifts up to $250 per donor,
+        and each charity can receive up to $10,000 in matching funds.
         PayPal&rsquo;s terms apply.{" "}
         <a
           href={siteConfig.external.paypalMatchTerms}
@@ -229,19 +300,59 @@ const FAQS: { q: string; a: ReactNode }[] = [
 function Section({
   id,
   className,
+  background,
   children,
 }: {
   id?: string;
   className?: string;
+  /** Optional full-bleed layer rendered behind the content. */
+  background?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={cn("scroll-mt-24 py-[88px] lg:py-24", className)}
+      className={cn(
+        "scroll-mt-24 py-[88px] lg:py-24",
+        background && "relative isolate overflow-hidden",
+        className,
+      )}
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">{children}</div>
+      {background}
+      <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8">
+        {children}
+      </div>
     </section>
+  );
+}
+
+/** Banner photo behind the hero, darkened so the copy stays readable.
+ *  In review mode with no photo yet, a dashed frame and label mark the
+ *  spot. */
+function HeroBanner() {
+  if (HERO_BANNER) {
+    return (
+      <div className="absolute inset-0 -z-10">
+        <Image
+          src={HERO_BANNER.src}
+          alt={HERO_BANNER.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-ink/70 min-[900px]:bg-gradient-to-r min-[900px]:from-ink/95 min-[900px]:via-ink/75 min-[900px]:to-ink/40" />
+      </div>
+    );
+  }
+  if (!SHOW_MEDIA_PLACEHOLDERS) return null;
+  return (
+    <div className="absolute inset-3 -z-10 rounded-2xl border-2 border-dashed border-zinc-700 sm:inset-5">
+      <p className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white/[0.06] px-3 py-1.5 text-[12px] font-medium text-zinc-400">
+        <ImageIcon className="h-4 w-4" aria-hidden />
+        Banner photo behind this section: Gary Spatz coaching students
+      </p>
+    </div>
   );
 }
 
@@ -431,7 +542,7 @@ export default function PlaygroundFundPage() {
       </div>
 
       {/* 3. Hero */}
-      <Section className="bg-ink text-white">
+      <Section className="bg-ink text-white" background={<HeroBanner />}>
         <div className="grid items-start gap-12 min-[900px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] min-[900px]:gap-14">
           <div>
             <div className="flex flex-wrap gap-2.5">
@@ -456,9 +567,9 @@ export default function PlaygroundFundPage() {
               Gary Spatz was the acting coach on Disney Channel&rsquo;s Mickey
               Mouse Club, working with Ryan Gosling, Keri Russell and Justin
               Timberlake. His students over the years also include Joseph
-              Gordon-Levitt, Elijah Wood and two-time Oscar winner Hilary
-              Swank. Today he runs The Playground, his acting conservatory in
-              Los Angeles.
+              Gordon-Levitt, Elijah Wood and two-time Oscar winner Hilary Swank.
+              Today he runs The Playground, his acting conservatory in Los
+              Angeles.
             </p>
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-white">
               The Playground Fund pays tuition for young performers whose
@@ -476,19 +587,6 @@ export default function PlaygroundFundPage() {
               Meet Gary and The Playground
               <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
-
-            {HERO_PHOTO && (
-              <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl">
-                <Image
-                  src={HERO_PHOTO.src}
-                  alt={HERO_PHOTO.alt}
-                  fill
-                  sizes="(min-width: 900px) 640px, 100vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            )}
           </div>
 
           <DonateBox />
@@ -500,7 +598,9 @@ export default function PlaygroundFundPage() {
         <div className="grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-16">
           <div>
             <Eyebrow className={LIGHT_GOLD}>Why The Playground</Eyebrow>
-            <H2 className="mt-4 text-white">Thirty years of coaching young actors</H2>
+            <H2 className="mt-4 text-white">
+              Thirty years of coaching young actors
+            </H2>
             <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-zinc-300">
               <p>
                 From 1990 to 1995 he was the acting coach on Disney
@@ -509,22 +609,47 @@ export default function PlaygroundFundPage() {
               </p>
               <p>
                 He has coached young actors for more than 30 years, on set and
-                in class, and founded The Playground in Century City in 2005.
-                So AITCF&rsquo;s first scholarship partner is the school built
-                by the coach who trained the Club.
+                in class, and founded The Playground in Century City in 2005. So
+                AITCF&rsquo;s first scholarship partner is the school built by
+                the coach who trained the Club.
               </p>
             </div>
           </div>
-          <div className="self-end border-l-2 border-[#EF4D28] pl-6">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
-              On the Mickey Mouse Club, he coached
-            </p>
-            <p className="mt-3 font-display text-3xl font-medium leading-snug sm:text-[34px]">
-              Ryan Gosling, Keri Russell, Justin Timberlake, Nikki DeLoach,
-              Christina Aguilera, and more.
-            </p>
+          <div className="self-end">
+            <MediaSlot
+              {...slot}
+              media={MEDIA.garyMmc}
+              placeholder="Photo: Gary Spatz with the Mickey Mouse Club cast (archival)"
+              dark
+              className="mb-8"
+            />
+            <div className="border-l-2 border-[#EF4D28] pl-6">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                On the Mickey Mouse Club, he coached
+              </p>
+              <p className="mt-3 font-display text-3xl font-medium leading-snug sm:text-[34px]">
+                Ryan Gosling, Keri Russell, Justin Timberlake, Nikki DeLoach,
+                Christina Aguilera, and more.
+              </p>
+            </div>
           </div>
         </div>
+
+        <figure className="mt-14">
+          <MediaSlot
+            {...slot}
+            media={MEDIA.garyInterview}
+            placeholder="Video: interview with Gary Spatz on The Playground and its mission"
+            aspect="video"
+            dark
+            sizes="(min-width: 1200px) 1136px, 100vw"
+          />
+          {(MEDIA.garyInterview || SHOW_MEDIA_PLACEHOLDERS) && (
+            <figcaption className="mt-3 text-sm text-zinc-400">
+              Gary Spatz on The Playground and its mission
+            </figcaption>
+          )}
+        </figure>
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CREDITS.map((c) => (
@@ -593,6 +718,14 @@ export default function PlaygroundFundPage() {
             </li>
           ))}
         </ol>
+        <MediaSlot
+          {...slot}
+          media={MEDIA.classInSession}
+          placeholder="Photo: a Playground workshop in session"
+          aspect="video"
+          sizes="(min-width: 1200px) 1136px, 100vw"
+          className="mt-12"
+        />
       </Section>
 
       {/* 6. What a scholar gets */}
@@ -602,7 +735,7 @@ export default function PlaygroundFundPage() {
             <H2>The same training as every Playground student</H2>
             <p className="mt-6 text-[17px] leading-relaxed text-zinc-700">
               Scholars aren&rsquo;t a separate track. They sit in the same
-              classes and finish the year the same way.
+              classes as every other Playground student.
             </p>
           </div>
           <div>
@@ -626,7 +759,57 @@ export default function PlaygroundFundPage() {
             </p>
           </div>
         </div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+          <MediaSlot
+            {...slot}
+            media={MEDIA.workshop}
+            placeholder="Photo: weekly acting workshop"
+            sizes="(min-width: 640px) 380px, 100vw"
+          />
+          <MediaSlot
+            {...slot}
+            media={MEDIA.showcase}
+            placeholder="Photo: industry showcase for agents and managers"
+            sizes="(min-width: 640px) 380px, 100vw"
+          />
+          <MediaSlot
+            {...slot}
+            media={MEDIA.premiere}
+            placeholder="Photo: red carpet premiere at AMC Theatres"
+            sizes="(min-width: 640px) 380px, 100vw"
+          />
+        </div>
       </Section>
+
+      {/* 6b. Inside The Playground (photo gallery + class video). Hidden
+          entirely when every slot is empty and placeholders are off. */}
+      {(SHOW_MEDIA_PLACEHOLDERS ||
+        INSIDE_SLOTS.some((k) => MEDIA[k]) ||
+        MEDIA.classHighlights) && (
+        <Section className="bg-white text-ink">
+          <H2 className="max-w-3xl">Inside The Playground</H2>
+          <MediaSlot
+            {...slot}
+            media={MEDIA.classHighlights}
+            placeholder="Video: class and showcase highlights"
+            aspect="video"
+            sizes="(min-width: 1200px) 1136px, 100vw"
+            className="mt-10"
+          />
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+            {INSIDE_SLOTS.map((k, i) => (
+              <MediaSlot
+                key={k}
+                {...slot}
+                media={MEDIA[k]}
+                placeholder={`Photo: inside The Playground (${i + 1} of 6)`}
+                aspect="square"
+                sizes="(min-width: 1024px) 380px, 50vw"
+              />
+            ))}
+          </div>
+        </Section>
+      )}
 
       {/* 7. Where your gift goes */}
       <Section id="gift" className="bg-white text-ink">
@@ -719,15 +902,24 @@ export default function PlaygroundFundPage() {
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </a>
           </div>
-          <div className="self-end rounded-2xl border border-zinc-700 p-7 sm:p-8">
-            <h3 className="font-display text-2xl font-medium leading-snug text-white">
-              About the Young Artist Scholarship Fund
-            </h3>
-            <p className="mt-4 text-[16px] leading-relaxed text-zinc-300">
-              AITCF raises every dollar, decides every award and pays tuition
-              directly to partner schools. The Playground Fund is the first
-              named fund. More partners will follow.
-            </p>
+          <div className="self-end">
+            <MediaSlot
+              {...slot}
+              media={MEDIA.studio}
+              placeholder="Photo: The Playground studio in Century City"
+              dark
+              className="mb-6"
+            />
+            <div className="rounded-2xl border border-zinc-700 p-7 sm:p-8">
+              <h3 className="font-display text-2xl font-medium leading-snug text-white">
+                About the Young Artist Scholarship Fund
+              </h3>
+              <p className="mt-4 text-[16px] leading-relaxed text-zinc-300">
+                AITCF raises every dollar, decides every award and pays tuition
+                directly to partner schools. The Playground Fund is the first
+                named fund. More partners will follow.
+              </p>
+            </div>
           </div>
         </div>
       </Section>
@@ -739,8 +931,8 @@ export default function PlaygroundFundPage() {
             <H2>Applications open soon</H2>
             <p className="mt-6 text-[17px] leading-relaxed text-zinc-700">
               Scholarships are for students admitted to The Playground. If your
-              child is enrolled or has been accepted, ask The Playground about
-              a referral. Once you&rsquo;re referred, we&rsquo;ll email you a
+              child is enrolled or has been accepted, ask The Playground about a
+              referral. Once you&rsquo;re referred, we&rsquo;ll email you a
               private link to apply.
             </p>
             <p className="mt-4 text-[14px] leading-relaxed text-zinc-600">
@@ -748,6 +940,12 @@ export default function PlaygroundFundPage() {
               Families in benefit programs and foster youth qualify for a full
               award.
             </p>
+            <MediaSlot
+              {...slot}
+              media={MEDIA.families}
+              placeholder="Photo: Playground students and families"
+              className="mt-8"
+            />
           </div>
           <NotifyForm />
         </div>
