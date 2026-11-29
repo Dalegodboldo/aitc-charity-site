@@ -682,9 +682,10 @@ export default function PlaygroundFundPage() {
               Playground, his acting conservatory in Los Angeles.
             </p>
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-white">
-              The Playground Fund pays tuition for young performers whose
-              families can&rsquo;t afford it. We&rsquo;re launching it on
-              GivingTuesday, and PayPal matches eligible gifts up to $250.
+              <Star>The Playground Fund</Star>
+              {" "}pays tuition for young performers whose families can&rsquo;t
+              afford it. We&rsquo;re launching it on GivingTuesday, and PayPal
+              matches eligible gifts up to $250.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
