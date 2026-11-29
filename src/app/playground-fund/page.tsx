@@ -750,10 +750,10 @@ export default function PlaygroundFundPage() {
                 />
                 <div className="relative -rotate-2 rounded-lg bg-white p-1.5 pb-5 shadow-soft">
                   <Image
-                    src="/images/playground/keri-russell-sag-award.webp"
-                    alt="Keri Russell holding her Screen Actors Guild Award"
-                    width={682}
-                    height={1024}
+                    src="/images/playground/gary-spatz-with-former-student.jpg"
+                    alt="Gary Spatz with a former student"
+                    width={192}
+                    height={201}
                     sizes="150px"
                     className="h-auto w-full rounded-[4px]"
                   />
