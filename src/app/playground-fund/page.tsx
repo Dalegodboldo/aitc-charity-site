@@ -818,7 +818,7 @@ export default function PlaygroundFundPage() {
               Everybody Loves Raymond and many more. Gary is sought after to
               work with young actors for film and television projects. He has
               worked with many of the most successful young performers in
-              Hollywood from Britney, Christina and Justin to Dylan and Cole!
+              Hollywood from Ryan and Keri to Dylan and Cole!
             </p>
             <div className="pt-2">
               <a
