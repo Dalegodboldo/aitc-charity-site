@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ImageIcon, PlayCircle } from "lucide-react";
+import { FacebookPost } from "@/components/site/playground-fund/facebook-post";
 import { YouTubeEmbed } from "@/components/site/youtube-embed";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,15 @@ export type Media =
       /** Optional poster. Defaults to YouTube's own thumbnail. */
       poster?: string;
       posterAlt?: string;
+    }
+  | {
+      kind: "facebook";
+      /** The plugin URL from Facebook's embed code (plugins/post.php?...). */
+      src: string;
+      /** Width and height from Facebook's embed code. */
+      width: number;
+      height: number;
+      title: string;
     }
   | {
       kind: "video";
@@ -100,6 +110,19 @@ export function MediaSlot({
             media.poster ?? `https://i.ytimg.com/vi/${media.id}/hqdefault.jpg`
           }
           posterAlt={media.posterAlt ?? media.title}
+        />
+      </div>
+    );
+  }
+
+  if (media.kind === "facebook") {
+    return (
+      <div className={className}>
+        <FacebookPost
+          src={media.src}
+          width={media.width}
+          height={media.height}
+          title={media.title}
         />
       </div>
     );

@@ -131,7 +131,13 @@ const MEDIA: Record<
     src: "/images/playground/playground-headshot-wall.jpg",
     alt: "A hallway wall covered with student headshots",
   },
-  classHighlights: null,
+  classHighlights: {
+    kind: "facebook",
+    src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fgaryspatztheplayground%2Fposts%2Fpfbid0Y37hbBrE27YF5YVpb5Cgzp413TrZScvgjBzdUo85r7RfhP4tEK2uiXdv6xNoJTHCl&show_text=true&width=500",
+    width: 500,
+    height: 702,
+    title: "The Playground on Facebook",
+  },
   studio: {
     kind: "image",
     src: "/images/playground/playground-studio-doorway.jpg",
