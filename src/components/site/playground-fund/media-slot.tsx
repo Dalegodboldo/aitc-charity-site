@@ -13,6 +13,9 @@ export type Media =
       alt: string;
       /** Which part stays in frame when cropped, e.g. "center 30%". */
       position?: string;
+      /** Pixel size, needed for aspect="natural" (frame matches the photo). */
+      width?: number;
+      height?: number;
     }
   | {
       kind: "youtube";
@@ -37,7 +40,14 @@ type Props = {
   placeholder: string;
   /** Show a labeled box when the slot is empty (review mode). */
   showPlaceholder: boolean;
-  aspect?: "video" | "photo" | "standard" | "square" | "portrait" | "vertical";
+  /** "natural" sizes the frame to the image's own width/height. */
+  aspect?:
+    | "video"
+    | "photo"
+    | "square"
+    | "portrait"
+    | "vertical"
+    | "natural";
   /** Placeholder styling for dark sections. */
   dark?: boolean;
   sizes?: string;
@@ -48,11 +58,12 @@ type Props = {
 const ASPECT = {
   video: "aspect-video",
   photo: "aspect-[3/2]",
-  standard: "aspect-[4/3]",
   square: "aspect-square",
   portrait: "aspect-[4/5]",
   /** Phone video (9:16). */
   vertical: "aspect-[9/16]",
+  /** Set inline from the image's own size; falls back to 3:2. */
+  natural: "aspect-[3/2]",
 };
 
 /**
@@ -137,6 +148,11 @@ export function MediaSlot({
         ASPECT[aspect],
         className,
       )}
+      style={
+        aspect === "natural" && media.width && media.height
+          ? { aspectRatio: `${media.width} / ${media.height}` }
+          : undefined
+      }
     >
       <Image
         src={media.src}

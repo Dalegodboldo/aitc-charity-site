@@ -73,6 +73,8 @@ const MEDIA: Record<
     kind: "image",
     src: "/images/playground/gary-spatz-students-outdoors.jpg",
     alt: "Gary Spatz with a group of smiling Playground students outdoors",
+    width: 708,
+    height: 600,
   },
   garyInterview: {
     kind: "youtube",
@@ -638,7 +640,7 @@ export default function PlaygroundFundPage() {
               {...slot}
               media={MEDIA.heroPhoto}
               placeholder="Photo: Gary Spatz with Playground students"
-              aspect="standard"
+              aspect="natural"
               dark
               priority
               sizes="(min-width: 900px) 540px, 100vw"
