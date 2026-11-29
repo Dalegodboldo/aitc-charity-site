@@ -63,6 +63,7 @@ const MEDIA: Record<
   | "inside5"
   | "inside6"
   | "classHighlights"
+  | "instagramPost"
   | "studio"
   | "families",
   Media | null
@@ -130,6 +131,11 @@ const MEDIA: Record<
     kind: "image",
     src: "/images/playground/playground-headshot-wall.jpg",
     alt: "A hallway wall covered with student headshots",
+  },
+  instagramPost: {
+    kind: "instagram",
+    permalink: "https://www.instagram.com/reel/DYpyAjyPvYo/",
+    title: "View this post on Instagram",
   },
   classHighlights: {
     kind: "facebook",
@@ -911,17 +917,26 @@ export default function PlaygroundFundPage() {
           entirely when every slot is empty and placeholders are off. */}
       {(SHOW_MEDIA_PLACEHOLDERS ||
         INSIDE_SLOTS.some((k) => MEDIA[k]) ||
+        MEDIA.instagramPost ||
         MEDIA.classHighlights) && (
         <Section className="bg-white text-ink">
           <H2 className="max-w-3xl">Inside The Playground</H2>
-          <MediaSlot
-            {...slot}
-            media={MEDIA.classHighlights}
-            placeholder="Video: class and showcase highlights"
-            aspect="video"
-            sizes="(min-width: 1200px) 1136px, 100vw"
-            className="mt-10"
-          />
+          {/* Social posts side by side: Instagram left, Facebook right.
+              On phones they stack with Instagram first. */}
+          <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-8 min-[900px]:grid-cols-2">
+            <MediaSlot
+              {...slot}
+              media={MEDIA.instagramPost}
+              placeholder="Instagram post"
+              aspect="portrait"
+            />
+            <MediaSlot
+              {...slot}
+              media={MEDIA.classHighlights}
+              placeholder="Facebook post"
+              aspect="portrait"
+            />
+          </div>
           <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
             {INSIDE_SLOTS.map((k, i) => (
               <MediaSlot

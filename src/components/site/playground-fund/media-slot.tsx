@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ImageIcon, PlayCircle } from "lucide-react";
 import { FacebookPost } from "@/components/site/playground-fund/facebook-post";
+import { InstagramPost } from "@/components/site/playground-fund/instagram-post";
 import { YouTubeEmbed } from "@/components/site/youtube-embed";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,13 @@ export type Media =
       /** Optional poster. Defaults to YouTube's own thumbnail. */
       poster?: string;
       posterAlt?: string;
+    }
+  | {
+      kind: "instagram";
+      /** The post or reel URL. */
+      permalink: string;
+      /** Fallback link text shown before the embed loads. */
+      title: string;
     }
   | {
       kind: "facebook";
@@ -111,6 +119,14 @@ export function MediaSlot({
           }
           posterAlt={media.posterAlt ?? media.title}
         />
+      </div>
+    );
+  }
+
+  if (media.kind === "instagram") {
+    return (
+      <div className={className}>
+        <InstagramPost permalink={media.permalink} title={media.title} />
       </div>
     );
   }

@@ -36,8 +36,10 @@ export function FacebookPost({
 
   return (
     <div ref={boxRef} className="mx-auto w-full" style={{ maxWidth: width }}>
+      {/* The iframe keeps its native size for layout even when scaled,
+          so it is taken out of flow (absolute) and the box clips it. */}
       <div
-        className="overflow-hidden rounded-2xl bg-white shadow-soft-sm ring-1 ring-zinc-200"
+        className="relative overflow-hidden rounded-2xl bg-white shadow-soft-sm ring-1 ring-zinc-200"
         style={{ height: Math.round(height * scale) }}
       >
         <iframe
@@ -49,7 +51,7 @@ export function FacebookPost({
           scrolling="no"
           allowFullScreen
           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-          className="block origin-top-left border-0"
+          className="absolute left-0 top-0 block origin-top-left border-0"
           style={{ transform: scale < 1 ? `scale(${scale})` : undefined }}
         />
       </div>
