@@ -812,6 +812,17 @@ export default function PlaygroundFundPage() {
               worked with many of the most successful young performers in
               Hollywood from Britney, Christina and Justin to Dylan and Cole!
             </p>
+            <div className="pt-2">
+              <a
+                href="https://theplayground.com/about/"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#E3B864] px-6 text-base font-semibold text-[#E3B864] no-underline transition-colors hover:bg-[#E3B864] hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3B864]"
+              >
+                Learn more
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </a>
+            </div>
           </div>
         </div>
 
