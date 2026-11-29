@@ -3,19 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Facebook "embedded post" iframe that keeps the plugin's fixed layout
- * size (Facebook renders it at the width in its URL) and scales it down
- * to fit narrower containers, so it never gets cut off on phones.
+ * A third-party embed iframe (Facebook post, Instagram post, ...) shown
+ * at a fixed size and scaled down as a whole to fit narrower containers,
+ * so it is never cut off on phones. Giving several embeds the same
+ * width and height makes them line up exactly.
  */
-export function FacebookPost({
+export function EmbedFrame({
   src,
   width,
   height,
   title,
 }: {
-  /** The plugin URL from Facebook's embed code (facebook.com/plugins/post.php?...). */
+  /** The iframe URL, e.g. Facebook's plugins/post.php?... or an
+   *  Instagram https://www.instagram.com/p/ID/embed/ URL. */
   src: string;
-  /** The width and height from Facebook's embed code. */
+  /** The size the embed is laid out at before any scaling. */
   width: number;
   height: number;
   title: string;

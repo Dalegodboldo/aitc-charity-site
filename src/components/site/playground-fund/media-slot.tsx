@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ImageIcon, PlayCircle } from "lucide-react";
-import { FacebookPost } from "@/components/site/playground-fund/facebook-post";
-import { InstagramPost } from "@/components/site/playground-fund/instagram-post";
+import { EmbedFrame } from "@/components/site/playground-fund/embed-frame";
 import { YouTubeEmbed } from "@/components/site/youtube-embed";
 import { cn } from "@/lib/utils";
 
@@ -26,17 +25,10 @@ export type Media =
       posterAlt?: string;
     }
   | {
-      kind: "instagram";
-      /** The post or reel URL. */
-      permalink: string;
-      /** Fallback link text shown before the embed loads. */
-      title: string;
-    }
-  | {
-      kind: "facebook";
-      /** The plugin URL from Facebook's embed code (plugins/post.php?...). */
+      /** A social post iframe (Facebook post plugin, Instagram /embed/). */
+      kind: "embed";
       src: string;
-      /** Width and height from Facebook's embed code. */
+      /** Laid out at this size, then scaled down to fit if needed. */
       width: number;
       height: number;
       title: string;
@@ -123,18 +115,10 @@ export function MediaSlot({
     );
   }
 
-  if (media.kind === "instagram") {
+  if (media.kind === "embed") {
     return (
       <div className={className}>
-        <InstagramPost permalink={media.permalink} title={media.title} />
-      </div>
-    );
-  }
-
-  if (media.kind === "facebook") {
-    return (
-      <div className={className}>
-        <FacebookPost
+        <EmbedFrame
           src={media.src}
           width={media.width}
           height={media.height}

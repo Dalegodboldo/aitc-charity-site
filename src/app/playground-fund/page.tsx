@@ -49,6 +49,10 @@ const raleway = Raleway({
  *  any slot still empty then simply disappears. */
 const SHOW_MEDIA_PLACEHOLDERS = true;
 
+/** Shared size for the Instagram and Facebook embeds (Facebook's post
+ *  plugin size), so the two sit side by side at identical dimensions. */
+const SOCIAL_EMBED_SIZE = { width: 500, height: 702 } as const;
+
 const MEDIA: Record<
   | "garyInterview"
   | "garyMmc"
@@ -133,16 +137,17 @@ const MEDIA: Record<
     src: "/images/playground/playground-headshot-wall.jpg",
     alt: "A hallway wall covered with student headshots",
   },
+  // Both social posts share one frame size so they line up exactly.
   instagramPost: {
-    kind: "instagram",
-    permalink: "https://www.instagram.com/reel/DYpyAjyPvYo/",
-    title: "View this post on Instagram",
+    kind: "embed",
+    src: "https://www.instagram.com/reel/DYpyAjyPvYo/embed/",
+    ...SOCIAL_EMBED_SIZE,
+    title: "The Playground on Instagram",
   },
   classHighlights: {
-    kind: "facebook",
+    kind: "embed",
     src: "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fgaryspatztheplayground%2Fposts%2Fpfbid0Y37hbBrE27YF5YVpb5Cgzp413TrZScvgjBzdUo85r7RfhP4tEK2uiXdv6xNoJTHCl&show_text=true&width=500",
-    width: 500,
-    height: 702,
+    ...SOCIAL_EMBED_SIZE,
     title: "The Playground on Facebook",
   },
   studio: {
