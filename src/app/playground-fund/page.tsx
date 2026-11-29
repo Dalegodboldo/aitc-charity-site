@@ -633,16 +633,30 @@ export default function PlaygroundFundPage() {
         <div className="grid items-center gap-10 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[900px]:gap-14">
           {/* Photo right on desktop, first on phones. Shown whole (3:2),
               not under the copy, so every face stays visible. */}
-          <MediaSlot
-            {...slot}
-            media={MEDIA.heroPhoto}
-            placeholder="Photo: Gary Spatz with Playground students"
-            aspect="photo"
-            dark
-            priority
-            sizes="(min-width: 900px) 540px, 100vw"
-            className="shadow-soft min-[900px]:order-last"
-          />
+          <div className="relative min-[900px]:order-last">
+            <MediaSlot
+              {...slot}
+              media={MEDIA.heroPhoto}
+              placeholder="Photo: Gary Spatz with Playground students"
+              aspect="photo"
+              dark
+              priority
+              sizes="(min-width: 900px) 540px, 100vw"
+              className="shadow-soft"
+            />
+            {/* The Playground logo as a corner bug. Transparent PNG (cut
+                out of its black background) with a soft shadow so the
+                white lettering reads over light parts of the photo. */}
+            {MEDIA.heroPhoto && (
+              <Image
+                src="/images/playground/the-playground-logo.png"
+                alt="Gary Spatz's The Playground, A Young Actors' Conservatory"
+                width={364}
+                height={160}
+                className="pointer-events-none absolute bottom-[4%] right-[4%] h-auto w-[34%] [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.6))]"
+              />
+            )}
+          </div>
           <div>
             <div className="flex flex-wrap gap-2.5">
               <span className="inline-flex items-center rounded-full border border-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">
