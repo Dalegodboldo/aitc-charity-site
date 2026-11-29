@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
-  ImageIcon,
 } from "lucide-react";
 import {
   MediaSlot,
@@ -54,6 +53,7 @@ const SHOW_MEDIA_PLACEHOLDERS = true;
 const SOCIAL_EMBED_SIZE = { width: 500, height: 702 } as const;
 
 const MEDIA: Record<
+  | "heroPhoto"
   | "garyInterview"
   | "garyMmc"
   | "classInSession"
@@ -72,6 +72,11 @@ const MEDIA: Record<
   | "families",
   Media | null
 > = {
+  heroPhoto: {
+    kind: "image",
+    src: "/images/playground/gary-spatz-students-outdoors.jpg",
+    alt: "Gary Spatz with a group of smiling Playground students outdoors",
+  },
   garyInterview: {
     kind: "youtube",
     id: "jA28J9Scxqo",
@@ -162,17 +167,6 @@ const MEDIA: Record<
   },
 };
 
-/** Full-width banner photo behind the hero copy. A wide, landscape shot
- *  works best (2400px wide or more). The left side sits under the
- *  headline, so a busy left edge will be darkened by the overlay. */
-const HERO_BANNER: {
-  src: string;
-  alt: string;
-  position?: string;
-} | null = {
-  src: "/images/playground/playground-theater-class.jpg",
-  alt: "A class watching a scene on The Playground stage",
-};
 
 /** Archival photos of Gary on set, shown uncropped in one row at a
  *  shared height. Width and height are the files' real pixel sizes. */
@@ -445,41 +439,6 @@ function Section({
   );
 }
 
-/** Banner photo behind the hero, darkened so the copy stays readable.
- *  In review mode with no photo yet, a dashed frame and label mark the
- *  spot. */
-function HeroBanner() {
-  if (HERO_BANNER) {
-    return (
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src={HERO_BANNER.src}
-          alt={HERO_BANNER.alt}
-          fill
-          priority
-          sizes="100vw"
-          style={
-            HERO_BANNER.position
-              ? { objectPosition: HERO_BANNER.position }
-              : undefined
-          }
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-ink/70 min-[900px]:bg-gradient-to-r min-[900px]:from-ink/95 min-[900px]:from-25% min-[900px]:via-ink/60 min-[900px]:via-55% min-[900px]:to-ink/0 min-[900px]:to-85%" />
-      </div>
-    );
-  }
-  if (!SHOW_MEDIA_PLACEHOLDERS) return null;
-  return (
-    <div className="absolute inset-3 -z-10 rounded-2xl border-2 border-dashed border-zinc-700 sm:inset-5">
-      <p className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white/[0.06] px-3 py-1.5 text-[12px] font-medium text-zinc-400">
-        <ImageIcon className="h-4 w-4" aria-hidden />
-        Banner photo behind this section: Gary Spatz coaching students
-      </p>
-    </div>
-  );
-}
-
 function Eyebrow({
   children,
   className,
@@ -674,11 +633,20 @@ export default function PlaygroundFundPage() {
       </div>
 
       {/* 3. Hero */}
-      <Section
-        className="bg-ink text-white min-[900px]:py-32"
-        background={<HeroBanner />}
-      >
-        <div className="max-w-[40rem]">
+      <Section className="bg-ink text-white">
+        <div className="grid items-center gap-10 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[900px]:gap-14">
+          {/* Photo right on desktop, first on phones. Shown whole (3:2),
+              not under the copy, so every face stays visible. */}
+          <MediaSlot
+            {...slot}
+            media={MEDIA.heroPhoto}
+            placeholder="Photo: Gary Spatz with Playground students"
+            aspect="photo"
+            dark
+            priority
+            sizes="(min-width: 900px) 540px, 100vw"
+            className="shadow-soft min-[900px]:order-last"
+          />
           <div>
             <div className="flex flex-wrap gap-2.5">
               <span className="inline-flex items-center rounded-full border border-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">
@@ -691,7 +659,7 @@ export default function PlaygroundFundPage() {
 
             <Wordmark fund className="mt-8 text-[22px] sm:text-[26px]" />
 
-            <h1 className="mt-5 text-white font-display text-[40px] font-medium leading-[1.08] tracking-tight sm:text-[54px]">
+            <h1 className="mt-5 text-white font-display text-[40px] font-medium leading-[1.08] tracking-tight text-balance sm:text-[54px] lg:text-[48px] xl:text-[52px]">
               He coached the Mouseketeers.
               <span className={cn("block", LIGHT_GOLD)}>
                 Help a kid get into his class.
