@@ -730,8 +730,8 @@ export default function PlaygroundFundPage() {
               <p className="font-medium text-ink">
                 Talent is everywhere. Tuition isn&rsquo;t. The Playground Fund
                 puts young performers whose families can&rsquo;t afford classes
-                in the room with a coach who believes in them and a mentor in
-                their corner.
+                in the room with the coach who trained some of the greatest
+                actors working today.
               </p>
             </div>
 
