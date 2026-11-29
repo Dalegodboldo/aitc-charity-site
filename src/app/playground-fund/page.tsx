@@ -205,7 +205,7 @@ const ARCHIVE_PHOTOS: {
   },
   {
     src: "/images/playground/gary-spatz-with-former-student.jpg",
-    alt: "Gary Spatz with a former student",
+    alt: "Gary Spatz with Keri Russell",
     width: 192,
     height: 201,
   },
@@ -751,7 +751,7 @@ export default function PlaygroundFundPage() {
                 <div className="relative -rotate-2 rounded-lg bg-white p-1.5 pb-5 shadow-soft">
                   <Image
                     src="/images/playground/gary-spatz-with-former-student.jpg"
-                    alt="Gary Spatz with a former student"
+                    alt="Gary Spatz with Keri Russell"
                     width={192}
                     height={201}
                     sizes="150px"
