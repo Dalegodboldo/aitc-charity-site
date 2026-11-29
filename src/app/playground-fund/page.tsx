@@ -54,6 +54,10 @@ const MEDIA: Record<
   | "garyInterview"
   | "garyMmc"
   | "classInSession"
+  | "spotlight1"
+  | "spotlight2"
+  | "spotlight3"
+  | "spotlight4"
   | "workshop"
   | "teaching"
   | "graduate"
@@ -86,6 +90,26 @@ const MEDIA: Record<
     src: "/images/playground/gary-spatz-mmc-cast.jpg",
     alt: "Gary Spatz with Mickey Mouse Club cast members in the early 1990s",
     position: "center 32%",
+  },
+  spotlight1: {
+    kind: "image",
+    src: "/images/playground/finnegan-unaccompanied-minor.jpg",
+    alt: "Finnegan, a Playground student starring in the comedy film Unaccompanied Minor",
+  },
+  spotlight2: {
+    kind: "image",
+    src: "/images/playground/elizabeth-walmart-campaign.jpg",
+    alt: "Elizabeth, a Playground student featured in a Walmart campaign",
+  },
+  spotlight3: {
+    kind: "image",
+    src: "/images/playground/arya-lizard-music.jpg",
+    alt: "Arya, a Playground student starring in the feature film Lizard Music",
+  },
+  spotlight4: {
+    kind: "image",
+    src: "/images/playground/ian-snoop-feature.jpg",
+    alt: "Ian, a Playground student featured in the Snoop Dogg biopic Snoop",
   },
   classInSession: {
     kind: "image",
@@ -122,9 +146,8 @@ const MEDIA: Record<
   },
   inside3: {
     kind: "image",
-    src: "/images/playground/ian-snoop-feature.jpg",
-    alt: "Ian, a Playground student featured in the Snoop Dogg biopic Snoop",
-    position: "center 30%",
+    src: "/images/playground/gary-spatz-with-class-lobby.jpg",
+    alt: "Gary Spatz with a large group of Playground students in the studio lobby",
   },
   inside4: {
     kind: "image",
@@ -201,6 +224,12 @@ const ARCHIVE_PHOTOS: {
 ];
 
 const slot = { showPlaceholder: SHOW_MEDIA_PLACEHOLDERS };
+const SPOTLIGHT_SLOTS = [
+  "spotlight1",
+  "spotlight2",
+  "spotlight3",
+  "spotlight4",
+] as const;
 const INSIDE_SLOTS = [
   "inside1",
   "inside2",
@@ -876,14 +905,28 @@ export default function PlaygroundFundPage() {
             </li>
           ))}
         </ol>
-        <MediaSlot
-          {...slot}
-          media={MEDIA.classInSession}
-          placeholder="Photo: a Playground workshop in session"
-          aspect="video"
-          sizes="(min-width: 1200px) 1136px, 100vw"
-          className="mt-12"
-        />
+        {/* Class photo full width on top, then student spotlight cards
+            (all 4:5) four across, two across on phones. */}
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <MediaSlot
+            {...slot}
+            media={MEDIA.classInSession}
+            placeholder="Photo: a Playground workshop in session"
+            aspect="video"
+            sizes="(min-width: 1200px) 1136px, 100vw"
+            className="col-span-2 lg:col-span-4"
+          />
+          {SPOTLIGHT_SLOTS.map((k, i) => (
+            <MediaSlot
+              key={k}
+              {...slot}
+              media={MEDIA[k]}
+              placeholder={`Photo: student spotlight (${i + 1} of 4)`}
+              aspect="portrait"
+              sizes="(min-width: 1024px) 270px, 50vw"
+            />
+          ))}
+        </div>
       </Section>
 
       {/* 6. What a scholar gets */}
