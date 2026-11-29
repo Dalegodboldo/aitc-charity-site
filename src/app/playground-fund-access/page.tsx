@@ -23,7 +23,10 @@ export default async function PlaygroundFundAccessPage({
           action="/api/playground-fund/unlock"
           className="rounded-2xl border border-zinc-200 bg-white p-8 shadow-soft-sm"
         >
-          <h1 className="font-display text-3xl font-medium leading-tight tracking-tight text-ink">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-red">
+            Coming December 1
+          </p>
+          <h1 className="mt-3 font-display text-3xl font-medium leading-tight tracking-tight text-ink">
             The Playground Fund
           </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-zinc-700">

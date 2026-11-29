@@ -631,7 +631,7 @@ export default function ProgramsPage() {
               Programs
             </p>
             <h2 className="mt-4 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-              Three ways we work with young creatives
+              Four ways we work with young creatives
             </h2>
           </Reveal>
           <ul className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -731,6 +731,80 @@ export default function ProgramsPage() {
                 </Reveal>
               );
             })}
+
+            {/* 04: Young Artist Scholarship Fund. Full-width card (image
+                left, copy right; stacked on phones) promoting the fund. */}
+            <Reveal
+              as="li"
+              delay={programs.length * 80}
+              className="group relative overflow-hidden rounded-2xl border border-border bg-warm-white shadow-soft-sm transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-span-2 lg:col-span-3"
+            >
+              <span
+                aria-hidden
+                className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-red transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none motion-reduce:group-hover:scale-x-0"
+              />
+              <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream md:aspect-auto md:min-h-full">
+                  <Image
+                    src="/images/playground/gary-spatz-students-outdoors.jpg"
+                    alt="Gary Spatz with a group of smiling Playground students outdoors"
+                    fill
+                    sizes="(min-width: 768px) 470px, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-ink/0 to-transparent"
+                  />
+                  <span className="absolute left-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-cream/95 text-red shadow-soft-sm backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-red group-hover:text-cream motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                    <GraduationCap className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span className="absolute bottom-4 left-4 font-display text-[44px] font-medium leading-none tracking-tight text-cream drop-shadow-md">
+                    0{programs.length + 1}
+                  </span>
+                </div>
+                <div className="flex flex-col p-7 sm:p-10">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-red">
+                    New for GivingTuesday, December 1
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl font-medium leading-snug text-ink sm:text-[28px]">
+                    Young Artist Scholarship Fund
+                  </h3>
+                  <p className="mt-4 text-[15px] leading-relaxed text-warm-gray sm:text-base">
+                    Talent is everywhere. Tuition isn&rsquo;t. Our new
+                    scholarship fund pays for classes for young performers
+                    whose families can&rsquo;t afford them, starting with The
+                    Playground Fund at Gary Spatz&rsquo;s acting conservatory
+                    in Los Angeles. On GivingTuesday, PayPal matches eligible
+                    gifts.
+                  </p>
+                  <ul className="mt-5 flex flex-wrap items-start gap-2">
+                    {[
+                      { Icon: GraduationCap, label: "Full and partial awards" },
+                      { Icon: HandHeart, label: "Paid directly to schools" },
+                      { Icon: Sparkles, label: "PayPal match on GivingTuesday" },
+                    ].map(({ Icon: FIcon, label }) => (
+                      <li
+                        key={label}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-[12px] font-semibold text-warm-gray ring-1 ring-inset ring-border"
+                      >
+                        <FIcon className="h-3.5 w-3.5 text-gold" aria-hidden />
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-7">
+                    <Link
+                      href="/playground-fund"
+                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+                    >
+                      Help launch the fund
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </ul>
         </div>
       </section>
