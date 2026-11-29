@@ -460,6 +460,12 @@ function Section({
   );
 }
 
+/** A well-known name in running copy on a dark background: bold and
+ *  white so it stands out from the gray paragraph. */
+function Star({ children }: { children: ReactNode }) {
+  return <strong className="font-semibold text-white">{children}</strong>;
+}
+
 function Eyebrow({
   children,
   className,
@@ -678,11 +684,12 @@ export default function PlaygroundFundPage() {
 
             <p className="mt-6 max-w-[38rem] text-[17px] leading-relaxed text-zinc-300">
               Gary Spatz was the acting coach on Disney Channel&rsquo;s Mickey
-              Mouse Club, working with Ryan Gosling, Keri Russell and Justin
-              Timberlake. His students over the years also include Joseph
-              Gordon-Levitt, Elijah Wood and two-time Oscar winner Hilary Swank.
-              Today he runs The Playground, his acting conservatory in Los
-              Angeles.
+              Mouse Club, working with <Star>Ryan Gosling</Star>,{" "}
+              <Star>Keri Russell</Star> and <Star>Justin Timberlake</Star>. His
+              students over the years also include{" "}
+              <Star>Joseph Gordon-Levitt</Star>, <Star>Elijah Wood</Star> and
+              two-time Oscar winner <Star>Hilary Swank</Star>. Today he runs The
+              Playground, his acting conservatory in Los Angeles.
             </p>
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-white">
               The Playground Fund pays tuition for young performers whose
