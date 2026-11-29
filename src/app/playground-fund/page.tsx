@@ -112,9 +112,22 @@ const MEDIA: Record<
     alt: "Ian, a Playground student featured in the Snoop Dogg biopic Snoop",
     position: "center 30%",
   },
-  inside4: null,
-  inside5: null,
-  inside6: null,
+  inside4: {
+    kind: "image",
+    src: "/images/playground/playground-building-sign.jpg",
+    alt: "The Playground sign on its building at night",
+    position: "left center",
+  },
+  inside5: {
+    kind: "image",
+    src: "/images/playground/playground-costume-wall.jpg",
+    alt: "Costumes hanging in a Playground hallway",
+  },
+  inside6: {
+    kind: "image",
+    src: "/images/playground/playground-headshot-wall.jpg",
+    alt: "A hallway wall covered with student headshots",
+  },
   classHighlights: null,
   studio: {
     kind: "image",
