@@ -204,10 +204,10 @@ const ARCHIVE_PHOTOS: {
     height: 500,
   },
   {
-    src: "/images/playground/gary-spatz-with-former-student.jpg",
-    alt: "Gary Spatz with Keri Russell",
-    width: 192,
-    height: 201,
+    src: "/images/playground/gary-spatz-on-set-couch.jpg",
+    alt: "Gary Spatz on set with two young actors",
+    width: 640,
+    height: 360,
   },
   {
     src: "/images/playground/gary-spatz-on-set-script.jpg",
