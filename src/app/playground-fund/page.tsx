@@ -794,15 +794,23 @@ export default function PlaygroundFundPage() {
           </div>
           <div className="space-y-4 text-[17px] leading-relaxed text-zinc-300 min-[900px]:pt-9">
             <p>
-              From 1990 to 1995 he was the acting coach on Disney
-              Channel&rsquo;s Mickey Mouse Club and a creative consultant to
-              the network.
+              The Playground is a young actor&rsquo;s conservatory: a place
+              where actors are immersed in the craft of Television and Film
+              Acting. Young people of all ages look forward to coming here and
+              taking part in our carefully developed curriculum, a curriculum
+              that has been personally designed by Gary Spatz.
             </p>
             <p>
-              He has coached young actors for more than 30 years, on set and in
-              class, and founded The Playground in Century City in 2005. So
-              AITCF&rsquo;s first scholarship partner is the school built by the
-              coach who trained the Club.
+              Gary Spatz, the founder of The Playground, is one of the top
+              child acting coaches in the world and has 25 years of experience
+              working with children in the entertainment industry.
+            </p>
+            <p>
+              Projects include: The Mickey Mouse Club, Suite Life, Roseanne,
+              Everybody Loves Raymond and many more. Gary is sought after to
+              work with young actors for film and television projects. He has
+              worked with many of the most successful young performers in
+              Hollywood from Britney, Christina and Justin to Dylan and Cole!
             </p>
           </div>
         </div>
