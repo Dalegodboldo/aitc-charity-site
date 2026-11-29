@@ -118,9 +118,8 @@ const MEDIA: Record<
   },
   inside4: {
     kind: "image",
-    src: "/images/playground/playground-building-sign.jpg",
-    alt: "The Playground sign on its building at night",
-    position: "left center",
+    src: "/images/playground/playground-students-on-stage.jpg",
+    alt: "A group of Playground students striking poses on the stage",
   },
   inside5: {
     kind: "image",
