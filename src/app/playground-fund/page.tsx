@@ -696,7 +696,9 @@ export default function PlaygroundFundPage() {
               <p className="font-medium text-ink">
                 Talent is everywhere. Tuition isn&rsquo;t. The Playground Fund
                 puts young performers whose families can&rsquo;t afford classes
-                in a room built to help them grow, on stage and off.
+                in a room built to help them grow. Each scholar also gets an
+                AITCF mentor, for support that reaches beyond the training, on
+                stage and off.
               </p>
             </div>
 
