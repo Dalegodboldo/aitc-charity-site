@@ -1,4 +1,4 @@
-import { siteConfig } from "@/lib/site-config";
+import { PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config";
 
 declare global {
   interface Window {
@@ -49,7 +49,11 @@ function outboundEvent(href: string): string | null {
   if (h.includes("forms.gle/wgwnzef5kpx8zmm17")) return "apply_for_mentor";
   // "Give with PayPal" on /playground-fund. The event carries no
   // personal data, just the fact of the click.
-  if (norm(href) === norm(external.paypalGive)) return "donate_paypal_click";
+  if (
+    norm(href) === norm(external.paypalGive) ||
+    norm(href) === norm(PAYPAL_GIVE_PATH)
+  )
+    return "donate_paypal_click";
   if (norm(href) === norm(external.book)) return "get_mmc_book";
   if (norm(href) === norm(external.clubMembership)) return "join_club_click";
   if (norm(href) === norm(external.bookTeers)) return "book_teers";

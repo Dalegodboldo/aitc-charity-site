@@ -16,7 +16,7 @@ import { NotifyForm } from "@/components/site/playground-fund/notify-form";
 import { ScrollRow } from "@/components/site/playground-fund/scroll-row";
 import { ImageLightbox } from "@/components/site/image-lightbox";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
-import { siteConfig } from "@/lib/site-config";
+import { PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config";
 import {
   PGF_DESCRIPTION,
   PGF_TITLE,
@@ -552,7 +552,7 @@ function DonateBox() {
       </div>
 
       <TrackedOutboundLink
-        href={siteConfig.external.paypalGive}
+        href={PAYPAL_GIVE_PATH}
         target="_blank"
         rel="noopener"
         className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
@@ -1133,7 +1133,7 @@ export default function PlaygroundFundPage() {
                 the bottom of the neighbouring card. */}
             <div className="mt-auto pt-6">
               <TrackedOutboundLink
-                href={siteConfig.external.paypalGive}
+                href={PAYPAL_GIVE_PATH}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"

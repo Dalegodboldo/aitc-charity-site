@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
-import { campaignBanner, siteConfig } from "@/lib/site-config";
+import { campaignBanner, PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config";
 
 /**
  * Thin site-wide GivingTuesday bar above the header. Clicking it opens a
@@ -196,7 +196,7 @@ function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <TrackedOutboundLink
-              href={siteConfig.external.paypalGive}
+              href={PAYPAL_GIVE_PATH}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"

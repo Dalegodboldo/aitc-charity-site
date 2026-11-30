@@ -62,6 +62,13 @@ export const siteConfig = {
   },
 } as const;
 
+/** On-site hand-off page for "Give with PayPal" buttons. Phones with the
+ *  PayPal app installed open paypal.com links in the app when tapped, which
+ *  lands donors on their own account instead of our charity page. Linking
+ *  to this page, which forwards to `external.paypalGive` on its own (no
+ *  tap), keeps the donate page in the browser. */
+export const PAYPAL_GIVE_PATH = "/give";
+
 /** Site-wide GivingTuesday bar shown above the header on every page.
  *  It opens the PayPal match popup (campaign-banner.tsx), which links to
  *  `href`. Set `enabled: false` to take it down. */
