@@ -535,7 +535,7 @@ function DonateBox() {
 
       <p className="mt-4 text-center">
         <a
-          href="#how"
+          href="#gift"
           className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ink underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-red hover:decoration-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
         >
           Learn more about the fund
