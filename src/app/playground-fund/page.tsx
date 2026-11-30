@@ -887,42 +887,36 @@ export default function PlaygroundFundPage() {
 
       {/* 5. How it works */}
       <Section id="how" className="bg-white text-ink">
-        {/* Phones and tablets: plain title. */}
-        <div className="lg:hidden">
-          <H2 className="max-w-3xl">How your gift gets a kid into class</H2>
-          <p className="mt-4 max-w-3xl font-display text-xl leading-snug text-zinc-600 sm:text-2xl">
-            From referral to first class in about two weeks
-          </p>
-        </div>
-        {/* Desktop: the class photo is the section's hero, with the title
-            and subtitle over it on the left. */}
+        {/* The class photo is the section's hero on every screen, with the
+            title over it: bottom-left on phones (taller photo, fade from
+            the bottom), left and centered from tablets up. */}
         {MEDIA.classInSession?.kind === "image" && (
-          <div className="relative hidden aspect-[16/7] overflow-hidden rounded-2xl bg-ink lg:block">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-ink sm:aspect-[16/9] md:aspect-[16/8] lg:aspect-[16/7]">
             <Image
               src={MEDIA.classInSession.src}
               alt={MEDIA.classInSession.alt}
               fill
-              sizes="1136px"
-              style={{ objectPosition: "center 40%" }}
+              sizes="(min-width: 1200px) 1136px, 100vw"
+              style={{ objectPosition: "62% 40%" }}
               className="object-cover"
             />
             <div
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 via-45% to-ink/0 to-75%"
+              className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/75 via-40% to-ink/0 to-75% md:bg-gradient-to-r md:from-ink/90 md:via-ink/55 md:via-45% md:to-ink/0 md:to-75%"
             />
-            <div className="absolute inset-y-0 left-0 flex max-w-xl flex-col justify-center p-12">
+            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 md:right-auto md:max-w-[25rem] md:justify-center md:p-9 lg:max-w-xl lg:p-12">
               <H2 className="text-white">How your gift gets a kid into class</H2>
-              <p className="mt-4 font-display text-2xl leading-snug text-zinc-200">
+              <p className="mt-3 font-display text-xl leading-snug text-zinc-200 md:mt-4 md:text-2xl">
                 From referral to first class in about two weeks
               </p>
             </div>
           </div>
         )}
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-4 lg:gap-6">
           {STEPS.map((s, i) => (
             <li
               key={s.title}
-              className="rounded-2xl border border-zinc-200 p-6"
+              className="rounded-2xl border border-zinc-200 p-6 md:p-5 lg:p-6"
             >
               <p className="font-display text-4xl font-medium text-red">
                 {i + 1}
@@ -936,17 +930,9 @@ export default function PlaygroundFundPage() {
             </li>
           ))}
         </ol>
-        {/* Class photo full width on top, then student spotlight cards
-            (all 4:5) four across, two across on phones. */}
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          <MediaSlot
-            {...slot}
-            media={MEDIA.classInSession}
-            placeholder="Photo: a Playground workshop in session"
-            aspect="video"
-            sizes="(min-width: 1200px) 1136px, 100vw"
-            className="col-span-2 lg:hidden"
-          />
+        {/* Student spotlight cards (all 4:5): four across from tablets
+            up, two across on phones. */}
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
           {SPOTLIGHT_SLOTS.map((k, i) => {
             const m = MEDIA[k];
             // Tap or click a card to see it full size.
@@ -957,7 +943,7 @@ export default function PlaygroundFundPage() {
                 alt={m.alt}
                 width={m.width}
                 height={m.height}
-                sizes="(min-width: 1024px) 270px, 50vw"
+                sizes="(min-width: 768px) 25vw, 50vw"
                 wrapperClassName="rounded-2xl"
                 imgClassName="aspect-[4/5] object-cover"
                 iconAlwaysVisible
@@ -969,7 +955,7 @@ export default function PlaygroundFundPage() {
                 media={m}
                 placeholder={`Photo: student spotlight (${i + 1} of 4)`}
                 aspect="portrait"
-                sizes="(min-width: 1024px) 270px, 50vw"
+                sizes="(min-width: 768px) 25vw, 50vw"
               />
             );
           })}
