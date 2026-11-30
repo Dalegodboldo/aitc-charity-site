@@ -753,23 +753,23 @@ export default function PlaygroundFundPage() {
           </div>
           <div className="space-y-4 text-[17px] leading-relaxed text-zinc-300 min-[900px]:pt-9">
             <p>
-              The Playground is a young actor&rsquo;s conservatory: a place
-              where actors are immersed in the craft of Television and Film
-              Acting. Young people of all ages look forward to coming here and
-              taking part in our carefully developed curriculum, a curriculum
-              that has been personally designed by Gary Spatz.
+              The Playground is a young actors&rsquo; conservatory where
+              students are immersed in the craft of television and film acting.
+              Young people of all ages look forward to class there, where they
+              learn from a curriculum Gary Spatz designed himself.
             </p>
             <p>
-              Gary Spatz, the founder of The Playground, is one of the top
-              child acting coaches in the world and has more than 30 years of
+              Gary, The Playground&rsquo;s founder, is one of the top child
+              acting coaches in the world, with more than 30 years of
               experience working with children in the entertainment industry.
             </p>
             <p>
-              Projects include: The Mickey Mouse Club, Suite Life, Roseanne,
-              Everybody Loves Raymond and many more. Gary is sought after to
-              work with young actors for film and television projects. He has
-              worked with many of the most successful young performers in
-              Hollywood from Ryan and Keri to Dylan and Cole!
+              His projects include the Mickey Mouse Club, The Suite Life of
+              Zack &amp; Cody, Roseanne, Everybody Loves Raymond and many more.
+              Film and television productions seek him out to work with their
+              young actors, and he has coached many of Hollywood&rsquo;s most
+              successful young performers, from Ryan and Keri to Dylan and
+              Cole!
             </p>
             <div className="pt-2">
               <a
