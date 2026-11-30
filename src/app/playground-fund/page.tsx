@@ -427,10 +427,10 @@ function Section({
   );
 }
 
-/** A well-known name in running copy on a dark background: bold and
- *  white so it stands out from the gray paragraph. */
+/** A well-known name in running copy: bold and darker than the gray
+ *  paragraph so it stands out. */
 function Star({ children }: { children: ReactNode }) {
-  return <strong className="font-semibold text-white">{children}</strong>;
+  return <strong className="font-semibold text-ink">{children}</strong>;
 }
 
 function Eyebrow({
@@ -475,20 +475,25 @@ function H2({
  *  orange. Used on dark backgrounds only. */
 function Wordmark({
   fund = false,
+  onLight = false,
   className,
 }: {
   fund?: boolean;
+  /** On white: ink lettering and a deeper orange that stays readable. */
+  onLight?: boolean;
   className?: string;
 }) {
   return (
     <p
       className={cn(
         raleway.className,
-        "font-black uppercase leading-none tracking-[0.04em] text-white",
+        "font-black uppercase leading-none tracking-[0.04em]",
+        onLight ? "text-ink" : "text-white",
         className,
       )}
     >
-      The <span className={ORANGE}>Playground</span>
+      The{" "}
+      <span className={onLight ? "text-[#D8401C]" : ORANGE}>Playground</span>
       {fund && " Fund"}
     </p>
   );
@@ -563,7 +568,7 @@ export default function PlaygroundFundPage() {
   return (
     <>
       {/* 3. Hero */}
-      <Section className="bg-ink pt-8 text-white lg:pt-10">
+      <Section className="bg-white pt-8 text-ink lg:pt-10">
         <div className="grid items-center gap-10 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[900px]:gap-14">
           {/* Photo right on desktop, first on phones. Shown whole (3:2),
               not under the copy, so every face stays visible. */}
@@ -593,7 +598,7 @@ export default function PlaygroundFundPage() {
           </div>
           <div>
             <div className="flex flex-wrap gap-2.5">
-              <span className="inline-flex items-center rounded-full border border-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">
+              <span className="inline-flex items-center rounded-full border border-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8F6212]">
                 GivingTuesday, December 1
               </span>
               <span className="inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
@@ -601,16 +606,16 @@ export default function PlaygroundFundPage() {
               </span>
             </div>
 
-            <Wordmark fund className="mt-8 text-[22px] sm:text-[26px]" />
+            <Wordmark fund onLight className="mt-8 text-[22px] sm:text-[26px]" />
 
-            <h1 className="mt-5 text-white font-display text-[40px] font-medium leading-[1.08] tracking-tight text-balance sm:text-[54px] lg:text-[48px] xl:text-[52px]">
+            <h1 className="mt-5 text-ink font-display text-[40px] font-medium leading-[1.08] tracking-tight text-balance sm:text-[54px] lg:text-[48px] xl:text-[52px]">
               They earned their spot.
-              <span className={cn("block", LIGHT_GOLD)}>
+              <span className="block text-[#8F6212]">
                 Now help them find their voice.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[38rem] text-[17px] leading-relaxed text-zinc-300">
+            <p className="mt-6 max-w-[38rem] text-[17px] leading-relaxed text-zinc-700">
               Gary Spatz was the acting coach on Disney Channel&rsquo;s Mickey
               Mouse Club, working with <Star>Ryan Gosling</Star>,{" "}
               <Star>Keri Russell</Star> and <Star>Justin Timberlake</Star>. His
@@ -621,7 +626,7 @@ export default function PlaygroundFundPage() {
               {" "}<Star>The Playground</Star>, the young actors&rsquo;
               conservatory he founded in Los Angeles in 2005.
             </p>
-            <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-white">
+            <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-ink">
               <Star>The Playground Fund</Star>
               {" "}pays tuition for young performers whose families can&rsquo;t
               afford it. We&rsquo;re launching it on GivingTuesday, and PayPal
@@ -631,15 +636,14 @@ export default function PlaygroundFundPage() {
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <a
                 href="#donate"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
               >
                 Help launch the fund
               </a>
               <a
                 href="#why"
                 className={cn(
-                  "inline-flex min-h-11 items-center gap-1.5 text-base font-semibold no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3B864]",
-                  LIGHT_GOLD,
+                  "inline-flex min-h-11 items-center gap-1.5 text-base font-semibold no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red text-red hover:text-red-deep",
                 )}
               >
                 Meet Gary and The Playground
