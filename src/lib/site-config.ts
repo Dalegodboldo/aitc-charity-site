@@ -62,15 +62,16 @@ export const siteConfig = {
   },
 } as const;
 
-/** Site-wide campaign bar shown above the header on every page except
- *  the one it links to. Set `enabled: false` to take it down. */
+/** Site-wide GivingTuesday bar shown above the header on every page.
+ *  It opens the PayPal match popup (campaign-banner.tsx), which links to
+ *  `href`. Set `enabled: false` to take it down. */
 export const campaignBanner = {
   enabled: true,
   href: "/playground-fund",
   lead: "GivingTuesday, December 1.",
-  text: "PayPal matches eligible gifts to The Playground Fund.",
+  text: "PayPal is matching eligible donations up to $250.",
   /** Shorter wording for phones. */
-  leadShort: "GivingTuesday, Dec. 1.",
+  leadShort: "GivingTuesday:",
   textShort: "PayPal matches eligible gifts.",
   cta: "Learn more",
 } as const;
