@@ -144,17 +144,28 @@ function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink/55 text-white backdrop-blur-sm transition-colors hover:bg-ink/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <X className="h-5 w-5" aria-hidden />
         </button>
 
-        {/* Header */}
-        <div className="bg-red px-6 pb-7 pt-8 text-white sm:px-9 sm:pb-8 sm:pt-10">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
+        {/* Header: photo of Mouseketeers with students, then the red
+            title band. The gift badge straddles the two. */}
+        <div className="relative aspect-[2/1] w-full bg-ink sm:aspect-[5/2]">
+          <Image
+            src="/images/givingtuesday-mouseketeers-students.jpg"
+            alt="Mouseketeers and students cheering together at Disney"
+            fill
+            priority
+            sizes="(min-width: 700px) 672px, 100vw"
+            className="object-cover object-[center_35%]"
+          />
+        </div>
+        <div className="relative bg-red px-6 pb-7 pt-10 text-white sm:px-9 sm:pb-8 sm:pt-11">
+          <span className="absolute -top-7 left-6 inline-flex h-14 w-14 items-center justify-center rounded-full bg-red ring-4 ring-white sm:left-9">
             <Gift className="h-6 w-6" aria-hidden />
           </span>
-          <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-white/80">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-white/80">
             GivingTuesday &middot; December 1
           </p>
           <h2
