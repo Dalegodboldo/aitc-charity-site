@@ -3,8 +3,15 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { GivingTuesdayModal } from "@/components/site/giving-tuesday-modal";
+import { campaignBanner } from "@/lib/site-config";
 
 const STORAGE_KEY = "aitc-book-modal-suppressed-until";
+/** Separate key while the GivingTuesday popup stands in for the book, so
+ *  dismissing one never hides the other. */
+const GT_STORAGE_KEY = "aitc-givingtuesday-modal-suppressed-until";
+/** The timed popup shows GivingTuesday instead of the book until then. */
+const GT_UNTIL = Date.parse(campaignBanner.popupUntil);
 const SUPPRESS_DAYS = 14;
 const DELAY_MS = 9_000; // ~9 seconds after first paint
 const BOOK_URL = "https://www.mickeymouseclubreunion.com/books";
@@ -31,6 +38,7 @@ export const BOOK_MODAL_OPEN_EVENT = "aitc:book-modal:open";
  */
 export function BookModal() {
   const [open, setOpen] = useState(false);
+  const [gtOpen, setGtOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previouslyFocusedRef = useRef<Element | null>(null);
@@ -38,8 +46,12 @@ export function BookModal() {
   // Schedule the first-load open, gated by the 14-day suppression key.
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
+    // Through Dec 31 the timed popup is the GivingTuesday one.
+    const givingSeason = Date.now() < GT_UNTIL;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(
+        givingSeason ? GT_STORAGE_KEY : STORAGE_KEY,
+      );
       const until = raw ? parseInt(raw, 10) : 0;
       if (Number.isFinite(until) && Date.now() < until) return;
     } catch {
@@ -50,7 +62,8 @@ export function BookModal() {
       // at fire time because the layout (and this timer) survives
       // client-side navigation.
       if (NO_AUTO_OPEN_PATHS.includes(window.location.pathname)) return;
-      setOpen(true);
+      if (givingSeason) setGtOpen(true);
+      else setOpen(true);
     }, DELAY_MS);
     return () => {
       if (timer) clearTimeout(timer);
@@ -122,6 +135,19 @@ export function BookModal() {
     setOpen(false);
   }
 
+  function dismissGivingTuesday() {
+    try {
+      const until = Date.now() + SUPPRESS_DAYS * 24 * 60 * 60 * 1000;
+      localStorage.setItem(GT_STORAGE_KEY, String(until));
+    } catch {
+      // No localStorage: it just won't be suppressed next visit
+    }
+    setGtOpen(false);
+  }
+
+  if (gtOpen && !open) {
+    return <GivingTuesdayModal onClose={dismissGivingTuesday} />;
+  }
   if (!open) return null;
 
   return (

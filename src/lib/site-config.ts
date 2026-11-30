@@ -81,6 +81,10 @@ export const campaignBanner = {
   leadShort: "GivingTuesday:",
   textShort: "PayPal matches eligible gifts.",
   cta: "Learn more",
+  /** Until this moment the site's timed popup (book-modal.tsx) shows the
+   *  GivingTuesday popup instead of the book promo. After it, the book
+   *  promo comes back on its own. End of Dec 31, 2026, Pacific time. */
+  popupUntil: "2027-01-01T00:00:00-08:00",
 } as const;
 
 /** A nav item is either an internal route or an outbound link. The
