@@ -127,8 +127,8 @@ const MEDIA: Record<
   },
   workshop: {
     kind: "image",
-    src: "/images/playground/playground-workshop.jpg",
-    alt: "Playground students raising their hands during a workshop",
+    src: "/images/playground/playground-premiere-screening.jpg",
+    alt: "Students and families watching a premiere screening in a movie theater",
   },
   teaching: {
     kind: "image",
@@ -191,8 +191,8 @@ const MEDIA: Record<
   },
   families: {
     kind: "image",
-    src: "/images/playground/playground-premiere-screening.jpg",
-    alt: "Students and families watching a premiere screening in a movie theater",
+    src: "/images/playground/playground-workshop.jpg",
+    alt: "Playground students raising their hands during a workshop",
   },
 };
 
