@@ -830,24 +830,27 @@ export default function PlaygroundFundPage() {
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
               From the archive
             </p>
-            {/* Justified row: each photo grows in proportion to its
-                aspect ratio, so all share one height and none are
-                cropped. Stacks on phones. */}
-            <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+            {/* Desktop: justified row, each photo grows in proportion to
+                its aspect ratio so all share one height, none cropped.
+                Phones: a swipeable row at one fixed height that snaps
+                photo by photo, with the next photo peeking in. */}
+            <div className="-mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:snap-none sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
               {ARCHIVE_PHOTOS.map((photo) => (
                 <div
                   key={photo.src}
-                  className="relative overflow-hidden rounded-2xl"
-                  style={{
-                    flex: `${photo.width / photo.height} 1 0%`,
-                    aspectRatio: `${photo.width} / ${photo.height}`,
-                  }}
+                  className="relative h-[220px] flex-none snap-start overflow-hidden rounded-2xl sm:h-auto sm:[flex:var(--ratio)_1_0%]"
+                  style={
+                    {
+                      "--ratio": photo.width / photo.height,
+                      aspectRatio: `${photo.width} / ${photo.height}`,
+                    } as React.CSSProperties
+                  }
                 >
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes="(min-width: 640px) 33vw, 100vw"
+                    sizes="(min-width: 640px) 33vw, 400px"
                     className="object-cover"
                   />
                 </div>
