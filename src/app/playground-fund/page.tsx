@@ -206,10 +206,10 @@ const ARCHIVE_PHOTOS: {
   height: number;
 }[] = [
   {
-    src: "/images/playground/gary-spatz-mmc-polaroid-1993.jpg",
-    alt: "Polaroid of Gary Spatz with Keri, Britney, Jennifer and Ilana of the Mickey Mouse Club, August 1993",
-    width: 351,
-    height: 500,
+    src: "/images/playground/gary-spatz-mmc-cast.jpg",
+    alt: "Gary Spatz with Mickey Mouse Club cast members in the early 1990s",
+    width: 612,
+    height: 612,
   },
   {
     src: "/images/playground/gary-spatz-on-set-couch.jpg",
