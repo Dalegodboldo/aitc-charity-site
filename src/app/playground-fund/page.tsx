@@ -64,6 +64,7 @@ const MEDIA: Record<
   | "spotlight2"
   | "spotlight3"
   | "spotlight4"
+  | "awards"
   | "workshop"
   | "teaching"
   | "graduate"
@@ -124,6 +125,11 @@ const MEDIA: Record<
     src: "/images/playground/audition-skills-class.jpg",
     alt: "An audition skills class on The Playground stage",
     position: "center 40%",
+  },
+  awards: {
+    kind: "image",
+    src: "/images/playground/playground-acting-awards.jpg",
+    alt: "Gary Spatz with young students holding Excellence in Acting certificates on The Playground red carpet",
   },
   workshop: {
     kind: "image",
@@ -999,14 +1005,22 @@ export default function PlaygroundFundPage() {
             </p>
           </div>
         </div>
-        <div className={cn("mt-12 sm:grid-cols-3", SWIPE_ROW)}>
+        <div className={cn("mt-12 sm:grid-cols-2 md:grid-cols-4", SWIPE_ROW)}>
+          <MediaSlot
+            className={SWIPE_ITEM}
+            {...slot}
+            media={MEDIA.awards}
+            placeholder="Photo: Playground students with acting awards"
+            aspect="square"
+            sizes="(min-width: 768px) 280px, (min-width: 640px) 45vw, 72vw"
+          />
           <MediaSlot
             className={SWIPE_ITEM}
             {...slot}
             media={MEDIA.workshop}
             placeholder="Photo: weekly acting workshop"
             aspect="square"
-            sizes="(min-width: 640px) 380px, 72vw"
+            sizes="(min-width: 768px) 280px, (min-width: 640px) 45vw, 72vw"
           />
           <MediaSlot
             className={SWIPE_ITEM}
@@ -1014,7 +1028,7 @@ export default function PlaygroundFundPage() {
             media={MEDIA.teaching}
             placeholder="Photo: Gary Spatz teaching a class"
             aspect="square"
-            sizes="(min-width: 640px) 380px, 72vw"
+            sizes="(min-width: 768px) 280px, (min-width: 640px) 45vw, 72vw"
           />
           <MediaSlot
             className={SWIPE_ITEM}
@@ -1022,7 +1036,7 @@ export default function PlaygroundFundPage() {
             media={MEDIA.graduate}
             placeholder="Photo: a two-year graduate with Gary Spatz"
             aspect="square"
-            sizes="(min-width: 640px) 380px, 72vw"
+            sizes="(min-width: 768px) 280px, (min-width: 640px) 45vw, 72vw"
           />
         </div>
       </Section>
