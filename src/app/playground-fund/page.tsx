@@ -616,8 +616,9 @@ export default function PlaygroundFundPage() {
               <Star>Keri Russell</Star> and <Star>Justin Timberlake</Star>. His
               students over the years also include{" "}
               <Star>Joseph Gordon-Levitt</Star>, <Star>Elijah Wood</Star> and
-              two-time Oscar winner <Star>Hilary Swank</Star>. Today he runs The
-              Playground, his acting conservatory in Los Angeles.
+              two-time Oscar winner <Star>Hilary Swank</Star>. Today Gary runs
+              {" "}<Star>The Playground</Star>{" "}in Los Angeles, the acting school
+              {" "}<em>Backstage</em>{" "}called &ldquo;the best class for kids.&rdquo;
             </p>
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-white">
               <Star>The Playground Fund</Star>
