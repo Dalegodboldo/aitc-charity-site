@@ -1142,9 +1142,6 @@ export default function PlaygroundFundPage() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </TrackedOutboundLink>
               <p className="mt-4 text-[13px] leading-relaxed text-zinc-600">
-                GivingTuesday gifts support AITCF&rsquo;s launch of its Young
-                Artist Scholarship Fund, starting with The Playground Fund. That
-                covers the first scholarships and the work of opening the fund.
                 Always In The Club Foundation is a 501(c)(3) public charity, EIN
                 85-4015614.
               </p>
