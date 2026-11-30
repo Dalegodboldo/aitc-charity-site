@@ -8,6 +8,7 @@ import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
 import { StudentSpotlightTrigger } from "@/components/site/student-spotlight";
 import { SpeakersModalTrigger } from "@/components/site/speakers-modal";
 import { COACHES } from "@/lib/mentorship/coaches";
+import { PlaygroundLogoBug } from "@/components/site/playground-fund/logo-bug";
 
 /**
  * /mentorship-coaching — native rebuild of the legacy Wix landing
@@ -94,6 +95,8 @@ type Program = {
   /** Serve the image as-is (skip /_next/image). Used while we're over the
    *  Vercel optimization quota so a new card image doesn't 402. */
   unoptimized?: boolean;
+  /** Pin The Playground logo to the lower right of the card image. */
+  playgroundLogo?: boolean;
   /** Render the "Student Spotlight: Yaffa Botier" trigger as the first
    *  button on the card. */
   spotlight?: boolean;
@@ -171,6 +174,7 @@ const PROGRAMS: Program[] = [
     image: "/images/playground/gary-spatz-students-outdoors.jpg",
     imagePos: "object-top",
     unoptimized: true,
+    playgroundLogo: true,
     ctas: [
       {
         label: "Help launch the fund",
@@ -591,6 +595,7 @@ export default function MentorshipCoachingPage() {
                       unoptimized={p.unoptimized}
                       className={`object-cover ${p.imagePos ?? ""}`}
                     />
+                    {p.playgroundLogo && <PlaygroundLogoBug className="w-[30%]" />}
                   </div>
                   <div className="flex flex-1 flex-col p-7 sm:p-8">
                     <p className={eyebrow}>{p.eyebrow}</p>

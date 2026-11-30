@@ -35,6 +35,7 @@ import { Reveal } from "@/components/site/reveal";
 import { GoalIcons } from "@/components/site/sdg-icons";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
 import { SpeakersModalTrigger } from "@/components/site/speakers-modal";
+import { PlaygroundLogoBug } from "@/components/site/playground-fund/logo-bug";
 
 export const metadata: Metadata = {
   title: "Programs & Initiatives",
@@ -756,6 +757,7 @@ export default function ProgramsPage() {
                     aria-hidden
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-ink/0 to-transparent"
                   />
+                  <PlaygroundLogoBug className="w-[34%] md:w-[44%]" />
                   <span className="absolute left-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-cream/95 text-red shadow-soft-sm backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-red group-hover:text-cream motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                     <GraduationCap className="h-5 w-5" aria-hidden />
                   </span>

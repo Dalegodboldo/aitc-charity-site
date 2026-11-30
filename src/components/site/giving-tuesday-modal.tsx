@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { PaypalAppTip } from "@/components/site/paypal-app-tip";
+import { PlaygroundLogoBug } from "@/components/site/playground-fund/logo-bug";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
 import { campaignBanner, PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config";
 
@@ -211,6 +212,7 @@ export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
                 sizes="(min-width: 640px) 250px, 100vw"
                 className="object-cover object-top"
               />
+              <PlaygroundLogoBug className="w-[40%] sm:w-[48%]" />
             </div>
             <div className="p-5 sm:p-6">
               <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#8F6212]">
