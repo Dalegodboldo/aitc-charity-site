@@ -13,6 +13,7 @@ import {
   type Media,
 } from "@/components/site/playground-fund/media-slot";
 import { NotifyForm } from "@/components/site/playground-fund/notify-form";
+import { ScrollRow } from "@/components/site/playground-fund/scroll-row";
 import { ImageLightbox } from "@/components/site/image-lightbox";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
 import { siteConfig } from "@/lib/site-config";
@@ -1053,18 +1054,23 @@ export default function PlaygroundFundPage() {
               />
             </div>
           </div>
-          <div className={cn("mt-6 sm:grid-cols-2 lg:grid-cols-3", SWIPE_ROW)}>
-            {INSIDE_SLOTS.map((k, i) => (
-              <MediaSlot
-                key={k}
-                className={SWIPE_ITEM}
-                {...slot}
-                media={MEDIA[k]}
-                placeholder={`Photo: inside The Playground (${i + 1} of 6)`}
-                aspect="square"
-                sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 72vw"
-              />
-            ))}
+          {/* One scrolling row at every size: swipe on touch, arrows
+              from tablets up. About three photos show at a time on
+              desktop, with the next one peeking in. */}
+          <div className="mt-6">
+            <ScrollRow label="Inside The Playground photos">
+              {INSIDE_SLOTS.map((k, i) => (
+                <MediaSlot
+                  key={k}
+                  className="w-[72%] flex-none snap-start sm:w-[42%] lg:w-[31%]"
+                  {...slot}
+                  media={MEDIA[k]}
+                  placeholder={`Photo: inside The Playground (${i + 1} of 6)`}
+                  aspect="square"
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 42vw, 72vw"
+                />
+              ))}
+            </ScrollRow>
           </div>
         </Section>
       )}
