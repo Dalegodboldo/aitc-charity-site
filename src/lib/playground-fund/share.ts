@@ -14,7 +14,7 @@ const SHARE_IMAGE = {
   url: "/images/playground/playground-fund-share.jpg",
   width: 1200,
   height: 630,
-  alt: "Gary Spatz with Playground students beside the headline: The Mouseketeers got their shot. Give the next kid theirs.",
+  alt: "Gary Spatz with Playground students beside the headline: They earned their spot. Now help them find their voice.",
 };
 
 export const pgfShareMetadata: Pick<Metadata, "openGraph" | "twitter"> = {

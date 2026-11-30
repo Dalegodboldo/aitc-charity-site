@@ -604,9 +604,9 @@ export default function PlaygroundFundPage() {
             <Wordmark fund className="mt-8 text-[22px] sm:text-[26px]" />
 
             <h1 className="mt-5 text-white font-display text-[40px] font-medium leading-[1.08] tracking-tight text-balance sm:text-[54px] lg:text-[48px] xl:text-[52px]">
-              The Mouseketeers got their shot.
+              They earned their spot.
               <span className={cn("block", LIGHT_GOLD)}>
-                Give the next kid theirs.
+                Now help them find their voice.
               </span>
             </h1>
 
