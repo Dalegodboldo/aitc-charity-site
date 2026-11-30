@@ -1080,9 +1080,27 @@ export default function PlaygroundFundPage() {
 
       {/* 7. Where your gift goes */}
       <Section id="gift" className="bg-white text-ink">
-        <H2 className="max-w-3xl">
-          Launch gifts open the fund. Fund gifts pay tuition.
-        </H2>
+        {/* Photo header with the title over it, bottom-left: the faces run
+            across the whole photo, so the fade comes up from the bottom. */}
+        <div className="relative aspect-square overflow-hidden rounded-2xl bg-ink sm:aspect-[16/9] md:aspect-[16/8] lg:aspect-[16/7]">
+          <Image
+            src="/images/playground/playground-group-sign.jpg"
+            alt="Gary Spatz and a Playground teacher laughing with four young students under The Playground sign"
+            fill
+            sizes="(min-width: 1200px) 1136px, 100vw"
+            style={{ objectPosition: "50% 30%" }}
+            className="object-cover"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/60 via-35% to-ink/0 to-65%"
+          />
+          <div className="absolute inset-x-0 bottom-0 p-6 text-left sm:p-8 lg:p-12">
+            <H2 className="max-w-2xl text-white">
+              Launch gifts open the fund. Fund gifts pay tuition.
+            </H2>
+          </div>
+        </div>
 
         <div className="mt-12 grid gap-6 min-[900px]:grid-cols-2">
           <div className="flex flex-col rounded-2xl border-2 border-gold p-7 sm:p-8">
