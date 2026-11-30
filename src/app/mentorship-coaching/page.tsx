@@ -77,7 +77,8 @@ type ProgramCta = {
     | { event: "book_coach" }
     | { event: "apply_for_mentor" }
     | { event: "schedule_call" }
-    | { event: "book_speaker" };
+    | { event: "book_speaker" }
+    | { event: "scholarship_fund" };
   ctaId: string;
   external?: boolean;
   variant?: "pill" | "inline";
@@ -162,6 +163,23 @@ const PROGRAMS: Program[] = [
     image: "/images/mentorship-coaching/Cards/equiping-youth.avif",
     showSpeakersModal: true,
     ctas: [],
+  },
+  {
+    eyebrow: "New for GivingTuesday, December 1",
+    title: "Young Artist Scholarship Fund",
+    body: "Talent is everywhere. Tuition isn’t. Our new scholarship fund pays for classes for young performers whose families can’t afford them, starting with The Playground Fund at Gary Spatz’s acting conservatory in Los Angeles. On GivingTuesday, PayPal matches eligible gifts.",
+    image: "/images/playground/gary-spatz-students-outdoors.jpg",
+    imagePos: "object-top",
+    unoptimized: true,
+    ctas: [
+      {
+        label: "Help launch the fund",
+        href: "/playground-fund",
+        event: { event: "scholarship_fund" },
+        ctaId: "program-card:scholarship-fund",
+        external: false,
+      },
+    ],
   },
   {
     eyebrow: "Educating Youth",
@@ -557,7 +575,7 @@ export default function MentorshipCoachingPage() {
         </Reveal>
       </section>
 
-      {/* ============ FIVE PROGRAM CARDS ============ */}
+      {/* ============ SIX PROGRAM CARDS ============ */}
       <section className="bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">

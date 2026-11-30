@@ -26,7 +26,8 @@ export type CtaEvent =
   | { event: "book_coach"; coach?: string }
   | { event: "apply_for_mentor" }
   | { event: "schedule_call" }
-  | { event: "book_speaker" };
+  | { event: "book_speaker" }
+  | { event: "scholarship_fund" };
 
 type Variant = "pill" | "outline" | "inline";
 
