@@ -16,6 +16,7 @@ import { NotifyForm } from "@/components/site/playground-fund/notify-form";
 import { ScrollRow } from "@/components/site/playground-fund/scroll-row";
 import { ImageLightbox } from "@/components/site/image-lightbox";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
+import { PaypalAppTip } from "@/components/site/paypal-app-tip";
 import { PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config";
 import {
   PGF_DESCRIPTION,
@@ -560,6 +561,7 @@ function DonateBox() {
         Give with PayPal
         <ArrowUpRight className="h-4 w-4" aria-hidden />
       </TrackedOutboundLink>
+      <PaypalAppTip className="mt-3" />
 
       <p className="mt-4 text-center">
         <a
@@ -1141,6 +1143,7 @@ export default function PlaygroundFundPage() {
                 Give with PayPal
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </TrackedOutboundLink>
+              <PaypalAppTip className="mt-3" />
               <p className="mt-4 text-[13px] leading-relaxed text-zinc-600">
                 Always In The Club Foundation is a 501(c)(3) public charity, EIN
                 85-4015614.

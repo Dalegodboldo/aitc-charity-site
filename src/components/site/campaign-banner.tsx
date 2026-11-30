@@ -11,6 +11,7 @@ import {
   Share2,
   X,
 } from "lucide-react";
+import { PaypalAppTip } from "@/components/site/paypal-app-tip";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
 import { campaignBanner, PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config";
 
@@ -233,6 +234,7 @@ function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
               )}
             </button>
           </div>
+          <PaypalAppTip className="mt-3" />
           {/* Your donation in action */}
           <div className="mt-7 overflow-hidden rounded-2xl border border-zinc-200 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div className="relative aspect-[16/9] sm:aspect-auto">
