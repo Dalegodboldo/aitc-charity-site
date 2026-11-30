@@ -22,6 +22,9 @@ type Props = {
   /** When true, treats the asset as a fixed-aspect static — uses its intrinsic
    *  dimensions instead of next/image optimization. Defaults to false. */
   unoptimized?: boolean;
+  /** Keep the expand icon visible at all times (not just on hover), so
+   *  it reads as tappable on touch screens. */
+  iconAlwaysVisible?: boolean;
 };
 
 /**
@@ -40,6 +43,7 @@ export function ImageLightbox({
   imgClassName,
   children,
   unoptimized,
+  iconAlwaysVisible,
 }: Props) {
   const [open, setOpen] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -86,7 +90,7 @@ export function ImageLightbox({
         {children}
         <span
           aria-hidden
-          className="pointer-events-none absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-cream/90 text-ink opacity-0 shadow-soft-sm backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className={`pointer-events-none absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-cream/90 text-ink shadow-soft-sm backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${iconAlwaysVisible ? "opacity-100" : "opacity-0"}`}
         >
           <ZoomIn className="h-4 w-4" />
         </span>

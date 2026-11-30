@@ -13,6 +13,7 @@ import {
   type Media,
 } from "@/components/site/playground-fund/media-slot";
 import { NotifyForm } from "@/components/site/playground-fund/notify-form";
+import { ImageLightbox } from "@/components/site/image-lightbox";
 import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
 import { siteConfig } from "@/lib/site-config";
 import {
@@ -93,21 +94,29 @@ const MEDIA: Record<
     kind: "image",
     src: "/images/playground/finnegan-unaccompanied-minor.jpg",
     alt: "Finnegan, a Playground student starring in the comedy film Unaccompanied Minor",
+    width: 800,
+    height: 988,
   },
   spotlight2: {
     kind: "image",
     src: "/images/playground/elizabeth-walmart-campaign.jpg",
     alt: "Elizabeth, a Playground student featured in a Walmart campaign",
+    width: 800,
+    height: 988,
   },
   spotlight3: {
     kind: "image",
     src: "/images/playground/arya-lizard-music.jpg",
     alt: "Arya, a Playground student starring in the feature film Lizard Music",
+    width: 800,
+    height: 1000,
   },
   spotlight4: {
     kind: "image",
     src: "/images/playground/ian-snoop-feature.jpg",
     alt: "Ian, a Playground student featured in the Snoop Dogg biopic Snoop",
+    width: 403,
+    height: 496,
   },
   classInSession: {
     kind: "image",
@@ -222,6 +231,13 @@ const ARCHIVE_PHOTOS: {
 ];
 
 const slot = { showPlaceholder: SHOW_MEDIA_PLACEHOLDERS };
+/** Phones: a sideways-swipe row that snaps item by item with the next
+ *  one peeking in. From `sm` up the same container becomes a grid
+ *  (grid columns are added per use). */
+const SWIPE_ROW =
+  "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0";
+const SWIPE_ITEM = "w-[72%] flex-none snap-start sm:w-auto";
+
 const SPOTLIGHT_SLOTS = [
   "spotlight1",
   "spotlight2",
@@ -871,10 +887,37 @@ export default function PlaygroundFundPage() {
 
       {/* 5. How it works */}
       <Section id="how" className="bg-white text-ink">
-        <H2 className="max-w-3xl">How your gift gets a kid into class</H2>
-        <p className="mt-4 max-w-3xl font-display text-xl leading-snug text-zinc-600 sm:text-2xl">
-          From referral to first class in about two weeks
-        </p>
+        {/* Phones and tablets: plain title. */}
+        <div className="lg:hidden">
+          <H2 className="max-w-3xl">How your gift gets a kid into class</H2>
+          <p className="mt-4 max-w-3xl font-display text-xl leading-snug text-zinc-600 sm:text-2xl">
+            From referral to first class in about two weeks
+          </p>
+        </div>
+        {/* Desktop: the class photo is the section's hero, with the title
+            and subtitle over it on the left. */}
+        {MEDIA.classInSession?.kind === "image" && (
+          <div className="relative hidden aspect-[16/7] overflow-hidden rounded-2xl bg-ink lg:block">
+            <Image
+              src={MEDIA.classInSession.src}
+              alt={MEDIA.classInSession.alt}
+              fill
+              sizes="1136px"
+              style={{ objectPosition: "center 40%" }}
+              className="object-cover"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 via-45% to-ink/0 to-75%"
+            />
+            <div className="absolute inset-y-0 left-0 flex max-w-xl flex-col justify-center p-12">
+              <H2 className="text-white">How your gift gets a kid into class</H2>
+              <p className="mt-4 font-display text-2xl leading-snug text-zinc-200">
+                From referral to first class in about two weeks
+              </p>
+            </div>
+          </div>
+        )}
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <li
@@ -902,18 +945,34 @@ export default function PlaygroundFundPage() {
             placeholder="Photo: a Playground workshop in session"
             aspect="video"
             sizes="(min-width: 1200px) 1136px, 100vw"
-            className="col-span-2 lg:col-span-4"
+            className="col-span-2 lg:hidden"
           />
-          {SPOTLIGHT_SLOTS.map((k, i) => (
-            <MediaSlot
-              key={k}
-              {...slot}
-              media={MEDIA[k]}
-              placeholder={`Photo: student spotlight (${i + 1} of 4)`}
-              aspect="portrait"
-              sizes="(min-width: 1024px) 270px, 50vw"
-            />
-          ))}
+          {SPOTLIGHT_SLOTS.map((k, i) => {
+            const m = MEDIA[k];
+            // Tap or click a card to see it full size.
+            return m?.kind === "image" && m.width && m.height ? (
+              <ImageLightbox
+                key={k}
+                src={m.src}
+                alt={m.alt}
+                width={m.width}
+                height={m.height}
+                sizes="(min-width: 1024px) 270px, 50vw"
+                wrapperClassName="rounded-2xl"
+                imgClassName="aspect-[4/5] object-cover"
+                iconAlwaysVisible
+              />
+            ) : (
+              <MediaSlot
+                key={k}
+                {...slot}
+                media={m}
+                placeholder={`Photo: student spotlight (${i + 1} of 4)`}
+                aspect="portrait"
+                sizes="(min-width: 1024px) 270px, 50vw"
+              />
+            );
+          })}
         </div>
       </Section>
 
@@ -948,27 +1007,30 @@ export default function PlaygroundFundPage() {
             </p>
           </div>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+        <div className={cn("mt-12 sm:grid-cols-3", SWIPE_ROW)}>
           <MediaSlot
+            className={SWIPE_ITEM}
             {...slot}
             media={MEDIA.workshop}
             placeholder="Photo: weekly acting workshop"
             aspect="square"
-            sizes="(min-width: 640px) 380px, 100vw"
+            sizes="(min-width: 640px) 380px, 72vw"
           />
           <MediaSlot
+            className={SWIPE_ITEM}
             {...slot}
             media={MEDIA.teaching}
             placeholder="Photo: Gary Spatz teaching a class"
             aspect="square"
-            sizes="(min-width: 640px) 380px, 100vw"
+            sizes="(min-width: 640px) 380px, 72vw"
           />
           <MediaSlot
+            className={SWIPE_ITEM}
             {...slot}
             media={MEDIA.graduate}
             placeholder="Photo: a two-year graduate with Gary Spatz"
             aspect="square"
-            sizes="(min-width: 640px) 380px, 100vw"
+            sizes="(min-width: 640px) 380px, 72vw"
           />
         </div>
       </Section>
@@ -1003,15 +1065,16 @@ export default function PlaygroundFundPage() {
               />
             </div>
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          <div className={cn("mt-6 sm:grid-cols-2 lg:grid-cols-3", SWIPE_ROW)}>
             {INSIDE_SLOTS.map((k, i) => (
               <MediaSlot
                 key={k}
+                className={SWIPE_ITEM}
                 {...slot}
                 media={MEDIA[k]}
                 placeholder={`Photo: inside The Playground (${i + 1} of 6)`}
                 aspect="square"
-                sizes="(min-width: 1024px) 380px, 50vw"
+                sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 72vw"
               />
             ))}
           </div>
