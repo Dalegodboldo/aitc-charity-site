@@ -618,8 +618,8 @@ export default function PlaygroundFundPage() {
               <Star>Joseph Gordon-Levitt</Star>, <Star>Elijah Wood</Star>,{" "}
               <Star>Maggie Gyllenhaal</Star> and two-time Oscar winner{" "}
               <Star>Hilary Swank</Star>. Today Gary runs
-              {" "}<Star>The Playground</Star>{" "}in Los Angeles, the acting school
-              {" "}<em>Backstage</em>{" "}called &ldquo;the best class for kids.&rdquo;
+              {" "}<Star>The Playground</Star>, the young actors&rsquo;
+              conservatory he founded in Los Angeles in 2005.
             </p>
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-white">
               <Star>The Playground Fund</Star>
@@ -836,23 +836,13 @@ export default function PlaygroundFundPage() {
           </div>
         )}
 
-        <div className="mt-14 grid gap-10 min-[900px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] min-[900px]:items-center">
-          <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
-              His former students have worked on
-            </p>
-            <p className="mt-3 text-[16px] leading-relaxed text-zinc-200">
-              {FORMER_STUDENT_CREDITS.join(" · ")}
-            </p>
-          </div>
-          <figure className="rounded-2xl border border-zinc-700 p-7">
-            <blockquote className="font-display text-3xl font-medium italic leading-snug">
-              &ldquo;The best class for kids.&rdquo;
-            </blockquote>
-            <figcaption className="mt-3 text-sm text-zinc-400">
-              Backstage, on The Playground
-            </figcaption>
-          </figure>
+        <div className="mt-14">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+            His former students have worked on
+          </p>
+          <p className="mt-3 max-w-4xl text-[16px] leading-relaxed text-zinc-200">
+            {FORMER_STUDENT_CREDITS.join(" · ")}
+          </p>
         </div>
       </Section>
 
