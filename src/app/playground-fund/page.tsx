@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Raleway } from "next/font/google";
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
@@ -532,7 +533,16 @@ function DonateBox() {
         <ArrowUpRight className="h-4 w-4" aria-hidden />
       </TrackedOutboundLink>
 
-      <p className="mt-4 text-center text-[13px] leading-relaxed text-zinc-600">
+      <p className="mt-4 text-center">
+        <a
+          href="#how"
+          className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ink underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-red hover:decoration-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+        >
+          Learn more about the fund
+          <ArrowDown className="h-4 w-4" aria-hidden />
+        </a>
+      </p>
+      <p className="mt-1 text-center text-[13px] leading-relaxed text-zinc-600">
         <a
           href={siteConfig.external.paypalMatchTerms}
           target="_blank"
