@@ -785,29 +785,45 @@ export default function PlaygroundFundPage() {
           </div>
         </div>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CREDITS.map((c) => (
-            <li
-              key={c.title}
-              className="rounded-2xl border border-zinc-700 bg-white/[0.03] p-6"
-            >
-              <p
-                className={cn(
-                  "text-[11px] font-semibold uppercase tracking-[0.16em]",
-                  LIGHT_GOLD,
-                )}
+        {/* Credits scroll left in one continuous row (see .marquee in
+            globals.css). The list is rendered twice for a seamless loop;
+            the copy is hidden from screen readers. Pauses on hover. */}
+        <div className="marquee mt-14 -mx-5 sm:-mx-8">
+          <div
+            className="marquee-track"
+            style={{ ["--marquee-duration" as string]: "48s" }}
+          >
+            {[0, 1].map((copy) => (
+              <ul
+                key={copy}
+                aria-hidden={copy === 1 ? true : undefined}
+                className="flex shrink-0 gap-4 pr-4"
               >
-                {c.label}
-              </p>
-              <p className="mt-2 font-display text-xl font-medium leading-snug">
-                {c.title}
-              </p>
-              <p className="mt-2 text-[15px] leading-relaxed text-zinc-400">
-                {c.line}
-              </p>
-            </li>
-          ))}
-        </ul>
+                {CREDITS.map((c) => (
+                  <li
+                    key={c.title}
+                    className="w-[280px] shrink-0 rounded-2xl border border-zinc-700 bg-white/[0.03] p-6 sm:w-[320px]"
+                  >
+                    <p
+                      className={cn(
+                        "text-[11px] font-semibold uppercase tracking-[0.16em]",
+                        LIGHT_GOLD,
+                      )}
+                    >
+                      {c.label}
+                    </p>
+                    <p className="mt-2 font-display text-xl font-medium leading-snug">
+                      {c.title}
+                    </p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-zinc-400">
+                      {c.line}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
 
         {ARCHIVE_PHOTOS.length > 0 && (
           <div className="mt-14">
