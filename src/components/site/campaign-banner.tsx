@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -19,12 +20,16 @@ import { campaignBanner, PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config"
  * Thin site-wide GivingTuesday bar above the header. Clicking it opens a
  * popup about PayPal's donation match, with a "Your donation in action"
  * panel that links to the scholarship page. Turn it on or off, or change
- * its wording, in `campaignBanner` in site-config.ts.
+ * its wording, in `campaignBanner` in site-config.ts. Hidden on the
+ * scholarship page (`campaignBanner.href`).
  */
 export function CampaignBanner() {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  const pathname = usePathname();
   if (!campaignBanner.enabled) return null;
+  // The scholarship page has its own match details, so no bar there.
+  if (pathname === campaignBanner.href) return null;
 
   return (
     <>
