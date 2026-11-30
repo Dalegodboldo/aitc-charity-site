@@ -639,9 +639,11 @@ export default function PlaygroundFundPage() {
               students over the years also include{" "}
               <Star>Joseph Gordon-Levitt</Star>, <Star>Elijah Wood</Star>,{" "}
               <Star>Maggie Gyllenhaal</Star> and two-time Oscar winner{" "}
-              <Star>Hilary Swank</Star>. Today Gary runs
-              {" "}<Star>The Playground</Star>, the young actors&rsquo;
-              conservatory he founded in Los Angeles in 2005.
+              <Star>Hilary Swank</Star>.
+            </p>
+            <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-zinc-700">
+              Today Gary runs <Star>The Playground</Star>, the young
+              actors&rsquo; conservatory he founded in Los Angeles in 2005.
             </p>
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-ink">
               <Star>The Playground Fund</Star>
