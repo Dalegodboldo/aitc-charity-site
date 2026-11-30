@@ -848,9 +848,10 @@ export default function PlaygroundFundPage() {
 
       {/* 5. How it works */}
       <Section id="how" className="bg-white text-ink">
-        <H2 className="max-w-3xl">
+        <H2 className="max-w-3xl">How your gift gets a kid into class</H2>
+        <p className="mt-4 max-w-3xl font-display text-xl leading-snug text-zinc-600 sm:text-2xl">
           From referral to first class in about two weeks
-        </H2>
+        </p>
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <li

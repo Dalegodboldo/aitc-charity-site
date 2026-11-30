@@ -282,7 +282,7 @@ export function Header() {
         {/* Desktop nav */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-4 lg:flex xl:gap-6"
+          className="hidden items-center gap-4 lg:flex xl:gap-5"
         >
           {primaryNav
             .filter((item) => !item.mobileOnly)
@@ -319,12 +319,12 @@ export function Header() {
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex xl:gap-5">
           <a
             href={siteConfig.external.mainSite}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[13px] font-medium text-warm-gray no-underline transition-colors hover:text-ink"
+            className="hidden whitespace-nowrap text-[13px] font-medium text-warm-gray no-underline transition-colors hover:text-ink xl:inline"
           >
             Celebrate the Legacy
           </a>
