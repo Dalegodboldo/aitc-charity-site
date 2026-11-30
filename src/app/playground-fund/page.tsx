@@ -1009,6 +1009,14 @@ export default function PlaygroundFundPage() {
           <MediaSlot
             className={SWIPE_ITEM}
             {...slot}
+            media={MEDIA.teaching}
+            placeholder="Photo: Gary Spatz teaching a class"
+            aspect="square"
+            sizes="(min-width: 768px) 280px, (min-width: 640px) 45vw, 72vw"
+          />
+          <MediaSlot
+            className={SWIPE_ITEM}
+            {...slot}
             media={MEDIA.awards}
             placeholder="Photo: Playground students with acting awards"
             aspect="square"
@@ -1019,14 +1027,6 @@ export default function PlaygroundFundPage() {
             {...slot}
             media={MEDIA.workshop}
             placeholder="Photo: weekly acting workshop"
-            aspect="square"
-            sizes="(min-width: 768px) 280px, (min-width: 640px) 45vw, 72vw"
-          />
-          <MediaSlot
-            className={SWIPE_ITEM}
-            {...slot}
-            media={MEDIA.teaching}
-            placeholder="Photo: Gary Spatz teaching a class"
             aspect="square"
             sizes="(min-width: 768px) 280px, (min-width: 640px) 45vw, 72vw"
           />
