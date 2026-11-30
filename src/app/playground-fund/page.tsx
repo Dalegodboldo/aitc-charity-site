@@ -648,8 +648,9 @@ export default function PlaygroundFundPage() {
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-ink">
               <Star>The Playground Fund</Star>
               {" "}pays tuition for young performers whose families can&rsquo;t
-              afford it. We&rsquo;re launching it on GivingTuesday, and PayPal
-              matches eligible gifts up to $250.
+              afford it and pairs each scholar with an AITCF mentor.
+              We&rsquo;re launching it on GivingTuesday, and PayPal
+              matches eligible gifts up&nbsp;to&nbsp;$250.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
