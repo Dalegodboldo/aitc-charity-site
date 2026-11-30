@@ -652,7 +652,7 @@ export default function PlaygroundFundPage() {
               actors&rsquo; conservatory he founded in Los Angeles in 2005.
             </p>
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-ink">
-              Always in the Club&rsquo;s <Star>The Playground Fund</Star>
+              Always In The Club&rsquo;s <Star>The Playground Fund</Star>
               {" "}pays tuition for young performers whose families can&rsquo;t
               afford it and offers each scholar access to an AITCF mentor.
               We&rsquo;re launching it on GivingTuesday, and PayPal
