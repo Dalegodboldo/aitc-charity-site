@@ -615,8 +615,9 @@ export default function PlaygroundFundPage() {
               Mouse Club, working with <Star>Ryan Gosling</Star>,{" "}
               <Star>Keri Russell</Star> and <Star>Justin Timberlake</Star>. His
               students over the years also include{" "}
-              <Star>Joseph Gordon-Levitt</Star>, <Star>Elijah Wood</Star> and
-              two-time Oscar winner <Star>Hilary Swank</Star>. Today Gary runs
+              <Star>Joseph Gordon-Levitt</Star>, <Star>Elijah Wood</Star>,{" "}
+              <Star>Maggie Gyllenhaal</Star> and two-time Oscar winner{" "}
+              <Star>Hilary Swank</Star>. Today Gary runs
               {" "}<Star>The Playground</Star>{" "}in Los Angeles, the acting school
               {" "}<em>Backstage</em>{" "}called &ldquo;the best class for kids.&rdquo;
             </p>
