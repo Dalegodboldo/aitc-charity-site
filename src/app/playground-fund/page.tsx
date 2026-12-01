@@ -543,7 +543,7 @@ function DonateBox() {
           <span className="block font-display text-2xl font-medium leading-tight">
             becomes $50
           </span>
-          <span className="block text-sm text-zinc-700">
+          <span className="block whitespace-nowrap text-sm text-zinc-700">
             when PayPal matches it
           </span>
         </p>
