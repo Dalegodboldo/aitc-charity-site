@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CampaignModal } from "@/components/site/campaign-modal";
 import { Reveal } from "@/components/site/reveal";
 import { getCampaign, type CampaignPost } from "@/lib/campaigns";
+import { PlaygroundLogoBug } from "@/components/site/playground-fund/logo-bug";
 
 type Campaign = {
   /** Which content/campaigns/<slug>.json this card opens. Also used as
@@ -28,6 +29,8 @@ type Campaign = {
   /** When set, "Read more" links to this internal route (e.g. an All Ears
    *  blog post) instead of opening the campaign modal. */
   href?: string;
+  /** Pin The Playground logo to the lower right of the card image. */
+  playgroundLogo?: boolean;
 };
 
 /** Build the cover <Image> style from a card's image config. */
@@ -44,6 +47,18 @@ function imageStyle(
 }
 
 const campaigns: Campaign[] = [
+  {
+    slug: "playground-fund-launch",
+    title: "The Playground Fund Launches Today",
+    body: "Some kids have the talent but not the tuition. This GivingTuesday we're launching a fund to send them to Gary Spatz's young actors' conservatory, and PayPal is matching eligible gifts.",
+    image: {
+      src: "/images/playground/gary-spatz-students-outdoors.jpg",
+      alt: "Gary Spatz with smiling students from The Playground",
+      objectPosition: "center top",
+    },
+    href: "/blog/the-playground-fund-launches-today",
+    playgroundLogo: true,
+  },
   {
     slug: "mickeyblog-legacy",
     title: "The Lasting Legacy of the '90s Mickey Mouse Club",
@@ -192,6 +207,7 @@ export function FeaturedCampaigns() {
                     </span>
                   </div>
                 )}
+                {c.playgroundLogo && <PlaygroundLogoBug className="w-[38%]" />}
               </div>
               <div className="flex flex-1 flex-col p-7">
                 <h3 className="font-display text-xl font-medium leading-snug text-ink">
