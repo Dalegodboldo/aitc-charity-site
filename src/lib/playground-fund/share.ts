@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 
 /**
- * Title, description and link-preview card for /playground-fund. Shared
- * by the page and its password page, so a link texted or posted while
- * the page is locked still previews as the fund (apps fetch it without
- * the password).
+ * Title, description and link-preview card for /playground-fund.
  */
 export const PGF_TITLE = "The Playground Fund | Always In The Club Foundation";
 export const PGF_DESCRIPTION =

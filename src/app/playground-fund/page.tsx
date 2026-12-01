@@ -51,10 +51,10 @@ const raleway = Raleway({
    names adults only, and minors by first name.
 --------------------------------------------------------------- */
 
-/** While the page is in review (password protected), empty slots show a
- *  labeled placeholder. Set to false when the page opens to the public:
- *  any slot still empty then simply disappears. */
-const SHOW_MEDIA_PLACEHOLDERS = true;
+/** When true, empty media slots show a labeled placeholder (useful while
+ *  reviewing a draft). The page is public, so this is off: any slot left
+ *  empty simply disappears. */
+const SHOW_MEDIA_PLACEHOLDERS = false;
 
 
 const MEDIA: Record<
@@ -265,9 +265,6 @@ export const metadata: Metadata = {
   title: { absolute: PGF_TITLE },
   description: PGF_DESCRIPTION,
   alternates: { canonical: "/playground-fund" },
-  // Password protected while in review (src/proxy.ts). Remove this when
-  // the page opens to the public.
-  robots: { index: false, follow: false },
   ...pgfShareMetadata,
 };
 
