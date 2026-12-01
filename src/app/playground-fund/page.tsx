@@ -183,7 +183,7 @@ const MEDIA: Record<
     kind: "video",
     src: "/videos/playground/playground-showcase.mp4",
     poster: "/videos/playground/playground-showcase-poster.jpg",
-    title: "A Playground industry showcase for agents and managers",
+    title: "A Playground industry event for agents and managers",
   },
   classVideo: {
     kind: "video",
@@ -353,7 +353,7 @@ const STEPS = [
 
 const SCHOLAR_GETS = [
   "24 weekly workshops in acting, voice and audition technique",
-  "An industry showcase for agents and managers",
+  "Industry events for agents and managers",
   "A video of their work and progress",
   "Mentoring from AITCF, whose mentors have trained more than 3,500 students",
 ];
@@ -1060,7 +1060,7 @@ export default function PlaygroundFundPage() {
               <MediaSlot
                 {...slot}
                 media={MEDIA.showcaseVideo}
-                placeholder="Video: industry showcase"
+                placeholder="Video: industry event"
                 aspect="vertical"
               />
             </div>
