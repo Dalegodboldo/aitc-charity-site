@@ -183,7 +183,7 @@ const MEDIA: Record<
     kind: "video",
     src: "/videos/playground/playground-showcase.mp4",
     poster: "/videos/playground/playground-showcase-poster.jpg",
-    title: "A Playground industry event with invited agents and managers",
+    title: "A Playground industry event",
   },
   classVideo: {
     kind: "video",
@@ -350,7 +350,7 @@ const STEPS = [
 
 const SCHOLAR_GETS = [
   "24 weekly workshops in acting, voice and audition technique",
-  "Industry events with invited agents and managers",
+  "Industry events",
   "A video of their work and progress",
   "Mentoring from AITCF, whose mentors have trained more than 3,500 students",
 ];
