@@ -1,13 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Heart } from "lucide-react";
-import { DONATE_MODAL_OPEN_EVENT } from "@/components/site/donate-modal";
 import { campaignBanner } from "@/lib/site-config";
 
 /**
  * Thin site-wide GivingTuesday thank-you bar above the header. Clicking it
- * opens the site's Zeffy donate popup. Turn it on or off, or change its
+ * goes to the scholarship page (`campaignBanner.href`). Turn it on or off, or change its
  * wording, in `campaignBanner` in site-config.ts. Hidden on the
  * scholarship page (`campaignBanner.href`).
  */
@@ -18,11 +18,9 @@ export function CampaignBanner() {
   if (pathname === campaignBanner.href) return null;
 
   return (
-    <button
-      type="button"
-      onClick={() => window.dispatchEvent(new Event(DONATE_MODAL_OPEN_EVENT))}
-      aria-haspopup="dialog"
-      className="group block w-full bg-red text-white transition-colors hover:bg-red-deep focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+    <Link
+      href={campaignBanner.href}
+      className="group block w-full bg-red text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
     >
       <span className="mx-auto flex min-h-11 max-w-6xl items-center justify-center gap-x-2 px-5 py-2 text-center text-[13px] leading-snug sm:px-8 sm:text-sm">
         <Heart className="h-4 w-4 shrink-0" aria-hidden />
@@ -39,6 +37,6 @@ export function CampaignBanner() {
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </span>
       </span>
-    </button>
+    </Link>
   );
 }

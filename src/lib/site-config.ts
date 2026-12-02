@@ -66,7 +66,7 @@ export const siteConfig = {
 export const PAYPAL_GIVE_PATH = "/give";
 
 /** Site-wide GivingTuesday thank-you bar, shown above the header on every
- *  page except the scholarship page. It opens the thank-you popup
+ *  page except the scholarship page. It links to `href`
  *  (campaign-banner.tsx). Set `enabled: false` to take it down. */
 export const campaignBanner = {
   enabled: true,

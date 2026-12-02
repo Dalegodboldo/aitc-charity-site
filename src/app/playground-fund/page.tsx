@@ -609,7 +609,9 @@ export default function PlaygroundFundPage() {
               Always In The Club&rsquo;s <Star>The Playground Fund</Star>
               {" "}pays tuition for young performers whose families can&rsquo;t
               afford it and offers each scholar access to an AITCF mentor.
-              Thank you to everyone who gave on GivingTuesday. We&rsquo;re
+            </p>
+            <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-ink">
+              Thank you to everyone who gave on GivingTuesday, but we&rsquo;re
               still raising funds to launch it and award the first
               scholarships.
             </p>
@@ -619,15 +621,22 @@ export default function PlaygroundFundPage() {
                 <Heart className="h-4 w-4" aria-hidden />
                 Help launch the fund
               </DonateTrigger>
-              <a
-                href="#why"
-                className={cn(
-                  "inline-flex min-h-11 items-center gap-1.5 text-base font-semibold no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red text-red hover:text-red-deep",
-                )}
-              >
-                Meet Gary and The Playground
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </a>
+              <div className="flex flex-col">
+                <a
+                  href="#mission"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-base font-semibold text-red no-underline hover:text-red-deep hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+                >
+                  Our Mission
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </a>
+                <a
+                  href="#why"
+                  className="inline-flex min-h-9 items-center gap-1.5 text-base font-semibold text-red no-underline hover:text-red-deep hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+                >
+                  Meet Gary and The Playground
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -635,7 +644,7 @@ export default function PlaygroundFundPage() {
 
       {/* 3b. Mission (left) and the donate card (right). Stacks on
           phones with the mission first. */}
-      <Section className="bg-zinc-100 text-ink">
+      <Section id="mission" className="bg-zinc-100 text-ink">
         <div className="grid items-start gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[900px]:gap-16">
           <div>
             <Eyebrow>Our mission</Eyebrow>
