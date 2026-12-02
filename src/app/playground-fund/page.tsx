@@ -613,8 +613,8 @@ export default function PlaygroundFundPage() {
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-ink">
               Thank you to everyone who gave on GivingTuesday!
               PayPal&rsquo;s matching gift campaign is over, but we&rsquo;re
-              still raising funds to launch it and award the first
-              scholarships.
+              still raising funds to launch The Playground Fund and award
+              the first scholarships.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
