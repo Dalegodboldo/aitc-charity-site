@@ -611,7 +611,8 @@ export default function PlaygroundFundPage() {
               afford it and offers each scholar access to an AITCF mentor.
             </p>
             <p className="mt-4 max-w-[38rem] text-[17px] leading-relaxed text-ink">
-              Thank you to everyone who gave on GivingTuesday, but we&rsquo;re
+              Thank you to everyone who gave on GivingTuesday!
+              PayPal&rsquo;s matching gift campaign is over, but we&rsquo;re
               still raising funds to launch it and award the first
               scholarships.
             </p>
