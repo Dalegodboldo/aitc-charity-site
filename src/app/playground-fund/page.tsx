@@ -370,7 +370,7 @@ const COSTS = [
 const FAQS: { q: string; a: ReactNode }[] = [
   {
     q: "Is PayPal still matching gifts?",
-    a: "No. PayPal’s GivingTuesday matching funds have all been claimed, so new gifts aren’t matched. Thank you to everyone who gave during the match. Gifts made now still go to The Playground Fund.",
+    a: "No. PayPal’s GivingTuesday matching funds have all been claimed, so new gifts aren’t matched. Thank you to everyone who gave during the match. We’re still raising funds to launch The Playground Fund, and gifts made now help get it there.",
   },
   {
     q: "What does my gift pay for?",
@@ -515,11 +515,12 @@ function DonateBox() {
         Thank you, GivingTuesday donors
       </p>
       <h2 className="mt-3 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-        Help send a kid to The Playground
+        Help launch the fund
       </h2>
       <p className="mt-3 text-[15px] leading-relaxed text-zinc-700">
-        You helped launch the fund on GivingTuesday. PayPal&rsquo;s matching
-        funds have all been claimed, and every gift still goes to work.
+        PayPal&rsquo;s GivingTuesday matching funds have all been claimed, but
+        we&rsquo;re still raising what it takes to launch the fund and award
+        the first scholarships. Your gift today helps get it there.
       </p>
 
       <DonateTrigger className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white transition-colors hover:bg-red-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
@@ -608,14 +609,15 @@ export default function PlaygroundFundPage() {
               Always In The Club&rsquo;s <Star>The Playground Fund</Star>
               {" "}pays tuition for young performers whose families can&rsquo;t
               afford it and offers each scholar access to an AITCF mentor.
-              We launched it on GivingTuesday. Thank you to everyone who
-              gave.
+              Thank you to everyone who gave on GivingTuesday. We&rsquo;re
+              still raising funds to launch it and award the first
+              scholarships.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <DonateTrigger className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white transition-colors hover:bg-red-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
                 <Heart className="h-4 w-4" aria-hidden />
-                Give to the fund
+                Help launch the fund
               </DonateTrigger>
               <a
                 href="#why"

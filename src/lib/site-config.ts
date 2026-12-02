@@ -72,11 +72,11 @@ export const campaignBanner = {
   enabled: true,
   href: "/playground-fund",
   lead: "Thank you for GivingTuesday!",
-  text: "You can still help send a kid to The Playground.",
+  text: "We're still raising funds to launch The Playground Fund.",
   /** Shorter wording for phones. */
-  leadShort: "Thank you for GivingTuesday!",
-  textShort: "",
-  cta: "Give now",
+  leadShort: "Thank you, Club family!",
+  textShort: "Help us launch the fund.",
+  cta: "Help launch it",
   /** Until this moment the site's timed popup (book-modal.tsx) shows the
    *  GivingTuesday popup instead of the book promo. After it, the book
    *  promo comes back on its own. End of Dec 31, 2026, Pacific time. */

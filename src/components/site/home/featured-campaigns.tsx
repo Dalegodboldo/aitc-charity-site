@@ -49,8 +49,8 @@ function imageStyle(
 const campaigns: Campaign[] = [
   {
     slug: "playground-fund-launch",
-    title: "The Playground Fund Has Launched",
-    body: "Some kids have the talent but not the tuition. On GivingTuesday we launched a fund to send them to Gary Spatz's young actors' conservatory. Thank you to everyone who gave.",
+    title: "Help Launch The Playground Fund",
+    body: "Some kids have the talent but not the tuition. Thank you to everyone who gave on GivingTuesday. We're still raising funds to launch The Playground Fund and send them to Gary Spatz's young actors' conservatory.",
     image: {
       src: "/images/playground/gary-spatz-students-outdoors.jpg",
       alt: "Gary Spatz with smiling students from The Playground",

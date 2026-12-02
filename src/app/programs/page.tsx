@@ -767,7 +767,7 @@ export default function ProgramsPage() {
                 </div>
                 <div className="flex flex-col p-7 sm:p-10">
                   <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-red">
-                    Launched on GivingTuesday
+                    Now raising launch funds
                   </p>
                   <h3 className="mt-3 font-display text-2xl font-medium leading-snug text-ink sm:text-[28px]">
                     Young Artist Scholarship Fund
@@ -777,8 +777,8 @@ export default function ProgramsPage() {
                     scholarship fund pays for classes for young performers
                     whose families can&rsquo;t afford them, starting with The
                     Playground Fund at Gary Spatz&rsquo;s acting conservatory
-                    in Los Angeles. Thank you to everyone who helped launch it
-                    on GivingTuesday.
+                    in Los Angeles. Thank you to everyone who gave on
+                    GivingTuesday. We&rsquo;re still raising funds to launch it.
                   </p>
                   <ul className="mt-5 flex flex-wrap items-start gap-2">
                     {[
@@ -800,7 +800,7 @@ export default function ProgramsPage() {
                       href="/playground-fund"
                       className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
                     >
-                      Support the fund
+                      Help launch the fund
                       <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
                   </div>

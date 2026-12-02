@@ -1,14 +1,14 @@
 ---
 title: "The Playground Fund Launches Today"
 date: "2026-12-01"
-excerpt: "Some kids have the talent but not the tuition. On GivingTuesday we launched The Playground Fund to send them to Gary Spatz's young actors' conservatory in Los Angeles. Thank you to everyone who gave."
+excerpt: "Some kids have the talent but not the tuition. On GivingTuesday we started raising funds to launch The Playground Fund and send them to Gary Spatz's young actors' conservatory in Los Angeles. Help us launch it."
 coverImage: "/images/playground/gary-spatz-students-outdoors.jpg"
 coverPosition: "center top"
 coverCaption: "Gary Spatz with students from The Playground."
 author: "Always In The Club Foundation"
 ---
 
-*Update, December 2: Thank you! PayPal's GivingTuesday matching funds have all been claimed, so gifts are no longer matched. You can still give to The Playground Fund below, and every gift still counts.*
+*Update, December 2: Thank you! PayPal's GivingTuesday matching funds have all been claimed, but we're still raising what it takes to launch The Playground Fund. Your gift today helps get it there.*
 
 Some kids have the talent but not the tuition.
 
@@ -39,12 +39,12 @@ Some of these kids will work in this business. All of them will grow up. We care
 
 The Playground Fund pays tuition for young performers whose families can't afford it. Scholars aren't a separate track. They sit in the same classes as every other Playground student.
 
-On GivingTuesday, PayPal committed $1 million to match eligible donations to charities. Those matching funds have now all been claimed. Thank you to everyone who gave and helped us launch.
+On GivingTuesday, PayPal committed $1 million to match eligible donations to charities. Those matching funds have now all been claimed. Thank you to everyone who gave. We're still raising funds to launch the fund and award its first scholarships.
 
-Every donation still matters, whether it's $5, $25 or $100.
+Every gift helps get us there, whether it's $5, $25 or $100.
 
 <p style="margin: 1.75rem 0; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-  <a href="/give" data-donate-popup style="display: inline-flex; align-items: center; gap: 0.5rem; background: #AB0707; color: #FFF8EF; font-weight: 600; padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none;">Give now</a>
+  <a href="/give" data-donate-popup style="display: inline-flex; align-items: center; gap: 0.5rem; background: #AB0707; color: #FFF8EF; font-weight: 600; padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none;">Help launch the fund</a>
   <a href="/playground-fund" style="display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid #d4d4d8; color: #0a0a0a; font-weight: 600; padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none;">Learn more about the fund</a>
 </p>
 

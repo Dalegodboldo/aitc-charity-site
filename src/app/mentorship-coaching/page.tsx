@@ -168,16 +168,16 @@ const PROGRAMS: Program[] = [
     ctas: [],
   },
   {
-    eyebrow: "Launched on GivingTuesday",
+    eyebrow: "Now raising launch funds",
     title: "Young Artist Scholarship Fund",
-    body: "Talent is everywhere. Tuition isn’t. Our new scholarship fund pays for classes for young performers whose families can’t afford them, starting with The Playground Fund at Gary Spatz’s acting conservatory in Los Angeles. Thank you to everyone who helped launch it on GivingTuesday.",
+    body: "Talent is everywhere. Tuition isn’t. Our new scholarship fund pays for classes for young performers whose families can’t afford them, starting with The Playground Fund at Gary Spatz’s acting conservatory in Los Angeles. Thank you to everyone who gave on GivingTuesday. We’re still raising funds to launch it.",
     image: "/images/playground/gary-spatz-students-outdoors.jpg",
     imagePos: "object-top",
     unoptimized: true,
     playgroundLogo: true,
     ctas: [
       {
-        label: "Support the fund",
+        label: "Help launch the fund",
         href: "/playground-fund",
         event: { event: "scholarship_fund" },
         ctaId: "program-card:scholarship-fund",

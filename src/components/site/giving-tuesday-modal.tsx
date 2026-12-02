@@ -124,9 +124,10 @@ export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
         <div className="px-6 py-7 sm:px-9 sm:py-8">
           <p className="text-[16px] leading-relaxed text-zinc-700">
             You showed up for GivingTuesday, and we&rsquo;re so grateful.
-            PayPal&rsquo;s matching funds have all been claimed, so gifts are
-            no longer matched. You can still help send a kid to The
-            Playground, and every gift still counts.
+            PayPal&rsquo;s matching funds have all been claimed, but
+            we&rsquo;re still raising what it takes to launch The Playground
+            Fund and award its first scholarships. Your gift today helps get
+            it there.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -136,7 +137,7 @@ export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white transition-colors hover:bg-red-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
             >
               <Heart className="h-4 w-4" aria-hidden />
-              Give now
+              Help launch the fund
             </button>
           </div>
           {/* Your donation in action */}
@@ -156,7 +157,7 @@ export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
                 Your donation in action
               </p>
               <p className="mt-2 text-[15px] leading-relaxed text-zinc-700">
-                Your gift supports our new Young Artist Scholarship Fund,
+                Your gift helps launch our Young Artist Scholarship Fund,
                 starting with The Playground Fund. It pays tuition for young performers
                 whose families can&rsquo;t afford it, and each scholar gets
                 access to an AITCF mentor.

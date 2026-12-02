@@ -5,7 +5,7 @@ import type { Metadata } from "next";
  */
 export const PGF_TITLE = "The Playground Fund | Always In The Club Foundation";
 export const PGF_DESCRIPTION =
-  "The Playground Fund pays tuition for young performers whose families can't afford it, with access to an AITCF mentor. Launched on GivingTuesday. Thank you to everyone who gave.";
+  "The Playground Fund pays tuition for young performers whose families can't afford it, with access to an AITCF mentor. Thank you, GivingTuesday donors. Help us launch it.";
 
 const SHARE_IMAGE = {
   url: "/images/playground/playground-fund-share.jpg",
