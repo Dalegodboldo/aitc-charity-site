@@ -1,12 +1,14 @@
 ---
 title: "The Playground Fund Launches Today"
 date: "2026-12-01"
-excerpt: "Some kids have the talent but not the tuition. This GivingTuesday we're launching The Playground Fund to send them to Gary Spatz's young actors' conservatory in Los Angeles, and PayPal is matching eligible gifts."
+excerpt: "Some kids have the talent but not the tuition. On GivingTuesday we launched The Playground Fund to send them to Gary Spatz's young actors' conservatory in Los Angeles. Thank you to everyone who gave."
 coverImage: "/images/playground/gary-spatz-students-outdoors.jpg"
 coverPosition: "center top"
 coverCaption: "Gary Spatz with students from The Playground."
 author: "Always In The Club Foundation"
 ---
+
+*Update, December 2: Thank you! PayPal's GivingTuesday matching funds have all been claimed, so gifts are no longer matched. You can still give to The Playground Fund below, and every gift still counts.*
 
 Some kids have the talent but not the tuition.
 
@@ -33,20 +35,18 @@ That's why every Playground Fund scholar also gets access to an AITCF mentor, fo
 
 Some of these kids will work in this business. All of them will grow up. We care most about who they become along the way.
 
-## How your gift helps today
+## How your gift helps
 
 The Playground Fund pays tuition for young performers whose families can't afford it. Scholars aren't a separate track. They sit in the same classes as every other Playground student.
 
-This GivingTuesday, PayPal has committed $1 million to match eligible donations to charities. Eligible gifts can be matched up to $250 per donor, and each charity can receive up to $10,000 in matching funds. Give $25, and it can become $50.
+On GivingTuesday, PayPal committed $1 million to match eligible donations to charities. Those matching funds have now all been claimed. Thank you to everyone who gave and helped us launch.
 
-Every donation matters, whether it's $5, $25 or $100.
+Every donation still matters, whether it's $5, $25 or $100.
 
 <p style="margin: 1.75rem 0; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-  <a href="/give" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #AB0707; color: #FFF8EF; font-weight: 600; padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none;">Give with PayPal →</a>
+  <a href="/give" data-donate-popup style="display: inline-flex; align-items: center; gap: 0.5rem; background: #AB0707; color: #FFF8EF; font-weight: 600; padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none;">Give now</a>
   <a href="/playground-fund" style="display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid #d4d4d8; color: #0a0a0a; font-weight: 600; padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none;">Learn more about the fund</a>
 </p>
-
-On a phone or tablet? Stay in your browser to give. The PayPal app won't open our donate page. PayPal match [terms and conditions apply](https://www.paypal.com/fundraiser/128347937940251433).
 
 Thank you for helping a kid learn, grow and thrive.
 

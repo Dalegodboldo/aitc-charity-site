@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
+  Heart,
 } from "lucide-react";
 import {
   MediaSlot,
@@ -15,9 +16,7 @@ import {
 import { NotifyForm } from "@/components/site/playground-fund/notify-form";
 import { ScrollRow } from "@/components/site/playground-fund/scroll-row";
 import { ImageLightbox } from "@/components/site/image-lightbox";
-import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
-import { PaypalAppTip } from "@/components/site/paypal-app-tip";
-import { PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config";
+import { DonateTrigger } from "@/components/site/donate-trigger";
 import {
   PGF_DESCRIPTION,
   PGF_TITLE,
@@ -368,35 +367,18 @@ const COSTS = [
 ];
 
 
-const linkClass =
-  "font-semibold underline decoration-1 underline-offset-2 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
-
 const FAQS: { q: string; a: ReactNode }[] = [
   {
-    q: "How does the PayPal match work?",
-    a: (
-      <>
-        Starting December 1, PayPal matches eligible gifts up to $250 per donor,
-        and each charity can receive up to $10,000 in matching funds.
-        PayPal&rsquo;s terms apply.{" "}
-        <a
-          href={siteConfig.external.paypalMatchTerms}
-          target="_blank"
-          rel="noopener"
-          className={cn(linkClass, "text-red focus-visible:outline-red")}
-        >
-          Read PayPal&rsquo;s terms.
-        </a>
-      </>
-    ),
+    q: "Is PayPal still matching gifts?",
+    a: "No. PayPal’s GivingTuesday matching funds have all been claimed, so new gifts aren’t matched. Thank you to everyone who gave during the match. Gifts made now still go to The Playground Fund.",
   },
   {
-    q: "What does my GivingTuesday gift pay for?",
+    q: "What does my gift pay for?",
     a: "Launch gifts go to AITCF to open the Young Artist Scholarship Fund and award its first scholarships, starting with The Playground Fund. Once the fund is open, gifts made to it go to tuition, with 15% for running the fund.",
   },
   {
     q: "Is my gift tax-deductible?",
-    a: "Yes, as allowed by law. Gifts made through PayPal go to PayPal Giving Fund, a 501(c)(3) charity, which sends your receipt and passes the gift to Always In The Club Foundation (EIN 85-4015614).",
+    a: "Yes, as allowed by law. Always In The Club Foundation is a 501(c)(3) public charity (EIN 85-4015614), and you’ll get a receipt by email. Gifts made through PayPal on GivingTuesday are receipted by PayPal Giving Fund.",
   },
   {
     q: "Does my money go to a family?",
@@ -529,36 +511,21 @@ function DonateBox() {
       id="donate"
       className="scroll-mt-28 rounded-2xl border-t-4 border-red bg-white p-7 text-ink shadow-soft sm:p-9"
     >
-      <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-        Help launch the fund
+      <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#8F6212]">
+        Thank you, GivingTuesday donors
+      </p>
+      <h2 className="mt-3 font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+        Help send a kid to The Playground
       </h2>
       <p className="mt-3 text-[15px] leading-relaxed text-zinc-700">
-        PayPal matches eligible gifts up to $250 per donor, up to $10,000 per
-        charity.
+        You helped launch the fund on GivingTuesday. PayPal&rsquo;s matching
+        funds have all been claimed, and every gift still goes to work.
       </p>
 
-      <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border-2 border-[#E8D3A6] bg-[#FBF4E6] px-5 py-4">
-        <p className="font-display text-5xl font-medium leading-none">$25</p>
-        <p className="text-right">
-          <span className="block font-display text-2xl font-medium leading-tight">
-            becomes $50
-          </span>
-          <span className="block whitespace-nowrap text-sm text-zinc-700">
-            when PayPal matches it
-          </span>
-        </p>
-      </div>
-
-      <TrackedOutboundLink
-        href={PAYPAL_GIVE_PATH}
-        target="_blank"
-        rel="noopener"
-        className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
-      >
-        Give with PayPal
-        <ArrowUpRight className="h-4 w-4" aria-hidden />
-      </TrackedOutboundLink>
-      <PaypalAppTip className="mt-3" />
+      <DonateTrigger className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-red px-6 text-base font-semibold text-white transition-colors hover:bg-red-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
+        <Heart className="h-4 w-4" aria-hidden />
+        Give now
+      </DonateTrigger>
 
       <p className="mt-4 text-center">
         <a
@@ -567,16 +534,6 @@ function DonateBox() {
         >
           Learn more about the fund
           <ArrowDown className="h-4 w-4" aria-hidden />
-        </a>
-      </p>
-      <p className="mt-1 text-center text-[13px] leading-relaxed text-zinc-600">
-        <a
-          href={siteConfig.external.paypalMatchTerms}
-          target="_blank"
-          rel="noopener"
-          className={cn(linkClass, "text-red focus-visible:outline-red")}
-        >
-          PayPal match terms apply.
         </a>
       </p>
     </div>
@@ -620,11 +577,8 @@ export default function PlaygroundFundPage() {
           </div>
           <div>
             <div className="flex flex-wrap gap-2.5">
-              <span className="inline-flex items-center rounded-full border border-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#8F6212]">
-                GivingTuesday, December 1
-              </span>
               <span className="inline-flex items-center rounded-full bg-gold px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
-                PayPal matches eligible gifts
+                Thank you, GivingTuesday donors
               </span>
             </div>
 
@@ -654,17 +608,15 @@ export default function PlaygroundFundPage() {
               Always In The Club&rsquo;s <Star>The Playground Fund</Star>
               {" "}pays tuition for young performers whose families can&rsquo;t
               afford it and offers each scholar access to an AITCF mentor.
-              We&rsquo;re launching it on GivingTuesday, and PayPal
-              matches eligible gifts up&nbsp;to&nbsp;$250.
+              We launched it on GivingTuesday. Thank you to everyone who
+              gave.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <a
-                href="#donate"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
-              >
-                Help launch the fund
-              </a>
+              <DonateTrigger className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white transition-colors hover:bg-red-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
+                <Heart className="h-4 w-4" aria-hidden />
+                Give to the fund
+              </DonateTrigger>
               <a
                 href="#why"
                 className={cn(
@@ -1118,10 +1070,10 @@ export default function PlaygroundFundPage() {
         <div className="mt-12 grid gap-6 min-[900px]:grid-cols-2">
           <div className="flex flex-col rounded-2xl border-2 border-gold p-7 sm:p-8">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-zinc-600">
-              GivingTuesday launch
+              Launch gifts
             </p>
             <h3 className="mt-3 font-display text-2xl font-medium leading-snug">
-              Your gift, plus PayPal&rsquo;s match
+              Your gift gets the fund running
             </h3>
             <p className="mt-4 text-[16px] leading-relaxed text-zinc-700">
               Gifts made during the launch go to AITCF to get the fund running
@@ -1131,16 +1083,10 @@ export default function PlaygroundFundPage() {
             {/* mt-auto pins the button to the bottom so it lines up with
                 the bottom of the neighbouring card. */}
             <div className="mt-auto pt-6">
-              <TrackedOutboundLink
-                href={PAYPAL_GIVE_PATH}
-                target="_blank"
-                rel="noopener"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
-              >
-                Give with PayPal
-                <ArrowUpRight className="h-4 w-4" aria-hidden />
-              </TrackedOutboundLink>
-              <PaypalAppTip className="mt-3" />
+              <DonateTrigger className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white transition-colors hover:bg-red-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
+                <Heart className="h-4 w-4" aria-hidden />
+                Give now
+              </DonateTrigger>
               <p className="mt-4 text-[13px] leading-relaxed text-zinc-600">
                 Always In The Club Foundation is a 501(c)(3) public charity, EIN
                 85-4015614.

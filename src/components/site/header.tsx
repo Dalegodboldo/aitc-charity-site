@@ -10,10 +10,11 @@ import { DONATE_MODAL_OPEN_EVENT } from "@/components/site/donate-modal";
 import { trackOutbound } from "@/lib/analytics/track";
 import { primaryNav, siteConfig, type NavItem } from "@/lib/site-config";
 
-/** Pages that carry their own donate box (#donate). On these, the
- *  header Donate button scrolls to that box instead of opening the
- *  site-wide Zeffy modal, so gifts go where the page sends them. */
-const PAGES_WITH_DONATE_BOX = ["/playground-fund"];
+/** Pages whose own donate box (#donate) the header Donate button should
+ *  scroll to instead of opening the site-wide Zeffy modal. Empty now:
+ *  the GivingTuesday PayPal match is over, so Donate opens Zeffy on every
+ *  page. Add a path here to send its Donate button to the page's box. */
+const PAGES_WITH_DONATE_BOX: string[] = [];
 
 function openDonate(pathname: string | null) {
   const box = PAGES_WITH_DONATE_BOX.includes(pathname ?? "")

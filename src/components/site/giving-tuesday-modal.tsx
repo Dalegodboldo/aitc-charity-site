@@ -2,25 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Gift,
-  Share2,
-  X,
-} from "lucide-react";
-import { PaypalAppTip } from "@/components/site/paypal-app-tip";
+import { useEffect, useRef } from "react";
+import { ArrowRight, Heart, X } from "lucide-react";
+import { DONATE_MODAL_OPEN_EVENT } from "@/components/site/donate-modal";
 import { PlaygroundLogoBug } from "@/components/site/playground-fund/logo-bug";
-import { TrackedOutboundLink } from "@/components/site/tracked-outbound-link";
-import { campaignBanner, PAYPAL_GIVE_PATH, siteConfig } from "@/lib/site-config";
-
-const SHARE_TEXT =
-  "This giving season, PayPal has committed $1 million to match eligible donations to charities. Gifts to Always In The Club Foundation can be matched up to $250 per donor. Terms and conditions apply. #GivingTuesday #GivingSeason";
+import { campaignBanner, siteConfig } from "@/lib/site-config";
 
 /**
- * GivingTuesday popup about PayPal's donation match. Opened by the red bar
+ * GivingTuesday thank-you popup. PayPal's match is used up, so it thanks
+ * donors and opens the Zeffy donate popup from "Give now". Opened by the red bar
  * above the header (campaign-banner.tsx) and, until
  * `campaignBanner.popupUntil`, by the timed site popup in book-modal.tsx
  * in place of the book promo.
@@ -28,7 +18,6 @@ const SHARE_TEXT =
 export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const [copied, setCopied] = useState(false);
 
   // Scroll lock, focus on open, focus back to the bar on close.
   useEffect(() => {
@@ -70,25 +59,13 @@ export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  // Phones get the native share sheet; elsewhere the message and link are
-  // copied to the clipboard.
-  const share = async () => {
-    const url = `${window.location.origin}${campaignBanner.href}`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "GivingTuesday donation match", text: SHARE_TEXT, url });
-      } catch {
-        /* closed the share sheet */
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(`${SHARE_TEXT} ${url}`);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      /* clipboard blocked */
-    }
+  // Close this popup, then open the site's Zeffy donate popup.
+  const give = () => {
+    onClose();
+    window.setTimeout(
+      () => window.dispatchEvent(new Event(DONATE_MODAL_OPEN_EVENT)),
+      50,
+    );
   };
 
   return (
@@ -131,77 +108,37 @@ export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
         </div>
         <div className="relative bg-red px-6 pb-7 pt-10 text-white sm:px-9 sm:pb-8 sm:pt-11">
           <span className="absolute -top-7 left-6 inline-flex h-14 w-14 items-center justify-center rounded-full bg-red ring-4 ring-white sm:left-9">
-            <Gift className="h-6 w-6" aria-hidden />
+            <Heart className="h-6 w-6" aria-hidden />
           </span>
           <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-white/80">
-            GivingTuesday &middot; December 1
+            GivingTuesday &middot; Thank you
           </p>
           <h2
             id="gt-modal-title"
             className="mt-2 font-display text-[28px] font-medium leading-tight text-white sm:text-[34px]"
           >
-            PayPal is matching eligible donations
+            Thank you, Club family
           </h2>
         </div>
 
         <div className="px-6 py-7 sm:px-9 sm:py-8">
           <p className="text-[16px] leading-relaxed text-zinc-700">
-            PayPal has committed $1 million to match eligible donations to
-            charities this giving season. Starting December 1, eligible gifts
-            can be matched up to $250 per donor.
-          </p>
-
-          <dl className="mt-6 grid grid-cols-2 gap-3">
-            <div className="flex flex-col rounded-xl bg-zinc-100 p-4">
-              <dt className="mt-2 text-[13px] leading-snug text-zinc-600">
-                Matched per eligible donor
-              </dt>
-              <dd className="order-first font-display text-[30px] font-medium leading-none text-red">
-                $250
-              </dd>
-            </div>
-            <div className="flex flex-col rounded-xl bg-zinc-100 p-4">
-              <dt className="mt-2 text-[13px] leading-snug text-zinc-600">
-                In matching funds per charity
-              </dt>
-              <dd className="order-first font-display text-[30px] font-medium leading-none text-red">
-                $10,000
-              </dd>
-            </div>
-          </dl>
-          <p className="mt-4 text-[15px] leading-relaxed text-zinc-700">
-            Whether you give $5, $25 or $100, every donation matters.
+            You showed up for GivingTuesday, and we&rsquo;re so grateful.
+            PayPal&rsquo;s matching funds have all been claimed, so gifts are
+            no longer matched. You can still help send a kid to The
+            Playground, and every gift still counts.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <TrackedOutboundLink
-              href={PAYPAL_GIVE_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white no-underline transition-colors hover:bg-red-deep hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
-            >
-              Give with PayPal
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </TrackedOutboundLink>
             <button
               type="button"
-              onClick={share}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-zinc-300 px-6 text-base font-semibold text-ink transition-colors hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+              onClick={give}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-semibold text-white transition-colors hover:bg-red-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
             >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4" aria-hidden />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <Share2 className="h-4 w-4" aria-hidden />
-                  Share the match
-                </>
-              )}
+              <Heart className="h-4 w-4" aria-hidden />
+              Give now
             </button>
           </div>
-          <PaypalAppTip className="mt-3" />
           {/* Your donation in action */}
           <div className="mt-7 overflow-hidden rounded-2xl border border-zinc-200 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div className="relative aspect-[16/9] sm:aspect-auto">
@@ -219,8 +156,8 @@ export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
                 Your donation in action
               </p>
               <p className="mt-2 text-[15px] leading-relaxed text-zinc-700">
-                Your gift launches our Young Artist Scholarship Fund, starting
-                with The Playground Fund. It pays tuition for young performers
+                Your gift supports our new Young Artist Scholarship Fund,
+                starting with The Playground Fund. It pays tuition for young performers
                 whose families can&rsquo;t afford it, and each scholar gets
                 access to an AITCF mentor.
               </p>
@@ -236,16 +173,7 @@ export function GivingTuesdayModal({ onClose }: { onClose: () => void }) {
           </div>
 
           <p className="mt-5 text-[13px] leading-relaxed text-zinc-500">
-            Terms and conditions apply.{" "}
-            <a
-              href={siteConfig.external.paypalMatchTerms}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-600 underline underline-offset-2 hover:text-ink"
-            >
-              See PayPal&rsquo;s match terms
-            </a>
-            . Always In The Club Foundation is a 501(c)(3) public charity, EIN{" "}
+            Always In The Club Foundation is a 501(c)(3) public charity, EIN{" "}
             {siteConfig.ein}.
           </p>
         </div>

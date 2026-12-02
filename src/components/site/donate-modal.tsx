@@ -40,8 +40,20 @@ export function DonateModal() {
       setOpen(true);
     };
     window.addEventListener(DONATE_MODAL_OPEN_EVENT, openOnDemand);
-    return () =>
+    // Plain links marked `data-donate-popup` (e.g. buttons inside blog
+    // posts, which are Markdown) open this popup too. Without JS they
+    // follow their href.
+    const onLinkClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.("a[data-donate-popup]");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      openOnDemand();
+    };
+    document.addEventListener("click", onLinkClick);
+    return () => {
       window.removeEventListener(DONATE_MODAL_OPEN_EVENT, openOnDemand);
+      document.removeEventListener("click", onLinkClick);
+    };
   }, []);
 
   // Body scroll lock + focus management while open

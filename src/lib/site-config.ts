@@ -43,9 +43,8 @@ export const siteConfig = {
       "https://aitc-annual-report-2024.my.canva.site/aitcf-2024-digital-annual-report",
     linktree: "https://linktr.ee/alwaysintheclub",
     clubMembership: "https://www.mickeymouseclubreunion.com/club-membership",
-    /** AITCF's PayPal Giving Fund page set up for PayPal's GivingTuesday
-     *  match. The Playground Fund page links straight to it (never
-     *  embedded) so gifts get the best chance of being matched. */
+    /** AITCF's PayPal Giving Fund page from the GivingTuesday 2026 match
+     *  (now used up). No longer linked from the site; kept for reference. */
     paypalGive:
       "https://www.paypal.com/fundraiser/128347937940251433/charity/4412245",
     /** PayPal's GivingTuesday match campaign page (terms). */
@@ -62,25 +61,22 @@ export const siteConfig = {
   },
 } as const;
 
-/** On-site hand-off page for "Give with PayPal" buttons. Phones with the
- *  PayPal app installed open paypal.com links in the app when tapped, which
- *  lands donors on their own account instead of our charity page. Linking
- *  to this page, which forwards to `external.paypalGive` on its own (no
- *  tap), keeps the donate page in the browser. */
+/** Short giving link used in GivingTuesday emails and posts. It now
+ *  forwards to the Zeffy donation form (see src/app/give/route.ts). */
 export const PAYPAL_GIVE_PATH = "/give";
 
-/** Site-wide GivingTuesday bar shown above the header on every page.
- *  It opens the PayPal match popup (campaign-banner.tsx), which links to
- *  `href`. Set `enabled: false` to take it down. */
+/** Site-wide GivingTuesday thank-you bar, shown above the header on every
+ *  page except the scholarship page. It opens the thank-you popup
+ *  (campaign-banner.tsx). Set `enabled: false` to take it down. */
 export const campaignBanner = {
   enabled: true,
   href: "/playground-fund",
-  lead: "GivingTuesday, December 1.",
-  text: "PayPal is matching eligible donations up to $250.",
+  lead: "Thank you for GivingTuesday!",
+  text: "You can still help send a kid to The Playground.",
   /** Shorter wording for phones. */
-  leadShort: "GivingTuesday:",
-  textShort: "PayPal matches eligible gifts.",
-  cta: "Learn more",
+  leadShort: "Thank you for GivingTuesday!",
+  textShort: "",
+  cta: "Give now",
   /** Until this moment the site's timed popup (book-modal.tsx) shows the
    *  GivingTuesday popup instead of the book promo. After it, the book
    *  promo comes back on its own. End of Dec 31, 2026, Pacific time. */
