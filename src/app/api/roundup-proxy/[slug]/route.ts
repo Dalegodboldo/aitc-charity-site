@@ -24,6 +24,15 @@ const campaignUrls: Record<string, string> = {
   march: "https://share.sender.net/campaigns/d7pe/mouseketeer-roundup-march",
 };
 
+/** Copy fixes for issues already sent from Sender, applied to the version
+ *  shown on the site. Each pair is [text as sent, corrected text]. */
+const copyFixes: Record<string, [string, string][]> = {
+  holiday: [
+    ["his experiences both the Club and after", "his experiences both during the Club and after"],
+    ["Now we get to see true story told from his side.", "Now we get to see the true story told from his side."],
+  ],
+};
+
 /** Text of an HTML fragment with tags, entities for spaces and invisible
  *  characters (zero-width / BOM) removed. */
 function visibleText(fragment: string): string {
@@ -97,6 +106,9 @@ export async function GET(
   let html = await upstream.text();
 
   html = stripGreeting(html);
+  for (const [from, to] of copyFixes[slug] ?? []) {
+    html = html.split(from).join(to);
+  }
 
   // Strip "Hi {{ firstname }}," (with tolerance for whitespace and
   // case variations) and any bare {{ firstname }} occurrences.
