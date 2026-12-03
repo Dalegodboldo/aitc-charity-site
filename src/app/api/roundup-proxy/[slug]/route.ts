@@ -11,6 +11,8 @@ import type { NextRequest } from "next/server";
  * new tab" escape hatch.
  */
 const campaignUrls: Record<string, string> = {
+  holiday:
+    "https://share.sender.net/campaigns/j6Hs/mouseketeer-roundup-mmc-holidays-",
   october:
     "https://share.sender.net/campaigns/iktR/mouseketeer-roundup-october-edition",
   august:
@@ -21,6 +23,55 @@ const campaignUrls: Record<string, string> = {
   april: "https://share.sender.net/campaigns/fiqk/mouseketeer-roundup-april",
   march: "https://share.sender.net/campaigns/d7pe/mouseketeer-roundup-march",
 };
+
+/** Text of an HTML fragment with tags, entities for spaces and invisible
+ *  characters (zero-width / BOM) removed. */
+function visibleText(fragment: string): string {
+  return fragment
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;|&#160;|&#xa0;|&#65279;|&#xfeff;/gi, " ")
+    .replace(/[\u00a0\u200b-\u200d\u2060\ufeff]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const FIRSTNAME = /\{\{\s*firstname\s*\}\}/i;
+const EMPTY_SPAN = /<span[^>]*>\s*<\/span>/i;
+/** What's left of a greeting line once the name is gone. */
+const GREETING =
+  /^(hi|hey|hello|dear|greetings|happy [a-z' ]{1,25}|merry [a-z' ]{1,25}|season'?s greetings)[\s,!.]*$/i;
+
+/**
+ * Remove the personalized greeting paragraph ("Hi {{ firstname }},",
+ * "Happy Holidays, {{ firstname }}!", or the "Hi ," that sender.net
+ * leaves when it blanks the name) along with any empty paragraphs right
+ * after it. Those blank lines are what left a gap under the hero image.
+ */
+function stripGreeting(html: string): string {
+  let lastRemovedEnd = -1;
+  return html.replace(
+    /<p\b[^>]*>[\s\S]*?<\/p>/gi,
+    (para: string, offset: number) => {
+      const text = visibleText(para);
+      const followsRemoved =
+        lastRemovedEnd >= 0 &&
+        /^\s*$/.test(html.slice(lastRemovedEnd, offset).replace(/<br\s*\/?>/gi, ""));
+      // A blank line directly after the greeting.
+      if (followsRemoved && text === "") {
+        lastRemovedEnd = offset + para.length;
+        return "";
+      }
+      const hasName = FIRSTNAME.test(para) || EMPTY_SPAN.test(para);
+      const rest = text.replace(FIRSTNAME, "").trim();
+      if (hasName && GREETING.test(rest)) {
+        lastRemovedEnd = offset + para.length;
+        return "";
+      }
+      lastRemovedEnd = -1;
+      return para;
+    },
+  );
+}
 
 export async function GET(
   _request: NextRequest,
@@ -44,6 +95,8 @@ export async function GET(
   if (!upstream.ok) return new Response("Upstream error", { status: 502 });
 
   let html = await upstream.text();
+
+  html = stripGreeting(html);
 
   // Strip "Hi {{ firstname }}," (with tolerance for whitespace and
   // case variations) and any bare {{ firstname }} occurrences.

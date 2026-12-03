@@ -34,6 +34,16 @@ type Issue = {
 
 const issues: Issue[] = [
   {
+    month: "Holiday Edition",
+    year: "2026",
+    slug: "holiday",
+    href: "https://share.sender.net/campaigns/j6Hs/mouseketeer-roundup-mmc-holidays-",
+    image: "/images/MR-holiday-2026.jpg",
+    alt: "Holiday Edition Mouseketeer Roundup cover with Justin Timberlake, Nikki DeLoach's Holiday Unplugged, Britney Spears and Ryan Gosling's Star Wars: Starfighter",
+    featured:
+      "Featuring Lindsey Alley, Nikki DeLoach, Britney Spears, Jennifer McGill, Christina Aguilera, Justin Timberlake, Rhona Bennett, David Kater, Tony Lucca, Ryan Gosling, and the reunited cast as MMC’89.",
+  },
+  {
     month: "October",
     year: "2026",
     slug: "october",
